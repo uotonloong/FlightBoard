@@ -325,7 +325,7 @@ body[data-airport="HKG"] .head>span:last-child{text-align:right}
 .page-controls button:hover,.page-controls button:focus-visible{opacity:1;border-color:currentColor}
 .page-controls button:disabled{opacity:.2;cursor:default}
 h2 .page-indicator{margin-left:0}
-</style><style>body:not(.web-unlocked)>:not(#web-key-gate):not(script):not(style){visibility:hidden!important}#web-key-gate{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;background:#091321;color:#e9f2ff;font:16px system-ui,sans-serif;visibility:visible}#web-key-gate form{width:min(420px,90vw);padding:24px;box-sizing:border-box;background:#12243a;border:1px solid #315373;border-radius:12px}#web-key-gate input,#web-key-gate button{box-sizing:border-box;width:100%;padding:12px;margin-top:12px;font:inherit}#web-key-gate button{cursor:pointer;background:#16a6ec;color:#06121d;border:0;border-radius:5px}#web-snapshot-skip{background:#203c56!important;color:#e7f2ff!important;border:1px solid #456581!important}body[data-web-board-mode=snapshot] #nav button:disabled{opacity:.38;cursor:not-allowed}#web-key-gate p{line-height:1.5}#web-key-gate [role=alert]{color:#ffb2ad}</style><link rel="stylesheet" href="./web-fonts.css"><script src="./web-board.js?v=hkg-snapshot-1"></script></head><body>
+</style><style>body:not(.web-unlocked)>:not(#web-key-gate):not(script):not(style){visibility:hidden!important}#web-key-gate{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;background:#091321;color:#e9f2ff;font:16px system-ui,sans-serif;visibility:visible}#web-key-gate form{width:min(420px,90vw);padding:24px;box-sizing:border-box;background:#12243a;border:1px solid #315373;border-radius:12px}#web-key-gate input,#web-key-gate button{box-sizing:border-box;width:100%;padding:12px;margin-top:12px;font:inherit}#web-key-gate button{cursor:pointer;background:#16a6ec;color:#06121d;border:0;border-radius:5px}#web-snapshot-skip{background:#203c56!important;color:#e7f2ff!important;border:1px solid #456581!important}body[data-web-board-mode=snapshot] #nav button:disabled{opacity:.38;cursor:not-allowed}#web-key-gate p{line-height:1.5}#web-key-gate [role=alert]{color:#ffb2ad}</style><link rel="stylesheet" href="./web-fonts.css"><script src="./web-board.js?v=dual-source-2"></script></head><body>
 <header><div class="airport"><div id="code">HKG</div><div class="airport-meta"><span id="notice"></span></div></div><button id="board-switch" type="button" aria-controls="boards"><span aria-hidden="true">⇄</span><span id="board-switch-label"></span></button><div class="header-tools"><button id="refresh-board" type="button" aria-label="Refresh flight data" title="Refresh flight data"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg></button><div class="clockblock"><div id="clock">--:--:--</div><small id="date"></small></div></div></header>
 <nav id="nav" aria-label="Airport selection"></nav>
 <main id="boards" data-board="dep"><section data-direction="dep"><h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20h20v2H2zM3 10l2-1 4 4 5-2-4-7 2-1 7 6 3-1c2-.7 3 1.6 1 2.5L8 17z"/></svg><span id="dep-title"></span><span class="page-controls"><button type="button" data-board-page="dep" data-step="-1" aria-label="上一页">‹</button><button type="button" data-board-page="dep" data-step="1" aria-label="下一页">›</button></span><span id="dep-page" class="page-indicator"></span></h2><div class="head" id="dep-head"></div><div id="dep" class="rows"></div></section>
@@ -422,7 +422,7 @@ function sorted(rows){return [...rows].sort((a,b)=>{
 const hkStatusLabels={
   'dep':[['已起飞','已起飛','Departed'],'good'],
   'landed':[['已降落','已降落','Landed'],'good'],
-  'at gate':[['已到登机口','已到登機口','At gate'],'good'],
+  'at gate':[['已抵登机口','已抵閘口','At gate'],'good'],
   'est at':[['预计','預計','Estimated'],'muted'],
   'boarding soon':[['即将登机','即將登機','Boarding soon'],'good']
 };
@@ -802,7 +802,7 @@ let noticeIndex=0,noticeSource='';
 function footer(){
   const t=Math.min(data.dep?.updated||0,data.arr?.updated||0);
   const source=data.source||'';
-  const names={'VariFlight 1':['飞常准 1','飛常準 1','VariFlight 1'],
+  const names={'VariFlight':['飞常准','飛常準','VariFlight'],'VariFlight 1':['飞常准 1','飛常準 1','VariFlight 1'],
     'VariFlight 2':['飞常准 2','飛常準 2','VariFlight 2'],
     'AirLabs':['AirLabs','AirLabs','AirLabs'],'HKIA':['香港快照','香港快照','HKIA snapshot']};
   const combined=source.startsWith('HKIA + ');
@@ -817,7 +817,7 @@ function footer(){
   else if(data.snapshot_stale)notice.textContent=['香港历史快照 · ','香港歷史快照 · ','Archived HKG snapshot · '][lang]+time;
   else if(data.snapshot_cached)notice.textContent=['香港缓存快照 · ','香港快取快照 · ','Cached HKG snapshot · '][lang]+time;
   notice.classList.toggle('warn',!!data.error||connection==='offline'||!t||!!data.snapshot_stale);
-  notice.title=data.snapshot_mode?'Airport Authority Hong Kong / DATA.GOV.HK · '+notice.textContent:(data.error||providers.map(([p,v])=>nameOf(p)+': '+lastUpdateLabel(v)).join(' / '));
+  notice.title=(data.snapshot_mode||combined)?'Airport Authority Hong Kong / DATA.GOV.HK · '+notice.textContent:(data.error||providers.map(([p,v])=>nameOf(p)+': '+lastUpdateLabel(v)).join(' / '));
   queueScroll();
 }
 // CSS animations follow the browser compositor's display refresh rate.

@@ -26,13 +26,16 @@ Wallpaper Engine 由 Start.cmd 启动并生成项目，服务仅监听 127.0.0.1
 
 ## GitHub Pages 网页版
 
-保留 AirLabs 密钥弹窗。点「跳过 · 只看香港快照」后，仅香港机场（HKG）可用，不请求 AirLabs、飞常准或本机服务，也不需要密钥。数据来自机场管理局经 [DATA.GOV.HK](https://data.gov.hk/en-data/dataset/aahk-team1-flight-info) 公布的资料，网页读取 [Milleleaf 的公开快照](https://huggingface.co/datasets/milleleaf/hk-airport-flights)，遵循 [DATA.GOV.HK 使用条款](https://data.gov.hk/en/terms-and-conditions)。前端每 5 分钟最多检查一次新快照，保留源数据时间；上游异常时回退到最近一次缓存，过旧标为历史快照，可用缓存超过 72 小时则提示不可用。它不保证实时，出行请核对航空公司或机场。
+网页版同一输入框可以识别 **AirLabs API Key** 和 **飞常准 MCP Key（cmcp.variflight.com）**，其它格式可手动选源。AirLabs 可直接在网页查询；飞常准未向浏览器开放读取必需的会话响应头，需由站主部署 `relay/variflight.mjs` 并配置网址后使用。未配置中转时，页面识别但不发送飞常准密钥。本机版不受这个限制。密钥不会提交到 GitHub。香港机场的公开快照优先补充实际状态、登机口和接机大堂；仅有排班、机场未明确播报状态时标为「计划／預定／Scheduled」。跳过密钥仍只显示香港快照。
+
+
+保留密钥弹窗。点「跳过 · 只看香港快照」后，仅香港机场（HKG）可用，不请求 AirLabs、飞常准或本机服务，也不需要密钥。数据来自机场管理局经 [DATA.GOV.HK](https://data.gov.hk/en-data/dataset/aahk-team1-flight-info) 公布的资料，网页读取 [Milleleaf 的公开快照](https://huggingface.co/datasets/milleleaf/hk-airport-flights)，遵循 [DATA.GOV.HK 使用条款](https://data.gov.hk/en/terms-and-conditions)。前端每 5 分钟最多检查一次新快照，保留源数据时间；上游异常时回退到最近一次缓存，过旧标为历史快照，可用缓存超过 72 小时则提示不可用。它不保证实时，出行请核对航空公司或机场。
 
 
 
-网页入口位于 `docs/index.html`。GitHub Pages 使用 `main` 分支的 `docs` 目录。打开网页后，每位访问者都需要输入自己的 AirLabs API 密钥，验证成功后才显示航班。密钥仅保存在当前页面内存，直接发送到 AirLabs。关闭或锁定页面后需要重新输入。
+网页入口位于 `docs/index.html`。GitHub Pages 使用 `main` 分支的 `docs` 目录。开屏弹窗可输入自己的密钥，也可跳过。已填写的密钥仅保存在当前页面内存，关闭或锁定页面后需重新输入。
 
-网页版使用 AirLabs 航班计划接口，数据字段和额度取决于账户权限。香港航班在页面打开期间按半小时检查，其他机场在选择时查询。手动刷新有五分钟冷却。香港时间 00:00 至 07:00 暂停自动查询。网页版不运行 Python，也不提供本机版本的香港快照融合及飞常准备用源。
+网页版使用 AirLabs 航班计划接口，数据字段和额度取决于账户权限。香港航班在页面打开期间按半小时检查，其他机场在选择时查询。手动刷新有五分钟冷却。香港时间 00:00 至 07:00 暂停自动查询。网页版不运行 Python。香港快照只在足够新时与密钥来源数据合并，不会把过旧快照当作当前机场状态。
 
 字体和航司 SVG 随 `docs` 自托管。IBM Plex 使用 SIL Open Font License，授权文件位于 `docs/fonts`。航司标识来源见 `docs/airline-logos/SOURCES.md`，商标归各权利人所有。Frutiger、Myriad 等商业字体不会随项目分发，网页使用 IBM Plex 替代。
 
