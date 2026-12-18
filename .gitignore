@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*.dpapi
+*.log
+*.bak
+*.backup-*
+*.tmp
+.env
+.env.*
+!.env.example
+key.txt
+*key*.txt
+*token*.txt
+*credentials*.json
+AirportBoardLocal/
+*.sqlite*
+*.jsonl*

@@ -1,0 +1,35 @@
+# FlightBoard HTML 航班大屏
+
+由用户提供的 FlightBoard-windows.zip 静态解包，提取原版 ui.html 与机场数据库，参考开源 host.py 的飞常准 MCP 请求流程、字段定义。原版 UI 是硬件设置页；原版 host.py 在串口屏连接后才请求航班，所以本版独立提供无需硬件的 HTML 航显。原版未运行或改动。原项目 https://github.com/Hacintosh-Lee/flight-board-display ，许可见 LICENSE-upstream.txt。本版复用 EXE 内的 airports.json（4008 条机场记录），用于航班目的地名称匹配。默认可选 HKG/CAN/ZUH/SZX/MFM 五个机场，均为 UTC+8。
+
+## 启动
+
+1. 解压到固定目录。需要 Python 3.9+，无需 pip 安装依赖。Windows 双击 Start.cmd。
+2. 运行 Start.cmd --setup-key 可在本机输入飞常准和 AirLabs 密钥。留空保留原密钥。AirLabs 申请地址为 https://www.airlabs.co/signup 。也可使用同目录的 variflight_key.txt 或 VARIFLIGHT_KEY 环境变量。无需将密钥发送给 ChatGPT。
+3. Start.cmd 启动本地后台服务，并将 FlightBoard HTML 壁纸应用到 Wallpaper Engine 的 0 号显示器。当前 Windows 用户的启动文件夹已配置自启，登录后自动执行。无需双击 index.html。
+4. 首次启动若没有密钥，会显示本机输入框。密钥使用当前 Windows 用户的 DPAPI 加密保存至 %LOCALAPPDATA%\AirportBoardLocal。可运行 Start.cmd --setup-key 更新密钥。若原版 EXE 正在运行且使用同一密钥，建议先退出，避免重复消耗额度。
+
+## Wallpaper Engine 与后台
+
+launch_board.py 从原始 index.html 生成 Wallpaper Engine 网页项目，连接 127.0.0.1:8378 的本地服务。修改原始 HTML 后再次运行 Start.cmd 即可重新生成项目。服务日志位于 %LOCALAPPDATA%\AirportBoardLocal。启动文件夹中的 FlightBoard HTML 快捷方式可删除以关闭自启。浏览器调试入口为 http://127.0.0.1:8378/ ，可用 ?airport=HKG 等参数选择机场。
+
+## 数据源与额度
+
+仅 HKG 每 60 分钟自动取数。其他机场仅在手动点击时取数，五分钟内重复点击复用缓存。页面每 15 秒读取本地快照，翻页和语言切换不请求数据商。页面筛选计划、预计或实际时间仍在当前时刻之后的航班，优先实际时间，其次预计时间，再次计划时间。数据商接口本身不支持按当前时间过滤，因此筛选在本地完成。
+
+优先使用飞常准 1 号。失败后尝试飞常准 2 号，两者均不可用时才尝试 AirLabs。鉴权、额度等错误暂停该数据源约六小时，其他错误暂停约五分钟。AirLabs 每个方向只取一次，免费版最多返回 50 条。页面仅翻阅已取得的数据，不额外请求。两源密钥通过 Windows DPAPI 保存在当前用户目录。首次配置 AirLabs 后即可参与故障切换。离线或双源失败时保留上次缓存。
+
+Wallpaper Engine 由 Start.cmd 启动并生成项目，服务仅监听 127.0.0.1:8378。
+
+密钥设置使用 Start.cmd --setup-key。飞常准 2 号也使用当前 Windows 用户的 DPAPI 加密保存。
+
+
+## GitHub Pages 网页版
+
+网页入口位于 `docs/index.html`。GitHub Pages 使用 `main` 分支的 `docs` 目录。打开网页后，每位访问者都需要输入自己的 AirLabs API 密钥，验证成功后才显示航班。密钥仅保存在当前页面内存，直接发送到 AirLabs。关闭或锁定页面后需要重新输入。
+
+网页版使用 AirLabs 航班计划接口，数据字段和额度取决于账户权限。香港航班在页面打开期间按半小时检查，其他机场在选择时查询。手动刷新有五分钟冷却。香港时间 00:00 至 07:00 暂停自动查询。网页版不运行 Python，也不提供本机版本的香港快照融合及飞常准备用源。
+
+字体和航司 SVG 随 `docs` 自托管。IBM Plex 使用 SIL Open Font License，授权文件位于 `docs/fonts`。航司标识来源见 `docs/airline-logos/SOURCES.md`，商标归各权利人所有。Frutiger、Myriad 等商业字体不会随项目分发，网页使用 IBM Plex 替代。
+
+网页输入框用于提供访问者自己的数据服务密钥。静态页面无法隐藏公开源码或充当服务端身份认证。请勿把密钥提交到仓库。

@@ -1,0 +1,18 @@
+{
+  "XMN": [
+    {
+      "from": "2027-01-21",
+      "names": ["厦门翔安", "廈門翔安", "Xiamen"],
+      "source": "https://www.singaporeair.com/en_UK/gb/corporate/newsroom/newsalert-listing/relocation-of-xiamen-operations-to-xiamen-xiang-an-international/",
+      "status": "planned"
+    }
+  ],
+  "HET": [
+    {
+      "from": "2026-11-26",
+      "names": ["呼和浩特盛乐", "呼和浩特盛樂", "Hohhot"],
+      "source": "https://global.ceair.com/global/static/Announcement/AnnouncementMessage/notices/202611/t20261119_30722.html",
+      "status": "confirmed"
+    }
+  ]
+}

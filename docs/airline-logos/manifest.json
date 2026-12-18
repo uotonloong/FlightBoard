@@ -1,0 +1,4846 @@
+{
+  "iata": {
+    "A3": {
+      "file": "ss-aegean-airlines.svg",
+      "name": "Aegean Airlines",
+      "source": "Soaring Symbols"
+    },
+    "EI": {
+      "file": "ss-aer-lingus.svg",
+      "name": "Aer Lingus",
+      "source": "Soaring Symbols"
+    },
+    "AR": {
+      "file": "ss-aerolineas-argentinas.svg",
+      "name": "Aerolíneas Argentinas",
+      "source": "Soaring Symbols"
+    },
+    "AM": {
+      "file": "ss-aeromexico.svg",
+      "name": "Aeroméxico",
+      "source": "Soaring Symbols"
+    },
+    "8U": {
+      "file": "ss-afriqiyah-airways.svg",
+      "name": "Afriqiyah Airways",
+      "source": "Soaring Symbols"
+    },
+    "ZB": {
+      "file": "ss-air-albania.svg",
+      "name": "Air Albania",
+      "source": "Soaring Symbols"
+    },
+    "AH": {
+      "file": "ss-air-algerie.svg",
+      "name": "Air Algérie",
+      "source": "Soaring Symbols"
+    },
+    "G9": {
+      "file": "ss-air-arabia.svg",
+      "name": "Air Arabia",
+      "source": "Soaring Symbols"
+    },
+    "KC": {
+      "file": "ss-air-astana.svg",
+      "name": "Air Astana",
+      "source": "Soaring Symbols"
+    },
+    "AB": {
+      "file": "ss-air-berlin.svg",
+      "name": "Air Berlin",
+      "source": "Soaring Symbols"
+    },
+    "BP": {
+      "file": "ss-air-botswana.svg",
+      "name": "Air Botswana",
+      "source": "Soaring Symbols"
+    },
+    "2J": {
+      "file": "ss-air-burkina.svg",
+      "name": "Air Burkina",
+      "source": "Soaring Symbols"
+    },
+    "BX": {
+      "file": "ss-air-busan.svg",
+      "name": "Air Busan",
+      "source": "Soaring Symbols"
+    },
+    "AC": {
+      "file": "ss-air-canada.svg",
+      "name": "Air Canada",
+      "source": "Soaring Symbols"
+    },
+    "CA": {
+      "file": "ss-air-china.svg",
+      "name": "Air China",
+      "source": "Soaring Symbols"
+    },
+    "EN": {
+      "file": "ss-air-dolomiti.svg",
+      "name": "Air Dolomiti",
+      "source": "Soaring Symbols"
+    },
+    "UX": {
+      "file": "ss-air-europa.svg",
+      "name": "Air Europa",
+      "source": "Soaring Symbols"
+    },
+    "AF": {
+      "file": "ss-air-france.svg",
+      "name": "Air France",
+      "source": "Soaring Symbols"
+    },
+    "GL": {
+      "file": "ss-air-greenland.svg",
+      "name": "Air Greenland",
+      "source": "Soaring Symbols"
+    },
+    "LD": {
+      "file": "ss-air-hong-kong.svg",
+      "name": "Air Hong Kong",
+      "source": "Soaring Symbols"
+    },
+    "AI": {
+      "file": "ss-air-india.svg",
+      "name": "Air India",
+      "source": "Soaring Symbols"
+    },
+    "NX": {
+      "file": "ss-air-macau.svg",
+      "name": "Air Macau",
+      "source": "Soaring Symbols"
+    },
+    "MD": {
+      "file": "ss-air-madagascar.svg",
+      "name": "Air Madagascar",
+      "source": "Soaring Symbols"
+    },
+    "KM": {
+      "file": "ss-km-malta-airlines.svg",
+      "name": "KM Malta Airlines",
+      "source": "Soaring Symbols"
+    },
+    "MK": {
+      "file": "ss-air-mauritius.svg",
+      "name": "Air Mauritius",
+      "source": "Soaring Symbols"
+    },
+    "TM": {
+      "file": "ss-air-mozambique.svg",
+      "name": "Air Mozambique",
+      "source": "Soaring Symbols"
+    },
+    "NZ": {
+      "file": "ss-air-new-zealand.svg",
+      "name": "Air New Zealand",
+      "source": "Soaring Symbols"
+    },
+    "PX": {
+      "file": "ss-air-niugini.svg",
+      "name": "Air Niugini",
+      "source": "Soaring Symbols"
+    },
+    "RS": {
+      "file": "ss-air-seoul.svg",
+      "name": "Air Seoul",
+      "source": "Soaring Symbols"
+    },
+    "JU": {
+      "file": "ss-air-serbia.svg",
+      "name": "Air Serbia",
+      "source": "Soaring Symbols"
+    },
+    "TN": {
+      "file": "ss-air-tahiti-nui.svg",
+      "name": "Air Tahiti Nui",
+      "source": "Soaring Symbols"
+    },
+    "TC": {
+      "file": "ss-air-tanzania.svg",
+      "name": "Air Tanzania",
+      "source": "Soaring Symbols"
+    },
+    "TS": {
+      "file": "ss-air-transat.svg",
+      "name": "Air Transat",
+      "source": "Soaring Symbols"
+    },
+    "AK": {
+      "file": "ss-airasia.svg",
+      "name": "AirAsia",
+      "source": "Soaring Symbols"
+    },
+    "BT": {
+      "file": "ss-airbaltic.svg",
+      "name": "airBaltic",
+      "source": "Soaring Symbols"
+    },
+    "VF": {
+      "file": "ss-ajet.svg",
+      "name": "AJet",
+      "source": "Soaring Symbols"
+    },
+    "QP": {
+      "file": "ss-akasa-air.svg",
+      "name": "Akasa Air",
+      "source": "Soaring Symbols"
+    },
+    "AS": {
+      "file": "ss-alaska-airlines.svg",
+      "name": "Alaska Airlines",
+      "source": "Soaring Symbols"
+    },
+    "AZ": {
+      "file": "ss-ita-airways.svg",
+      "name": "ITA Airways",
+      "source": "Soaring Symbols"
+    },
+    "NH": {
+      "file": "nh-wordmark.svg",
+      "name": "All Nippon Airways",
+      "source": "Soaring Symbols"
+    },
+    "G4": {
+      "file": "ss-allegiant-air.svg",
+      "name": "Allegiant Air",
+      "source": "Soaring Symbols"
+    },
+    "AA": {
+      "file": "ss-american-airlines.svg",
+      "name": "American Airlines",
+      "source": "Soaring Symbols"
+    },
+    "FG": {
+      "file": "ss-ariana-afghan-airlines.svg",
+      "name": "Ariana Afghan Airlines",
+      "source": "Soaring Symbols"
+    },
+    "OZ": {
+      "file": "ss-asiana-airlines.svg",
+      "name": "Asiana Airlines",
+      "source": "Soaring Symbols"
+    },
+    "RC": {
+      "file": "ss-atlantic-airways.svg",
+      "name": "Atlantic Airways",
+      "source": "Soaring Symbols"
+    },
+    "5Y": {
+      "file": "ss-atlas-air.svg",
+      "name": "Atlas Air",
+      "source": "Soaring Symbols"
+    },
+    "GR": {
+      "file": "ss-aurigny-air-services.svg",
+      "name": "Aurigny Air Services",
+      "source": "Soaring Symbols"
+    },
+    "OS": {
+      "file": "ss-austrian-airlines.svg",
+      "name": "Austrian Airlines",
+      "source": "Soaring Symbols"
+    },
+    "XP": {
+      "file": "ss-avelo-airlines.svg",
+      "name": "Avelo Airlines",
+      "source": "Soaring Symbols"
+    },
+    "AV": {
+      "file": "ss-avianca.svg",
+      "name": "Avianca",
+      "source": "Soaring Symbols"
+    },
+    "J2": {
+      "file": "ss-azerbaijan-airlines.svg",
+      "name": "Azerbaijan Airlines",
+      "source": "Soaring Symbols"
+    },
+    "AD": {
+      "file": "ss-azul-brazilian-airlines.svg",
+      "name": "Azul Brazilian Airlines",
+      "source": "Soaring Symbols"
+    },
+    "UP": {
+      "file": "ss-bahamasair.svg",
+      "name": "Bahamasair",
+      "source": "Soaring Symbols"
+    },
+    "QH": {
+      "file": "ss-bamboo-airways.svg",
+      "name": "Bamboo Airways",
+      "source": "Soaring Symbols"
+    },
+    "PG": {
+      "file": "ss-bangkok-airways.svg",
+      "name": "Bangkok Airways",
+      "source": "Soaring Symbols"
+    },
+    "B2": {
+      "file": "ss-belavia.svg",
+      "name": "Belavia",
+      "source": "Soaring Symbols"
+    },
+    "2T": {
+      "file": "ss-bermudair.svg",
+      "name": "BermudAir",
+      "source": "Soaring Symbols"
+    },
+    "BG": {
+      "file": "ss-biman-bangladesh-airlines.svg",
+      "name": "Biman Bangladesh Airlines",
+      "source": "Soaring Symbols"
+    },
+    "NT": {
+      "file": "ss-binter-canarias.svg",
+      "name": "Binter Canarias",
+      "source": "Soaring Symbols"
+    },
+    "OB": {
+      "file": "ss-boliviana-de-aviacion.svg",
+      "name": "Boliviana de Aviación",
+      "source": "Soaring Symbols"
+    },
+    "MX": {
+      "file": "ss-breeze-airways.svg",
+      "name": "Breeze Airways",
+      "source": "Soaring Symbols"
+    },
+    "BA": {
+      "file": "ba-mark.svg",
+      "name": "British Airways",
+      "source": "Soaring Symbols cropped view box"
+    },
+    "SN": {
+      "file": "ss-brussels-airlines.svg",
+      "name": "Brussels Airlines",
+      "source": "Soaring Symbols"
+    },
+    "FB": {
+      "file": "ss-bulgaria-air.svg",
+      "name": "Bulgaria Air",
+      "source": "Soaring Symbols"
+    },
+    "VR": {
+      "file": "ss-cabo-verde-airlines.svg",
+      "name": "Cabo Verde Airlines",
+      "source": "Soaring Symbols"
+    },
+    "CV": {
+      "file": "ss-cargolux.svg",
+      "name": "Cargolux",
+      "source": "Soaring Symbols"
+    },
+    "C8": {
+      "file": "ss-cargolux-italia.svg",
+      "name": "Cargolux Italia",
+      "source": "Soaring Symbols"
+    },
+    "CX": {
+      "file": "ss-cathay-pacific.svg",
+      "name": "Cathay Pacific",
+      "source": "Soaring Symbols"
+    },
+    "5J": {
+      "file": "ss-cebu-pacific.svg",
+      "name": "Cebu Pacific",
+      "source": "Soaring Symbols"
+    },
+    "C2": {
+      "file": "ss-ceiba-intercontinental.svg",
+      "name": "CEIBA Intercontinental",
+      "source": "Soaring Symbols"
+    },
+    "CI": {
+      "file": "china-airlines-plum.png",
+      "name": "China Airlines",
+      "source": "China Airlines official dark-background emblem crop"
+    },
+    "MU": {
+      "file": "ss-china-eastern-airlines.svg",
+      "name": "China Eastern Airlines",
+      "source": "Soaring Symbols"
+    },
+    "G5": {
+      "file": "ss-china-express-airlines.svg",
+      "name": "China Express Airlines",
+      "source": "Soaring Symbols"
+    },
+    "CZ": {
+      "file": "ss-china-southern-airlines.svg",
+      "name": "China Southern Airlines",
+      "source": "Soaring Symbols"
+    },
+    "DE": {
+      "file": "ss-condor.svg",
+      "name": "Condor",
+      "source": "Soaring Symbols"
+    },
+    "CM": {
+      "file": "ss-copa-airlines.svg",
+      "name": "Copa Airlines",
+      "source": "Soaring Symbols"
+    },
+    "CU": {
+      "file": "ss-cubana-de-aviacion.svg",
+      "name": "Cubana de Aviación",
+      "source": "Soaring Symbols"
+    },
+    "CY": {
+      "file": "ss-cyprus-airways.svg",
+      "name": "Cyprus Airways",
+      "source": "Soaring Symbols"
+    },
+    "DL": {
+      "file": "ss-delta-air-lines.svg",
+      "name": "Delta Air Lines",
+      "source": "Soaring Symbols"
+    },
+    "ZE": {
+      "file": "ze-wordmark.svg",
+      "name": "Eastar Jet",
+      "source": "Soaring Symbols cropped view box"
+    },
+    "U2": {
+      "file": "ss-easyjet.svg",
+      "name": "easyJet",
+      "source": "Soaring Symbols"
+    },
+    "MS": {
+      "file": "ss-egyptair.svg",
+      "name": "EgyptAir",
+      "source": "Soaring Symbols"
+    },
+    "LY": {
+      "file": "ss-el-al.svg",
+      "name": "El Al",
+      "source": "Soaring Symbols"
+    },
+    "EK": {
+      "file": "ss-emirates.svg",
+      "name": "Emirates",
+      "source": "Soaring Symbols"
+    },
+    "ET": {
+      "file": "ss-ethiopian-airlines.svg",
+      "name": "Ethiopian Airlines",
+      "source": "Soaring Symbols"
+    },
+    "EW": {
+      "file": "ss-eurowings.svg",
+      "name": "Eurowings",
+      "source": "Soaring Symbols"
+    },
+    "BR": {
+      "file": "ss-eva-air.svg",
+      "name": "EVA Air",
+      "source": "Soaring Symbols"
+    },
+    "ZD": {
+      "file": "ss-ewa-air.svg",
+      "name": "Ewa Air",
+      "source": "Soaring Symbols"
+    },
+    "FJ": {
+      "file": "ss-fiji-airways.svg",
+      "name": "Fiji Airways",
+      "source": "Soaring Symbols"
+    },
+    "AY": {
+      "file": "ay-symbol.svg",
+      "name": "Finnair",
+      "source": "Soaring Symbols"
+    },
+    "FY": {
+      "file": "ss-firefly.svg",
+      "name": "Firefly",
+      "source": "Soaring Symbols"
+    },
+    "BE": {
+      "file": "ss-flybe.svg",
+      "name": "Flybe",
+      "source": "Soaring Symbols"
+    },
+    "FZ": {
+      "file": "ss-flydubai.svg",
+      "name": "flydubai",
+      "source": "Soaring Symbols"
+    },
+    "XY": {
+      "file": "ss-flynas.svg",
+      "name": "flynas",
+      "source": "Soaring Symbols"
+    },
+    "F9": {
+      "file": "ss-frontier-airlines.svg",
+      "name": "Frontier Airlines",
+      "source": "Soaring Symbols"
+    },
+    "GA": {
+      "file": "ss-garuda-indonesia.svg",
+      "name": "Garuda Indonesia",
+      "source": "Soaring Symbols"
+    },
+    "A9": {
+      "file": "ss-georgian-airways.svg",
+      "name": "Georgian Airways",
+      "source": "Soaring Symbols"
+    },
+    "G3": {
+      "file": "ss-gol-linhas-aereas.svg",
+      "name": "Gol Linhas Aéreas",
+      "source": "Soaring Symbols"
+    },
+    "GF": {
+      "file": "ss-gulf-air.svg",
+      "name": "Gulf Air",
+      "source": "Soaring Symbols"
+    },
+    "HU": {
+      "file": "ss-hainan-airlines.svg",
+      "name": "Hainan Airlines",
+      "source": "Soaring Symbols"
+    },
+    "UO": {
+      "file": "uo-mark.svg",
+      "name": "HK Express",
+      "source": "Soaring Symbols cropped view box"
+    },
+    "IB": {
+      "file": "ss-iberia.svg",
+      "name": "Iberia",
+      "source": "Soaring Symbols"
+    },
+    "FI": {
+      "file": "ss-icelandair.svg",
+      "name": "Icelandair",
+      "source": "Soaring Symbols"
+    },
+    "6E": {
+      "file": "ss-indigo.svg",
+      "name": "IndiGo",
+      "source": "Soaring Symbols"
+    },
+    "JL": {
+      "file": "ss-japan-airlines.svg",
+      "name": "Japan Airlines",
+      "source": "Soaring Symbols"
+    },
+    "J9": {
+      "file": "ss-jazeera-airways.svg",
+      "name": "Jazeera Airways",
+      "source": "Soaring Symbols"
+    },
+    "7C": {
+      "file": "ss-jeju-air.svg",
+      "name": "Jeju Air",
+      "source": "Soaring Symbols"
+    },
+    "LS": {
+      "file": "ss-jet2com.svg",
+      "name": "Jet2.com",
+      "source": "Soaring Symbols"
+    },
+    "B6": {
+      "file": "ss-jetblue-airways.svg",
+      "name": "JetBlue Airways",
+      "source": "Soaring Symbols"
+    },
+    "JQ": {
+      "file": "ss-jetstar.svg",
+      "name": "Jetstar",
+      "source": "Soaring Symbols"
+    },
+    "LJ": {
+      "file": "ss-jin-air.svg",
+      "name": "Jin Air",
+      "source": "Soaring Symbols"
+    },
+    "HO": {
+      "file": "ss-juneyao-air.svg",
+      "name": "Juneyao Air",
+      "source": "Soaring Symbols"
+    },
+    "8K": {
+      "file": "ss-k-mile-air.svg",
+      "name": "K-Mile Air",
+      "source": "Soaring Symbols"
+    },
+    "KL": {
+      "file": "ss-klm.svg",
+      "name": "KLM",
+      "source": "Soaring Symbols"
+    },
+    "KE": {
+      "file": "ss-korean-air.svg",
+      "name": "Korean Air",
+      "source": "Soaring Symbols"
+    },
+    "KU": {
+      "file": "ss-kuwait-airways.svg",
+      "name": "Kuwait Airways",
+      "source": "Soaring Symbols"
+    },
+    "LA": {
+      "file": "ss-latam-airlines-chile.svg",
+      "name": "LATAM Airlines Chile",
+      "source": "Soaring Symbols"
+    },
+    "UC": {
+      "file": "ss-latam-cargo-chile.svg",
+      "name": "LATAM Cargo Chile",
+      "source": "Soaring Symbols"
+    },
+    "LL": {
+      "file": "ss-level.svg",
+      "name": "Level",
+      "source": "Soaring Symbols"
+    },
+    "JT": {
+      "file": "ss-lion-air.svg",
+      "name": "Lion Air",
+      "source": "Soaring Symbols"
+    },
+    "LO": {
+      "file": "ss-lot-polish-airlines.svg",
+      "name": "LOT Polish Airlines",
+      "source": "Soaring Symbols"
+    },
+    "LG": {
+      "file": "ss-luxair.svg",
+      "name": "Luxair",
+      "source": "Soaring Symbols"
+    },
+    "MH": {
+      "file": "ss-malaysia-airlines.svg",
+      "name": "Malaysia Airlines",
+      "source": "Soaring Symbols"
+    },
+    "ME": {
+      "file": "ss-middle-east-airlines.svg",
+      "name": "Middle East Airlines",
+      "source": "Soaring Symbols"
+    },
+    "UB": {
+      "file": "ss-myanmar-national-airlines.svg",
+      "name": "Myanmar National Airlines",
+      "source": "Soaring Symbols"
+    },
+    "N4": {
+      "file": "ss-nordwind-airlines.svg",
+      "name": "Nordwind Airlines",
+      "source": "Soaring Symbols"
+    },
+    "DY": {
+      "file": "ss-norwegian-air-shuttle.svg",
+      "name": "Norwegian Air Shuttle",
+      "source": "Soaring Symbols"
+    },
+    "OA": {
+      "file": "ss-olympic-air.svg",
+      "name": "Olympic Air",
+      "source": "Soaring Symbols"
+    },
+    "WY": {
+      "file": "ss-oman-air.svg",
+      "name": "Oman Air",
+      "source": "Soaring Symbols"
+    },
+    "BL": {
+      "file": "ss-pacific-airlines.svg",
+      "name": "Pacific Airlines",
+      "source": "Soaring Symbols"
+    },
+    "PK": {
+      "file": "ss-pakistan-international-airlines.svg",
+      "name": "Pakistan International Airlines",
+      "source": "Soaring Symbols"
+    },
+    "ZP": {
+      "file": "ss-paranair.svg",
+      "name": "Paranair",
+      "source": "Soaring Symbols"
+    },
+    "WE": {
+      "file": "ss-parata-air.svg",
+      "name": "Parata Air",
+      "source": "Soaring Symbols"
+    },
+    "MM": {
+      "file": "ss-peach-aviation.svg",
+      "name": "Peach Aviation",
+      "source": "Soaring Symbols"
+    },
+    "PC": {
+      "file": "ss-pegasus-airlines.svg",
+      "name": "Pegasus Airlines",
+      "source": "Soaring Symbols"
+    },
+    "PR": {
+      "file": "ss-philippine-airlines.svg",
+      "name": "Philippine Airlines",
+      "source": "Soaring Symbols"
+    },
+    "QF": {
+      "file": "ss-qantas.svg",
+      "name": "Qantas",
+      "source": "Soaring Symbols"
+    },
+    "RX": {
+      "file": "ss-riyadh-air.svg",
+      "name": "Riyadh Air",
+      "source": "Soaring Symbols"
+    },
+    "AT": {
+      "file": "ss-royal-air-maroc.svg",
+      "name": "Royal Air Maroc",
+      "source": "Soaring Symbols"
+    },
+    "BI": {
+      "file": "ss-royal-brunei-airlines.svg",
+      "name": "Royal Brunei Airlines",
+      "source": "Soaring Symbols"
+    },
+    "WB": {
+      "file": "ss-rwandair.svg",
+      "name": "RwandAir",
+      "source": "Soaring Symbols"
+    },
+    "FR": {
+      "file": "ss-ryanair.svg",
+      "name": "Ryanair",
+      "source": "Soaring Symbols"
+    },
+    "S7": {
+      "file": "ss-s7-airlines.svg",
+      "name": "S7 Airlines",
+      "source": "Soaring Symbols"
+    },
+    "SV": {
+      "file": "ss-saudia.svg",
+      "name": "Saudia",
+      "source": "Soaring Symbols"
+    },
+    "SK": {
+      "file": "ss-scandinavian-airlines.svg",
+      "name": "Scandinavian Airlines",
+      "source": "Soaring Symbols"
+    },
+    "TR": {
+      "file": "ss-scoot.svg",
+      "name": "Scoot",
+      "source": "Soaring Symbols"
+    },
+    "SC": {
+      "file": "ss-shandong-airlines.svg",
+      "name": "Shandong Airlines",
+      "source": "Soaring Symbols"
+    },
+    "ZH": {
+      "file": "ss-shenzhen-airlines.svg",
+      "name": "Shenzhen Airlines",
+      "source": "Soaring Symbols"
+    },
+    "3U": {
+      "file": "ss-sichuan-airlines.svg",
+      "name": "Sichuan Airlines",
+      "source": "Soaring Symbols"
+    },
+    "3M": {
+      "file": "ss-silver-airways.svg",
+      "name": "Silver Airways",
+      "source": "Soaring Symbols"
+    },
+    "SQ": {
+      "file": "ss-singapore-airlines.svg",
+      "name": "Singapore Airlines",
+      "source": "Soaring Symbols"
+    },
+    "IE": {
+      "file": "ss-solomon-airlines.svg",
+      "name": "Solomon Airlines",
+      "source": "Soaring Symbols"
+    },
+    "SZ": {
+      "file": "ss-somon-air.svg",
+      "name": "Somon Air",
+      "source": "Soaring Symbols"
+    },
+    "SG": {
+      "file": "ss-spicejet.svg",
+      "name": "SpiceJet",
+      "source": "Soaring Symbols"
+    },
+    "NK": {
+      "file": "ss-spirit-airlines.svg",
+      "name": "Spirit Airlines",
+      "source": "Soaring Symbols"
+    },
+    "UL": {
+      "file": "ss-srilankan-airlines.svg",
+      "name": "SriLankan Airlines",
+      "source": "Soaring Symbols"
+    },
+    "JX": {
+      "file": "ss-starlux-airlines.svg",
+      "name": "Starlux Airlines",
+      "source": "Soaring Symbols"
+    },
+    "9G": {
+      "file": "ss-sun-phuquoc-airways.svg",
+      "name": "Sun PhuQuoc Airways",
+      "source": "Soaring Symbols"
+    },
+    "PY": {
+      "file": "ss-surinam-airways.svg",
+      "name": "Surinam Airways",
+      "source": "Soaring Symbols"
+    },
+    "LX": {
+      "file": "ss-swiss-international-air-lines.svg",
+      "name": "Swiss International Air Lines",
+      "source": "Soaring Symbols"
+    },
+    "RB": {
+      "file": "ss-syrian-airlines.svg",
+      "name": "Syrian Airlines",
+      "source": "Soaring Symbols"
+    },
+    "DT": {
+      "file": "ss-taag-angola-airlines.svg",
+      "name": "TAAG Angola Airlines",
+      "source": "Soaring Symbols"
+    },
+    "TP": {
+      "file": "ss-tap-air-portugal.svg",
+      "name": "TAP Air Portugal",
+      "source": "Soaring Symbols"
+    },
+    "RO": {
+      "file": "ss-tarom.svg",
+      "name": "TAROM",
+      "source": "Soaring Symbols"
+    },
+    "TG": {
+      "file": "ss-thai-airways-international.svg",
+      "name": "Thai Airways International",
+      "source": "Soaring Symbols"
+    },
+    "SL": {
+      "file": "ss-thai-lion-air.svg",
+      "name": "Thai Lion Air",
+      "source": "Soaring Symbols"
+    },
+    "HV": {
+      "file": "ss-transavia.svg",
+      "name": "Transavia",
+      "source": "Soaring Symbols"
+    },
+    "TW": {
+      "file": "ss-trinity-airways.svg",
+      "name": "Trinity Airways",
+      "source": "Soaring Symbols"
+    },
+    "BY": {
+      "file": "ss-tui-airways.svg",
+      "name": "TUI Airways",
+      "source": "Soaring Symbols"
+    },
+    "TB": {
+      "file": "ss-tui-fly-belgium.svg",
+      "name": "TUI fly Belgium",
+      "source": "Soaring Symbols"
+    },
+    "TU": {
+      "file": "ss-tunisair.svg",
+      "name": "Tunisair",
+      "source": "Soaring Symbols"
+    },
+    "T5": {
+      "file": "ss-turkmenistan-airlines.svg",
+      "name": "Turkmenistan Airlines",
+      "source": "Soaring Symbols"
+    },
+    "UA": {
+      "file": "ss-united-airlines.svg",
+      "name": "United Airlines",
+      "source": "Soaring Symbols"
+    },
+    "5X": {
+      "file": "ss-ups-airlines.svg",
+      "name": "UPS Airlines",
+      "source": "Soaring Symbols"
+    },
+    "HY": {
+      "file": "ss-uzbekistan-airways.svg",
+      "name": "Uzbekistan Airways",
+      "source": "Soaring Symbols"
+    },
+    "JW": {
+      "file": "ss-vanilla-air.svg",
+      "name": "Vanilla Air",
+      "source": "Soaring Symbols"
+    },
+    "VJ": {
+      "file": "ss-vietjet-air.svg",
+      "name": "VietJet Air",
+      "source": "Soaring Symbols"
+    },
+    "VN": {
+      "file": "ss-vietnam-airlines.svg",
+      "name": "Vietnam Airlines",
+      "source": "Soaring Symbols"
+    },
+    "VU": {
+      "file": "ss-vietravel-airlines.svg",
+      "name": "Vietravel Airlines",
+      "source": "Soaring Symbols"
+    },
+    "VA": {
+      "file": "ss-virgin-australia.svg",
+      "name": "Virgin Australia",
+      "source": "Soaring Symbols"
+    },
+    "VB": {
+      "file": "ss-viva.svg",
+      "name": "Viva",
+      "source": "Soaring Symbols"
+    },
+    "Y4": {
+      "file": "ss-volaris.svg",
+      "name": "Volaris",
+      "source": "Soaring Symbols"
+    },
+    "V7": {
+      "file": "ss-volotea.svg",
+      "name": "Volotea",
+      "source": "Soaring Symbols"
+    },
+    "VY": {
+      "file": "ss-vueling.svg",
+      "name": "Vueling",
+      "source": "Soaring Symbols"
+    },
+    "WS": {
+      "file": "ss-westjet.svg",
+      "name": "WestJet",
+      "source": "Soaring Symbols"
+    },
+    "WM": {
+      "file": "ss-winair.svg",
+      "name": "Winair",
+      "source": "Soaring Symbols"
+    },
+    "W6": {
+      "file": "ss-wizz-air.svg",
+      "name": "Wizz Air",
+      "source": "Soaring Symbols"
+    },
+    "MF": {
+      "file": "ss-xiamenair.svg",
+      "name": "XiamenAir",
+      "source": "Soaring Symbols"
+    },
+    "SB": {
+      "file": "wf-ACI.svg",
+      "name": "Air Calin",
+      "source": "What is flying?"
+    },
+    "RU": {
+      "file": "wf-ABW.svg",
+      "name": "AirBridgeCargo",
+      "source": "What is flying?"
+    },
+    "KF": {
+      "file": "wf-ABB.svg",
+      "name": "Air Belgium",
+      "source": "What is flying?"
+    },
+    "SU": {
+      "file": "wf-AFL.svg",
+      "name": "Aeroflot Russian Airlines",
+      "source": "What is flying?"
+    },
+    "3H": {
+      "file": "wf-AIE.svg",
+      "name": "Air Inuit",
+      "source": "What is flying?"
+    },
+    "M6": {
+      "file": "wf-AJT.svg",
+      "name": "Amerijet International",
+      "source": "What is flying?"
+    },
+    "IZ": {
+      "file": "wf-AIZ.svg",
+      "name": "Arkia",
+      "source": "What is flying?"
+    },
+    "4O": {
+      "file": "wf-AIJ.svg",
+      "name": "Interjet",
+      "source": "What is flying?"
+    },
+    "YW": {
+      "file": "wf-ANE.svg",
+      "name": "Air Nostrum",
+      "source": "What is flying?"
+    },
+    "4C": {
+      "file": "wf-ARE.svg",
+      "name": "LATAM Airlines Colombia",
+      "source": "What is flying?"
+    },
+    "W3": {
+      "file": "wf-ARA.svg",
+      "name": "Arik Air",
+      "source": "What is flying?"
+    },
+    "EV": {
+      "file": "wf-ASQ.svg",
+      "name": "ExpressJet Airlines",
+      "source": "What is flying?"
+    },
+    "PS": {
+      "file": "wf-AUI.svg",
+      "name": "Ukraine International Airlines",
+      "source": "What is flying?"
+    },
+    "NF": {
+      "file": "wf-AVN.svg",
+      "name": "Air Vanuatu",
+      "source": "What is flying?"
+    },
+    "5N": {
+      "file": "wf-AUL.svg",
+      "name": "Smartavia",
+      "source": "What is flying?"
+    },
+    "7L": {
+      "file": "wf-AZG.svg",
+      "name": "Silk Way West Airlines",
+      "source": "What is flying?"
+    },
+    "QY": {
+      "file": "wf-BCS.svg",
+      "name": "European Air Transport",
+      "source": "What is flying?"
+    },
+    "0B": {
+      "file": "wf-BLA.svg",
+      "name": "Blue Air",
+      "source": "What is flying?"
+    },
+    "BV": {
+      "file": "wf-BPA.svg",
+      "name": "Blue Panorama Airlines",
+      "source": "What is flying?"
+    },
+    "XC": {
+      "file": "wf-CAI.svg",
+      "name": "Corendon Airlines",
+      "source": "What is flying?"
+    },
+    "MN": {
+      "file": "wf-CAW.svg",
+      "name": "Comair",
+      "source": "What is flying?"
+    },
+    "KX": {
+      "file": "wf-CAY.svg",
+      "name": "Cayman Airways",
+      "source": "What is flying?"
+    },
+    "XK": {
+      "file": "wf-CCM.svg",
+      "name": "Air Corsica",
+      "source": "What is flying?"
+    },
+    "W8": {
+      "file": "wf-CJT.svg",
+      "name": "Cargojet Airways",
+      "source": "What is flying?"
+    },
+    "CL": {
+      "file": "wf-CLH.svg",
+      "name": "Lufthansa CityLine",
+      "source": "What is flying?"
+    },
+    "HX": {
+      "file": "wf-CRK.svg",
+      "name": "Hong Kong Airlines",
+      "source": "What is flying?"
+    },
+    "OK": {
+      "file": "wf-CSA.svg",
+      "name": "Czech Airlines",
+      "source": "What is flying?"
+    },
+    "FM": {
+      "file": "fm-shanghai-tail.svg",
+      "name": "Shanghai Airlines",
+      "source": "Logo-teka (tail emblem)"
+    },
+    "OU": {
+      "file": "wf-CTN.svg",
+      "name": "Croatia Airlines",
+      "source": "What is flying?"
+    },
+    "D0": {
+      "file": "wf-DHK.svg",
+      "name": "DHL Air",
+      "source": "What is flying?"
+    },
+    "4M": {
+      "file": "wf-DSM.svg",
+      "name": "LATAM Airlines Argentina",
+      "source": "What is flying?"
+    },
+    "XZ": {
+      "file": "wf-EXY.svg",
+      "name": "South African Express Airways",
+      "source": "What is flying?"
+    },
+    "T3": {
+      "file": "wf-EZE.svg",
+      "name": "Eastern Airways",
+      "source": "What is flying?"
+    },
+    "DS": {
+      "file": "wf-EZS.svg",
+      "name": "EasyJet Switzerland",
+      "source": "What is flying?"
+    },
+    "7F": {
+      "file": "wf-FAB.svg",
+      "name": "First Air",
+      "source": "What is flying?"
+    },
+    "FX": {
+      "file": "wf-FDX.svg",
+      "name": "FedEx",
+      "source": "What is flying?"
+    },
+    "5O": {
+      "file": "wf-FPO.svg",
+      "name": "ASL Airlines France",
+      "source": "What is flying?"
+    },
+    "2K": {
+      "file": "wf-GLG.svg",
+      "name": "Avianca Ecuador",
+      "source": "What is flying?"
+    },
+    "GS": {
+      "file": "wf-GCR.svg",
+      "name": "Tianjin Airlines",
+      "source": "What is flying?"
+    },
+    "HA": {
+      "file": "wf-HAL.svg",
+      "name": "Hawaiian Airlines",
+      "source": "What is flying?"
+    },
+    "KA": {
+      "file": "wf-HDA.svg",
+      "name": "Cathay Dragon",
+      "source": "What is flying?"
+    },
+    "5K": {
+      "file": "wf-HFY.svg",
+      "name": "Hi Fly",
+      "source": "What is flying?"
+    },
+    "5C": {
+      "file": "wf-ICL.svg",
+      "name": "CAL Cargo Air Lines",
+      "source": "What is flying?"
+    },
+    "W5": {
+      "file": "wf-IRM.svg",
+      "name": "Mahan Air",
+      "source": "What is flying?"
+    },
+    "IG": {
+      "file": "wf-ISS.svg",
+      "name": "Air Italy",
+      "source": "What is flying?"
+    },
+    "KK": {
+      "file": "wf-KKK.svg",
+      "name": "AtlasGlobal",
+      "source": "What is flying?"
+    },
+    "KQ": {
+      "file": "wf-KQA.svg",
+      "name": "Kenya Airways",
+      "source": "What is flying?"
+    },
+    "V3": {
+      "file": "wf-KRP.svg",
+      "name": "Carpatair",
+      "source": "What is flying?"
+    },
+    "PZ": {
+      "file": "wf-LAP.svg",
+      "name": "LATAM Airlines Paraguay",
+      "source": "What is flying?"
+    },
+    "IR": {
+      "file": "wf-IRA.svg",
+      "name": "Iran Air",
+      "source": "What is flying?"
+    },
+    "QV": {
+      "file": "wf-LAO.svg",
+      "name": "Lao Airlines",
+      "source": "What is flying?"
+    },
+    "BJ": {
+      "file": "wf-LBT.svg",
+      "name": "Nouvelair",
+      "source": "What is flying?"
+    },
+    "XL": {
+      "file": "wf-LNE.svg",
+      "name": "LATAM Airlines Ecuador",
+      "source": "What is flying?"
+    },
+    "LI": {
+      "file": "wf-LIA.svg",
+      "name": "LIAT Airlines",
+      "source": "What is flying?"
+    },
+    "4Z": {
+      "file": "wf-LNK.svg",
+      "name": "Airlink",
+      "source": "What is flying?"
+    },
+    "LP": {
+      "file": "wf-LPE.svg",
+      "name": "LATAM Airlines Peru",
+      "source": "What is flying?"
+    },
+    "M3": {
+      "file": "wf-LTG.svg",
+      "name": "LATAM Cargo Brazil",
+      "source": "What is flying?"
+    },
+    "3O": {
+      "file": "wf-MAC.svg",
+      "name": "Air Arabia Maroc",
+      "source": "What is flying?"
+    },
+    "YM": {
+      "file": "wf-MGX.svg",
+      "name": "Montenegro Airlines",
+      "source": "What is flying?"
+    },
+    "AE": {
+      "file": "wf-MDA.svg",
+      "name": "Mandarin Airlines",
+      "source": "What is flying?"
+    },
+    "9U": {
+      "file": "wf-MLD.svg",
+      "name": "Air Moldova",
+      "source": "What is flying?"
+    },
+    "KZ": {
+      "file": "wf-NCA.svg",
+      "name": "Nippon Cargo Airlines",
+      "source": "What is flying?"
+    },
+    "OD": {
+      "file": "wf-MXD.svg",
+      "name": "Malindo Air",
+      "source": "What is flying?"
+    },
+    "NE": {
+      "file": "wf-NMA.svg",
+      "name": "Nesma Airlines",
+      "source": "What is flying?"
+    },
+    "SW": {
+      "file": "wf-NMB.svg",
+      "name": "Air Namibia",
+      "source": "What is flying?"
+    },
+    "NO": {
+      "file": "wf-NOS.svg",
+      "name": "Neos",
+      "source": "What is flying?"
+    },
+    "8Q": {
+      "file": "wf-OHY.svg",
+      "name": "Onur Air",
+      "source": "What is flying?"
+    },
+    "PO": {
+      "file": "wf-PAC.svg",
+      "name": "Polar Air Cargo",
+      "source": "What is flying?"
+    },
+    "NI": {
+      "file": "wf-PGA.svg",
+      "name": "Portugalia Airlines",
+      "source": "What is flying?"
+    },
+    "EB": {
+      "file": "wf-PLM.svg",
+      "name": "Wamos Air",
+      "source": "What is flying?"
+    },
+    "PW": {
+      "file": "wf-PRF.svg",
+      "name": "Precision Air",
+      "source": "What is flying?"
+    },
+    "IQ": {
+      "file": "wf-QAZ.svg",
+      "name": "Qazaq Air",
+      "source": "What is flying?"
+    },
+    "QR": {
+      "file": "qr-oryx.svg",
+      "name": "Qatar Airways",
+      "source": "Soaring Symbols icon"
+    },
+    "UU": {
+      "file": "wf-REU.svg",
+      "name": "Air Austral",
+      "source": "What is flying?"
+    },
+    "RJ": {
+      "file": "wf-RJA.svg",
+      "name": "Royal Jordanian",
+      "source": "What is flying?"
+    },
+    "SP": {
+      "file": "wf-SAT.svg",
+      "name": "SATA Air Acores",
+      "source": "What is flying?"
+    },
+    "SA": {
+      "file": "wf-SAA.svg",
+      "name": "South African Airways",
+      "source": "What is flying?"
+    },
+    "S4": {
+      "file": "wf-RZO.svg",
+      "name": "Azores Airlines",
+      "source": "What is flying?"
+    },
+    "FV": {
+      "file": "wf-SDM.svg",
+      "name": "Rossiya Airlines",
+      "source": "What is flying?"
+    },
+    "HM": {
+      "file": "wf-SEY.svg",
+      "name": "Air Seychelles",
+      "source": "What is flying?"
+    },
+    "MI": {
+      "file": "wf-SLK.svg",
+      "name": "SilkAir",
+      "source": "What is flying?"
+    },
+    "TA": {
+      "file": "wf-TAI.svg",
+      "name": "Avianca El Salvador",
+      "source": "What is flying?"
+    },
+    "JJ": {
+      "file": "wf-TAM.svg",
+      "name": "LATAM Airlines Brazil",
+      "source": "What is flying?"
+    },
+    "TK": {
+      "file": "tk-bird.svg",
+      "name": "Turkish Airlines",
+      "source": "Soaring Symbols icon"
+    },
+    "TY": {
+      "file": "wf-TPC.svg",
+      "name": "Air Caledonie",
+      "source": "What is flying?"
+    },
+    "T0": {
+      "file": "wf-TPU.svg",
+      "name": "Avianca Peru",
+      "source": "What is flying?"
+    },
+    "TO": {
+      "file": "wf-TVF.svg",
+      "name": "Transavia France",
+      "source": "What is flying?"
+    },
+    "RT": {
+      "file": "wf-UVT.svg",
+      "name": "UVT Aero",
+      "source": "What is flying?"
+    },
+    "B7": {
+      "file": "wf-UIA.svg",
+      "name": "UNI Air",
+      "source": "What is flying?"
+    },
+    "DV": {
+      "file": "wf-VSV.svg",
+      "name": "SCAT",
+      "source": "What is flying?"
+    },
+    "WF": {
+      "file": "wf-WIF.svg",
+      "name": "Wideroe",
+      "source": "What is flying?"
+    },
+    "UK": {
+      "file": "wf-VTI.svg",
+      "name": "Vistara",
+      "source": "What is flying?"
+    },
+    "WN": {
+      "file": "trace-SWA.svg",
+      "name": "Southwest Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "1I": {
+      "file": "trace-EJA.svg",
+      "name": "NetJets",
+      "source": "Traced from airline logo PNG"
+    },
+    "LH": {
+      "file": "lh-crane-white.svg",
+      "name": "Lufthansa",
+      "source": "Soaring Symbols icon, white colour adaptation"
+    },
+    "9C": {
+      "file": "spring-official.png",
+      "name": "Spring Airlines",
+      "source": "Spring Airlines official emblem crop"
+    },
+    "9K": {
+      "file": "trace-KAP.svg",
+      "name": "Cape Air",
+      "source": "Traced from airline logo PNG"
+    },
+    "ID": {
+      "file": "trace-BTK.svg",
+      "name": "Batik Air",
+      "source": "Traced from airline logo PNG"
+    },
+    "JD": {
+      "file": "trace-CBJ.svg",
+      "name": "Capital Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "EY": {
+      "file": "trace-ETD.svg",
+      "name": "Etihad Airways",
+      "source": "Traced from airline logo PNG"
+    },
+    "O3": {
+      "file": "trace-CSS.svg",
+      "name": "SF Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "XE": {
+      "file": "trace-JSX.svg",
+      "name": "JSX",
+      "source": "Traced from airline logo PNG"
+    },
+    "5A": {
+      "file": "trace-AIP.svg",
+      "name": "Alpine Air Express",
+      "source": "Traced from airline logo PNG"
+    },
+    "GJ": {
+      "file": "trace-CDC.svg",
+      "name": "Loong Air",
+      "source": "Traced from airline logo PNG"
+    },
+    "UT": {
+      "file": "trace-UTA.svg",
+      "name": "UTair",
+      "source": "Traced from airline logo PNG"
+    },
+    "QG": {
+      "file": "trace-CTV.svg",
+      "name": "Citilink",
+      "source": "Traced from airline logo PNG"
+    },
+    "8L": {
+      "file": "trace-LKE.svg",
+      "name": "Lucky Air",
+      "source": "Traced from airline logo PNG"
+    },
+    "KN": {
+      "file": "trace-CUA.svg",
+      "name": "China United Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "U6": {
+      "file": "trace-SVR.svg",
+      "name": "Ural Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "QQ": {
+      "file": "trace-UTY.svg",
+      "name": "Alliance Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "OO": {
+      "file": "trace-SKW.svg",
+      "name": "SkyWest Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "9X": {
+      "file": "trace-FDY.svg",
+      "name": "Southern Airways Express",
+      "source": "Traced from airline logo PNG"
+    },
+    "SY": {
+      "file": "trace-SCX.svg",
+      "name": "Sun Country Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "CH": {
+      "file": "trace-BMJ.svg",
+      "name": "Bemidji Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "DP": {
+      "file": "trace-PBD.svg",
+      "name": "Pobeda",
+      "source": "Traced from airline logo PNG"
+    },
+    "VS": {
+      "file": "trace-VIR.svg",
+      "name": "Virgin Atlantic",
+      "source": "Traced from airline logo PNG"
+    },
+    "IA": {
+      "file": "trace-IAW.svg",
+      "name": "Iraqi Airways",
+      "source": "Traced from airline logo PNG"
+    },
+    "QS": {
+      "file": "trace-TVS.svg",
+      "name": "Smartwings",
+      "source": "Traced from airline logo PNG"
+    },
+    "8E": {
+      "file": "trace-BRG.svg",
+      "name": "Bering Air",
+      "source": "Traced from airline logo PNG"
+    },
+    "TV": {
+      "file": "trace-TBA.svg",
+      "name": "Tibet Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "PN": {
+      "file": "trace-CHB.svg",
+      "name": "West Air",
+      "source": "Traced from airline logo PNG"
+    },
+    "KY": {
+      "file": "trace-KNA.svg",
+      "name": "Kunming Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "2Q": {
+      "file": "trace-SNC.svg",
+      "name": "Air Cargo Carriers",
+      "source": "Traced from airline logo PNG"
+    },
+    "CF": {
+      "file": "trace-CYZ.svg",
+      "name": "China Postal Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "P4": {
+      "file": "trace-APK.svg",
+      "name": "Air Peace",
+      "source": "Traced from airline logo PNG"
+    },
+    "WZ": {
+      "file": "trace-RWZ.svg",
+      "name": "Red Wings",
+      "source": "Traced from airline logo PNG"
+    },
+    "X9": {
+      "file": "trace-NVD.svg",
+      "name": "Avion Express",
+      "source": "Traced from airline logo PNG"
+    },
+    "BC": {
+      "file": "trace-SKY.svg",
+      "name": "Skymark Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "SM": {
+      "file": "trace-MSC.svg",
+      "name": "Air Cairo",
+      "source": "Traced from airline logo PNG"
+    },
+    "NS": {
+      "file": "trace-HBH.svg",
+      "name": "Hebei Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "YC": {
+      "file": "trace-LLM.svg",
+      "name": "Yamal Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "9M": {
+      "file": "trace-GLR.svg",
+      "name": "Central Mountain Air",
+      "source": "Traced from airline logo PNG"
+    },
+    "H2": {
+      "file": "trace-SKU.svg",
+      "name": "Sky Airline",
+      "source": "Traced from airline logo PNG"
+    },
+    "E4": {
+      "file": "trace-ENT.svg",
+      "name": "Enter Air",
+      "source": "Traced from airline logo PNG"
+    },
+    "AQ": {
+      "file": "trace-JYH.svg",
+      "name": "9 Air",
+      "source": "Traced from airline logo PNG"
+    },
+    "DZ": {
+      "file": "trace-EPA.svg",
+      "name": "Donghai Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "BK": {
+      "file": "trace-OKA.svg",
+      "name": "Okay Airways",
+      "source": "Traced from airline logo PNG"
+    },
+    "LF": {
+      "file": "trace-VTE.svg",
+      "name": "Contour Aviation",
+      "source": "Traced from airline logo PNG"
+    },
+    "D7": {
+      "file": "trace-XAX.svg",
+      "name": "AirAsia X",
+      "source": "Traced from airline logo PNG"
+    },
+    "JA": {
+      "file": "trace-JAT.svg",
+      "name": "JetSMART",
+      "source": "Traced from airline logo PNG"
+    },
+    "F8": {
+      "file": "trace-FLE.svg",
+      "name": "Flair Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "YV": {
+      "file": "trace-ASH.svg",
+      "name": "Mesa Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "DR": {
+      "file": "trace-RLH.svg",
+      "name": "Ruili Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "GQ": {
+      "file": "trace-SEH.svg",
+      "name": "SKY express",
+      "source": "Traced from airline logo PNG"
+    },
+    "9I": {
+      "file": "trace-LLR.svg",
+      "name": "Alliance Air",
+      "source": "Traced from airline logo PNG"
+    },
+    "GX": {
+      "file": "trace-CBG.svg",
+      "name": "GX Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "KG": {
+      "file": "trace-LYM.svg",
+      "name": "Key Lime Air",
+      "source": "Traced from airline logo PNG"
+    },
+    "V0": {
+      "file": "trace-VCV.svg",
+      "name": "Conviasa",
+      "source": "Traced from airline logo PNG"
+    },
+    "HZ": {
+      "file": "trace-SHU.svg",
+      "name": "Aurora",
+      "source": "Traced from airline logo PNG"
+    },
+    "EP": {
+      "file": "trace-IRC.svg",
+      "name": "Iran Aseman Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "8P": {
+      "file": "trace-PCO.svg",
+      "name": "Pacific Coastal Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "P8": {
+      "file": "trace-SRN.svg",
+      "name": "SprintAir",
+      "source": "Traced from airline logo PNG"
+    },
+    "XM": {
+      "file": "trace-IMX.svg",
+      "name": "Zimex Aviation",
+      "source": "Traced from airline logo PNG"
+    },
+    "YN": {
+      "file": "trace-CRQ.svg",
+      "name": "Air Creebec",
+      "source": "Traced from airline logo PNG"
+    },
+    "GY": {
+      "file": "trace-CGZ.svg",
+      "name": "Colorful GuiZhou Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "H6": {
+      "file": "trace-BUC.svg",
+      "name": "European Air Charter",
+      "source": "Traced from airline logo PNG"
+    },
+    "NU": {
+      "file": "trace-JTA.svg",
+      "name": "Japan Transocean Air",
+      "source": "Traced from airline logo PNG"
+    },
+    "NR": {
+      "file": "trace-MAV.svg",
+      "name": "Manta Air",
+      "source": "Traced from airline logo PNG"
+    },
+    "GB": {
+      "file": "trace-ABX.svg",
+      "name": "ABX Air",
+      "source": "Traced from airline logo PNG"
+    },
+    "BW": {
+      "file": "trace-BWA.svg",
+      "name": "Caribbean Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "CK": {
+      "file": "trace-CKK.svg",
+      "name": "China Cargo Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "OI": {
+      "file": "trace-HND.svg",
+      "name": "Hinterland Aviation",
+      "source": "Traced from airline logo PNG"
+    },
+    "WK": {
+      "file": "trace-EDW.svg",
+      "name": "Edelweiss Air",
+      "source": "Traced from airline logo PNG"
+    },
+    "JH": {
+      "file": "trace-FDA.svg",
+      "name": "Fuji Dream Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "FU": {
+      "file": "trace-FZA.svg",
+      "name": "Fuzhou Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "DD": {
+      "file": "trace-NOK.svg",
+      "name": "Nok Air",
+      "source": "Traced from airline logo PNG"
+    },
+    "WO": {
+      "file": "trace-WSW.svg",
+      "name": "Swoop",
+      "source": "Traced from airline logo PNG"
+    },
+    "HD": {
+      "file": "trace-ADO.svg",
+      "name": "Air Do",
+      "source": "Traced from airline logo PNG"
+    },
+    "IN": {
+      "file": "trace-LKN.svg",
+      "name": "Nam Air",
+      "source": "Traced from airline logo PNG"
+    },
+    "Y8": {
+      "file": "trace-YZR.svg",
+      "name": "Suparna Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "UQ": {
+      "file": "trace-CUH.svg",
+      "name": "Urumqi Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "3C": {
+      "file": "trace-CVA.svg",
+      "name": "Air Chathams",
+      "source": "Traced from airline logo PNG"
+    },
+    "II": {
+      "file": "trace-CSQ.svg",
+      "name": "IBC Airways",
+      "source": "Traced from airline logo PNG"
+    },
+    "6J": {
+      "file": "trace-SNJ.svg",
+      "name": "Solaseed Air",
+      "source": "Traced from airline logo PNG"
+    },
+    "YG": {
+      "file": "trace-HYT.svg",
+      "name": "YTO Cargo Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "BO": {
+      "file": "trace-BBD.svg",
+      "name": "Bluebird Nordic",
+      "source": "Traced from airline logo PNG"
+    },
+    "W2": {
+      "file": "trace-FXT.svg",
+      "name": "Flexflight",
+      "source": "Traced from airline logo PNG"
+    },
+    "FH": {
+      "file": "trace-FHY.svg",
+      "name": "Freebird Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "B9": {
+      "file": "trace-IRB.svg",
+      "name": "Iran Airtour",
+      "source": "Traced from airline logo PNG"
+    },
+    "J3": {
+      "file": "trace-PLR.svg",
+      "name": "Northwestern Air",
+      "source": "Traced from airline logo PNG"
+    },
+    "7R": {
+      "file": "trace-RLU.svg",
+      "name": "Rusline",
+      "source": "Traced from airline logo PNG"
+    },
+    "SF": {
+      "file": "trace-DTH.svg",
+      "name": "Tassili Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "2Z": {
+      "file": "trace-PTB.svg",
+      "name": "VoePass Linhas Aereas",
+      "source": "Traced from airline logo PNG"
+    },
+    "7W": {
+      "file": "trace-WRC.svg",
+      "name": "Windrose Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "R3": {
+      "file": "trace-SYL.svg",
+      "name": "Yakutia Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "TX": {
+      "file": "trace-FWI.svg",
+      "name": "Air Caraibes",
+      "source": "Traced from airline logo PNG"
+    },
+    "PA": {
+      "file": "trace-ABQ.svg",
+      "name": "AirBlue",
+      "source": "Traced from airline logo PNG"
+    },
+    "IO": {
+      "file": "trace-IAE.svg",
+      "name": "IrAero",
+      "source": "Traced from airline logo PNG"
+    },
+    "GT": {
+      "file": "trace-CGH.svg",
+      "name": "Air Guilin",
+      "source": "Traced from airline logo PNG"
+    },
+    "HP": {
+      "file": "trace-APF.svg",
+      "name": "Amapola Flyg",
+      "source": "Traced from airline logo PNG"
+    },
+    "J4": {
+      "file": "trace-BDR.svg",
+      "name": "Badr Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "CE": {
+      "file": "trace-CLG.svg",
+      "name": "Chalair Aviation",
+      "source": "Traced from airline logo PNG"
+    },
+    "8M": {
+      "file": "trace-MMA.svg",
+      "name": "Myanmar Airways International",
+      "source": "Traced from airline logo PNG"
+    },
+    "OV": {
+      "file": "trace-OMS.svg",
+      "name": "SalamAir",
+      "source": "Traced from airline logo PNG"
+    },
+    "7E": {
+      "file": "trace-AWU.svg",
+      "name": "Sylt Air",
+      "source": "Traced from airline logo PNG"
+    },
+    "UE": {
+      "file": "trace-UJC.svg",
+      "name": "Ultimate Air Shuttle",
+      "source": "Traced from airline logo PNG"
+    },
+    "JS": {
+      "file": "trace-KOR.svg",
+      "name": "Air Koryo",
+      "source": "Traced from airline logo PNG"
+    },
+    "R5": {
+      "file": "trace-JAV.svg",
+      "name": "Jordan Aviation",
+      "source": "Traced from airline logo PNG"
+    },
+    "VM": {
+      "file": "trace-NGL.svg",
+      "name": "Max Air",
+      "source": "Traced from airline logo PNG"
+    },
+    "N8": {
+      "file": "trace-NCR.svg",
+      "name": "National Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "WL": {
+      "file": "trace-WAL.svg",
+      "name": "World Atlantic Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "6I": {
+      "file": "trace-MMD.svg",
+      "name": "Air Alsie",
+      "source": "Traced from airline logo PNG"
+    },
+    "VT": {
+      "file": "trace-VTA.svg",
+      "name": "Air Tahiti",
+      "source": "Traced from airline logo PNG"
+    },
+    "V8": {
+      "file": "trace-VAS.svg",
+      "name": "Atran",
+      "source": "Traced from airline logo PNG"
+    },
+    "SS": {
+      "file": "trace-CRL.svg",
+      "name": "Corsair",
+      "source": "Traced from airline logo PNG"
+    },
+    "7Q": {
+      "file": "trace-MNU.svg",
+      "name": "Elite Airways",
+      "source": "Traced from airline logo PNG"
+    },
+    "FT": {
+      "file": "trace-FEG.svg",
+      "name": "FlyEgypt",
+      "source": "Traced from airline logo PNG"
+    },
+    "GE": {
+      "file": "trace-GBB.svg",
+      "name": "Lift",
+      "source": "Traced from airline logo PNG"
+    },
+    "MB": {
+      "file": "trace-MNB.svg",
+      "name": "MNG Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "Y7": {
+      "file": "trace-TYA.svg",
+      "name": "NordStar",
+      "source": "Traced from airline logo PNG"
+    },
+    "P5": {
+      "file": "trace-RPB.svg",
+      "name": "Wingo",
+      "source": "Traced from airline logo PNG"
+    },
+    "AW": {
+      "file": "trace-AFW.svg",
+      "name": "Africa World Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "Y2": {
+      "file": "trace-CEY.svg",
+      "name": "Air Century",
+      "source": "Traced from airline logo PNG"
+    },
+    "LB": {
+      "file": "trace-BVL.svg",
+      "name": "Bul Air",
+      "source": "Traced from airline logo PNG"
+    },
+    "LN": {
+      "file": "trace-LAA.svg",
+      "name": "Libyan Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "9Q": {
+      "file": "trace-CXE.svg",
+      "name": "Caicos Express Airways",
+      "source": "Traced from airline logo PNG"
+    },
+    "K6": {
+      "file": "air-cambodia-crane.png",
+      "name": "Air Cambodia",
+      "source": "Air Cambodia official emblem crop"
+    },
+    "5F": {
+      "file": "trace-FIA.svg",
+      "name": "FlyOne",
+      "source": "Traced from airline logo PNG"
+    },
+    "OM": {
+      "file": "trace-MGL.svg",
+      "name": "MIAT Mongolian Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "NP": {
+      "file": "trace-NIA.svg",
+      "name": "Nile Air",
+      "source": "Traced from airline logo PNG"
+    },
+    "EO": {
+      "file": "trace-KAR.svg",
+      "name": "Pegas Fly",
+      "source": "Traced from airline logo PNG"
+    },
+    "PU": {
+      "file": "trace-PUE.svg",
+      "name": "Plus Ultra",
+      "source": "Traced from airline logo PNG"
+    },
+    "M4": {
+      "file": "trace-MSA.svg",
+      "name": "Poste Air Cargo",
+      "source": "Traced from airline logo PNG"
+    },
+    "K7": {
+      "file": "trace-KBZ.svg",
+      "name": "Air KBZ",
+      "source": "Traced from airline logo PNG"
+    },
+    "7I": {
+      "file": "trace-TLR.svg",
+      "name": "Air Libya",
+      "source": "Traced from airline logo PNG"
+    },
+    "AP": {
+      "file": "trace-LAV.svg",
+      "name": "AlbaStar",
+      "source": "Traced from airline logo PNG"
+    },
+    "UJ": {
+      "file": "trace-LMU.svg",
+      "name": "AlMasria Universal Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "QT": {
+      "file": "trace-TPA.svg",
+      "name": "Avianca Cargo",
+      "source": "Traced from airline logo PNG"
+    },
+    "PM": {
+      "file": "trace-CNF.svg",
+      "name": "CanaryFly",
+      "source": "Traced from airline logo PNG"
+    },
+    "6H": {
+      "file": "trace-ISR.svg",
+      "name": "Israir Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "4L": {
+      "file": "trace-LAU.svg",
+      "name": "LAS Cargo",
+      "source": "Traced from airline logo PNG"
+    },
+    "M7": {
+      "file": "trace-MAA.svg",
+      "name": "mas",
+      "source": "Traced from airline logo PNG"
+    },
+    "P0": {
+      "file": "trace-PFZ.svg",
+      "name": "Proflight Zambia",
+      "source": "Traced from airline logo PNG"
+    },
+    "SJ": {
+      "file": "trace-SJY.svg",
+      "name": "Sriwijaya Air",
+      "source": "Traced from airline logo PNG"
+    },
+    "YQ": {
+      "file": "trace-LCT.svg",
+      "name": "TAR Aerolineas",
+      "source": "Traced from airline logo PNG"
+    },
+    "CC": {
+      "file": "trace-ABD.svg",
+      "name": "Air Atlanta Icelandic",
+      "source": "Traced from airline logo PNG"
+    },
+    "KJ": {
+      "file": "trace-AIH.svg",
+      "name": "Air Incheon",
+      "source": "Traced from airline logo PNG"
+    },
+    "6R": {
+      "file": "trace-DRU.svg",
+      "name": "Alrosa",
+      "source": "Traced from airline logo PNG"
+    },
+    "SI": {
+      "file": "trace-BCI.svg",
+      "name": "Blue Islands",
+      "source": "Traced from airline logo PNG"
+    },
+    "MO": {
+      "file": "trace-CAV.svg",
+      "name": "Calm Air",
+      "source": "Traced from airline logo PNG"
+    },
+    "KB": {
+      "file": "trace-DRK.svg",
+      "name": "Druk Air",
+      "source": "Traced from airline logo PNG"
+    },
+    "YU": {
+      "file": "trace-MMZ.svg",
+      "name": "EuroAtlantic Airways",
+      "source": "Traced from airline logo PNG"
+    },
+    "RH": {
+      "file": "trace-HKC.svg",
+      "name": "Hong Kong Air Cargo",
+      "source": "Traced from airline logo PNG"
+    },
+    "F7": {
+      "file": "trace-RSY.svg",
+      "name": "I-Fly",
+      "source": "Traced from airline logo PNG"
+    },
+    "E9": {
+      "file": "trace-EVE.svg",
+      "name": "Iberojet",
+      "source": "Traced from airline logo PNG"
+    },
+    "I8": {
+      "file": "trace-IZA.svg",
+      "name": "Izhavia",
+      "source": "Traced from airline logo PNG"
+    },
+    "FK": {
+      "file": "trace-KFA.svg",
+      "name": "Kelowna Flightcraft Air",
+      "source": "Traced from airline logo PNG"
+    },
+    "LT": {
+      "file": "trace-SNG.svg",
+      "name": "LongJiang Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "ON": {
+      "file": "trace-RON.svg",
+      "name": "Nauru Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "RA": {
+      "file": "trace-RNA.svg",
+      "name": "Nepal Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "TH": {
+      "file": "trace-RMY.svg",
+      "name": "Raya Airways",
+      "source": "Traced from airline logo PNG"
+    },
+    "WV": {
+      "file": "trace-WAA.svg",
+      "name": "Westair Aviation",
+      "source": "Traced from airline logo PNG"
+    },
+    "IY": {
+      "file": "trace-IYE.svg",
+      "name": "Yemenia",
+      "source": "Traced from airline logo PNG"
+    },
+    "YT": {
+      "file": "trace-NYT.svg",
+      "name": "Yeti Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "ZG": {
+      "file": "trace-TZP.svg",
+      "name": "ZIPAIR",
+      "source": "Traced from airline logo PNG"
+    },
+    "T6": {
+      "file": "trace-ATX.svg",
+      "name": "AirSWIFT",
+      "source": "Traced from airline logo PNG"
+    },
+    "9L": {
+      "file": "trace-TOW.svg",
+      "name": "AirTanker",
+      "source": "Traced from airline logo PNG"
+    },
+    "9V": {
+      "file": "trace-ROI.svg",
+      "name": "Avior Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "8H": {
+      "file": "trace-BGH.svg",
+      "name": "BH Air",
+      "source": "Traced from airline logo PNG"
+    },
+    "4V": {
+      "file": "trace-FGW.svg",
+      "name": "Fly Gangwon",
+      "source": "Traced from airline logo PNG"
+    },
+    "QI": {
+      "file": "trace-IAN.svg",
+      "name": "Ibom Air",
+      "source": "Traced from airline logo PNG"
+    },
+    "P6": {
+      "file": "trace-PVG.svg",
+      "name": "Privilege Style",
+      "source": "Traced from airline logo PNG"
+    },
+    "YX": {
+      "file": "trace-RPA.svg",
+      "name": "Republic Airways",
+      "source": "Traced from airline logo PNG"
+    },
+    "C3": {
+      "file": "trace-TDR.svg",
+      "name": "Trade Air",
+      "source": "Traced from airline logo PNG"
+    },
+    "J7": {
+      "file": "trace-ABS.svg",
+      "name": "Afrijet",
+      "source": "Traced from airline logo PNG"
+    },
+    "7P": {
+      "file": "trace-PST.svg",
+      "name": "Air Panama",
+      "source": "Traced from airline logo PNG"
+    },
+    "ZW": {
+      "file": "trace-AWI.svg",
+      "name": "Air Wisconsin",
+      "source": "Traced from airline logo PNG"
+    },
+    "UM": {
+      "file": "trace-AZW.svg",
+      "name": "Air Zimbabwe",
+      "source": "Traced from airline logo PNG"
+    },
+    "6A": {
+      "file": "trace-AMW.svg",
+      "name": "Armenia Airways",
+      "source": "Traced from airline logo PNG"
+    },
+    "AG": {
+      "file": "trace-ARU.svg",
+      "name": "Aruba Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "WX": {
+      "file": "trace-BCY.svg",
+      "name": "Cityjet",
+      "source": "Traced from airline logo PNG"
+    },
+    "ES": {
+      "file": "trace-ETR.svg",
+      "name": "Estelar",
+      "source": "Traced from airline logo PNG"
+    },
+    "7A": {
+      "file": "trace-XRC.svg",
+      "name": "Express Air Cargo",
+      "source": "Traced from airline logo PNG"
+    },
+    "8D": {
+      "file": "trace-EXV.svg",
+      "name": "FitsAir",
+      "source": "Traced from airline logo PNG"
+    },
+    "MR": {
+      "file": "trace-MML.svg",
+      "name": "Hunnu Air",
+      "source": "Traced from airline logo PNG"
+    },
+    "L6": {
+      "file": "trace-MAI.svg",
+      "name": "Mauritania Airlines International",
+      "source": "Traced from airline logo PNG"
+    },
+    "5R": {
+      "file": "trace-RUC.svg",
+      "name": "Rutaca Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "ZA": {
+      "file": "trace-SWM.svg",
+      "name": "Sky Angkor Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "R2": {
+      "file": "trace-GTS.svg",
+      "name": "Transair",
+      "source": "Traced from airline logo PNG"
+    },
+    "T9": {
+      "file": "trace-VTU.svg",
+      "name": "Turpial Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "GO": {
+      "file": "trace-KZU.svg",
+      "name": "ULS Airlines Cargo",
+      "source": "Traced from airline logo PNG"
+    },
+    "XU": {
+      "file": "trace-AXK.svg",
+      "name": "African Express Airways",
+      "source": "Traced from airline logo PNG"
+    },
+    "UZ": {
+      "file": "trace-BRQ.svg",
+      "name": "Buraq Air",
+      "source": "Traced from airline logo PNG"
+    },
+    "QC": {
+      "file": "trace-CRC.svg",
+      "name": "Camair-Co",
+      "source": "Traced from airline logo PNG"
+    },
+    "LK": {
+      "file": "trace-LLL.svg",
+      "name": "Lao Skyway",
+      "source": "Traced from airline logo PNG"
+    },
+    "RG": {
+      "file": "trace-RJD.svg",
+      "name": "Rotana Jet",
+      "source": "Traced from airline logo PNG"
+    },
+    "OL": {
+      "file": "trace-PAO.svg",
+      "name": "Samoa Airways",
+      "source": "Traced from airline logo PNG"
+    },
+    "GG": {
+      "file": "trace-KYE.svg",
+      "name": "Sky Lease Cargo",
+      "source": "Traced from airline logo PNG"
+    },
+    "TE": {
+      "file": "trace-IGA.svg",
+      "name": "Skytaxi",
+      "source": "Traced from airline logo PNG"
+    },
+    "GP": {
+      "file": "trace-RIV.svg",
+      "name": "APG Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "CS": {
+      "file": "trace-CXB.svg",
+      "name": "Comlux Aruba",
+      "source": "Traced from airline logo PNG"
+    },
+    "MQ": {
+      "file": "trace-ENY.svg",
+      "name": "Envoy Air",
+      "source": "Traced from airline logo PNG"
+    },
+    "7M": {
+      "file": "trace-PAM.svg",
+      "name": "Map Linhas Aereas",
+      "source": "Traced from airline logo PNG"
+    },
+    "MP": {
+      "file": "trace-MPH.svg",
+      "name": "Martinair Holland",
+      "source": "Traced from airline logo PNG"
+    },
+    "HB": {
+      "file": "gba-greater-bay.svg",
+      "name": "Greater Bay Airlines",
+      "source": "Greater Bay Airlines official website, cropped tail emblem"
+    },
+    "GK": {
+      "file": "jetstar-icon.svg",
+      "name": "Jetstar Japan",
+      "source": "Soaring Symbols Jetstar icon"
+    }
+  },
+  "icao": {
+    "AEE": {
+      "file": "ss-aegean-airlines.svg",
+      "name": "Aegean Airlines",
+      "source": "Soaring Symbols"
+    },
+    "EIN": {
+      "file": "ss-aer-lingus.svg",
+      "name": "Aer Lingus",
+      "source": "Soaring Symbols"
+    },
+    "ARG": {
+      "file": "ss-aerolineas-argentinas.svg",
+      "name": "Aerolíneas Argentinas",
+      "source": "Soaring Symbols"
+    },
+    "AMX": {
+      "file": "ss-aeromexico.svg",
+      "name": "Aeroméxico",
+      "source": "Soaring Symbols"
+    },
+    "AAW": {
+      "file": "ss-afriqiyah-airways.svg",
+      "name": "Afriqiyah Airways",
+      "source": "Soaring Symbols"
+    },
+    "ABN": {
+      "file": "ss-air-albania.svg",
+      "name": "Air Albania",
+      "source": "Soaring Symbols"
+    },
+    "DAH": {
+      "file": "ss-air-algerie.svg",
+      "name": "Air Algérie",
+      "source": "Soaring Symbols"
+    },
+    "ABY": {
+      "file": "ss-air-arabia.svg",
+      "name": "Air Arabia",
+      "source": "Soaring Symbols"
+    },
+    "KZR": {
+      "file": "ss-air-astana.svg",
+      "name": "Air Astana",
+      "source": "Soaring Symbols"
+    },
+    "BER": {
+      "file": "ss-air-berlin.svg",
+      "name": "Air Berlin",
+      "source": "Soaring Symbols"
+    },
+    "BOT": {
+      "file": "ss-air-botswana.svg",
+      "name": "Air Botswana",
+      "source": "Soaring Symbols"
+    },
+    "VBW": {
+      "file": "ss-air-burkina.svg",
+      "name": "Air Burkina",
+      "source": "Soaring Symbols"
+    },
+    "ABL": {
+      "file": "ss-air-busan.svg",
+      "name": "Air Busan",
+      "source": "Soaring Symbols"
+    },
+    "ACA": {
+      "file": "ss-air-canada.svg",
+      "name": "Air Canada",
+      "source": "Soaring Symbols"
+    },
+    "CCA": {
+      "file": "ss-air-china.svg",
+      "name": "Air China",
+      "source": "Soaring Symbols"
+    },
+    "DLA": {
+      "file": "ss-air-dolomiti.svg",
+      "name": "Air Dolomiti",
+      "source": "Soaring Symbols"
+    },
+    "AEA": {
+      "file": "ss-air-europa.svg",
+      "name": "Air Europa",
+      "source": "Soaring Symbols"
+    },
+    "AFR": {
+      "file": "ss-air-france.svg",
+      "name": "Air France",
+      "source": "Soaring Symbols"
+    },
+    "GRL": {
+      "file": "ss-air-greenland.svg",
+      "name": "Air Greenland",
+      "source": "Soaring Symbols"
+    },
+    "AHK": {
+      "file": "ss-air-hong-kong.svg",
+      "name": "Air Hong Kong",
+      "source": "Soaring Symbols"
+    },
+    "AIC": {
+      "file": "ss-air-india.svg",
+      "name": "Air India",
+      "source": "Soaring Symbols"
+    },
+    "AMU": {
+      "file": "ss-air-macau.svg",
+      "name": "Air Macau",
+      "source": "Soaring Symbols"
+    },
+    "MGY": {
+      "file": "ss-air-madagascar.svg",
+      "name": "Air Madagascar",
+      "source": "Soaring Symbols"
+    },
+    "KMM": {
+      "file": "ss-km-malta-airlines.svg",
+      "name": "KM Malta Airlines",
+      "source": "Soaring Symbols"
+    },
+    "MAU": {
+      "file": "ss-air-mauritius.svg",
+      "name": "Air Mauritius",
+      "source": "Soaring Symbols"
+    },
+    "LAM": {
+      "file": "ss-air-mozambique.svg",
+      "name": "Air Mozambique",
+      "source": "Soaring Symbols"
+    },
+    "ANZ": {
+      "file": "ss-air-new-zealand.svg",
+      "name": "Air New Zealand",
+      "source": "Soaring Symbols"
+    },
+    "ANG": {
+      "file": "ss-air-niugini.svg",
+      "name": "Air Niugini",
+      "source": "Soaring Symbols"
+    },
+    "ASV": {
+      "file": "ss-air-seoul.svg",
+      "name": "Air Seoul",
+      "source": "Soaring Symbols"
+    },
+    "ASL": {
+      "file": "ss-air-serbia.svg",
+      "name": "Air Serbia",
+      "source": "Soaring Symbols"
+    },
+    "THT": {
+      "file": "ss-air-tahiti-nui.svg",
+      "name": "Air Tahiti Nui",
+      "source": "Soaring Symbols"
+    },
+    "ATC": {
+      "file": "ss-air-tanzania.svg",
+      "name": "Air Tanzania",
+      "source": "Soaring Symbols"
+    },
+    "TSC": {
+      "file": "ss-air-transat.svg",
+      "name": "Air Transat",
+      "source": "Soaring Symbols"
+    },
+    "AXM": {
+      "file": "ss-airasia.svg",
+      "name": "AirAsia",
+      "source": "Soaring Symbols"
+    },
+    "BTI": {
+      "file": "ss-airbaltic.svg",
+      "name": "airBaltic",
+      "source": "Soaring Symbols"
+    },
+    "TKJ": {
+      "file": "ss-ajet.svg",
+      "name": "AJet",
+      "source": "Soaring Symbols"
+    },
+    "AKJ": {
+      "file": "ss-akasa-air.svg",
+      "name": "Akasa Air",
+      "source": "Soaring Symbols"
+    },
+    "ASA": {
+      "file": "ss-alaska-airlines.svg",
+      "name": "Alaska Airlines",
+      "source": "Soaring Symbols"
+    },
+    "ITY": {
+      "file": "ss-ita-airways.svg",
+      "name": "ITA Airways",
+      "source": "Soaring Symbols"
+    },
+    "ANA": {
+      "file": "nh-wordmark.svg",
+      "name": "All Nippon Airways",
+      "source": "Soaring Symbols"
+    },
+    "AAY": {
+      "file": "ss-allegiant-air.svg",
+      "name": "Allegiant Air",
+      "source": "Soaring Symbols"
+    },
+    "AAL": {
+      "file": "ss-american-airlines.svg",
+      "name": "American Airlines",
+      "source": "Soaring Symbols"
+    },
+    "AFG": {
+      "file": "ss-ariana-afghan-airlines.svg",
+      "name": "Ariana Afghan Airlines",
+      "source": "Soaring Symbols"
+    },
+    "AAR": {
+      "file": "ss-asiana-airlines.svg",
+      "name": "Asiana Airlines",
+      "source": "Soaring Symbols"
+    },
+    "FLI": {
+      "file": "ss-atlantic-airways.svg",
+      "name": "Atlantic Airways",
+      "source": "Soaring Symbols"
+    },
+    "GTI": {
+      "file": "ss-atlas-air.svg",
+      "name": "Atlas Air",
+      "source": "Soaring Symbols"
+    },
+    "AUR": {
+      "file": "ss-aurigny-air-services.svg",
+      "name": "Aurigny Air Services",
+      "source": "Soaring Symbols"
+    },
+    "AUA": {
+      "file": "ss-austrian-airlines.svg",
+      "name": "Austrian Airlines",
+      "source": "Soaring Symbols"
+    },
+    "VXP": {
+      "file": "ss-avelo-airlines.svg",
+      "name": "Avelo Airlines",
+      "source": "Soaring Symbols"
+    },
+    "AVA": {
+      "file": "ss-avianca.svg",
+      "name": "Avianca",
+      "source": "Soaring Symbols"
+    },
+    "AHY": {
+      "file": "ss-azerbaijan-airlines.svg",
+      "name": "Azerbaijan Airlines",
+      "source": "Soaring Symbols"
+    },
+    "AZU": {
+      "file": "ss-azul-brazilian-airlines.svg",
+      "name": "Azul Brazilian Airlines",
+      "source": "Soaring Symbols"
+    },
+    "BHS": {
+      "file": "ss-bahamasair.svg",
+      "name": "Bahamasair",
+      "source": "Soaring Symbols"
+    },
+    "BAV": {
+      "file": "ss-bamboo-airways.svg",
+      "name": "Bamboo Airways",
+      "source": "Soaring Symbols"
+    },
+    "BKP": {
+      "file": "ss-bangkok-airways.svg",
+      "name": "Bangkok Airways",
+      "source": "Soaring Symbols"
+    },
+    "BRU": {
+      "file": "ss-belavia.svg",
+      "name": "Belavia",
+      "source": "Soaring Symbols"
+    },
+    "BMA": {
+      "file": "ss-bermudair.svg",
+      "name": "BermudAir",
+      "source": "Soaring Symbols"
+    },
+    "BBC": {
+      "file": "ss-biman-bangladesh-airlines.svg",
+      "name": "Biman Bangladesh Airlines",
+      "source": "Soaring Symbols"
+    },
+    "IBB": {
+      "file": "ss-binter-canarias.svg",
+      "name": "Binter Canarias",
+      "source": "Soaring Symbols"
+    },
+    "BOV": {
+      "file": "ss-boliviana-de-aviacion.svg",
+      "name": "Boliviana de Aviación",
+      "source": "Soaring Symbols"
+    },
+    "MXY": {
+      "file": "ss-breeze-airways.svg",
+      "name": "Breeze Airways",
+      "source": "Soaring Symbols"
+    },
+    "BAW": {
+      "file": "ba-mark.svg",
+      "name": "British Airways",
+      "source": "Soaring Symbols cropped view box"
+    },
+    "BEL": {
+      "file": "ss-brussels-airlines.svg",
+      "name": "Brussels Airlines",
+      "source": "Soaring Symbols"
+    },
+    "LZB": {
+      "file": "ss-bulgaria-air.svg",
+      "name": "Bulgaria Air",
+      "source": "Soaring Symbols"
+    },
+    "TCV": {
+      "file": "ss-cabo-verde-airlines.svg",
+      "name": "Cabo Verde Airlines",
+      "source": "Soaring Symbols"
+    },
+    "CLX": {
+      "file": "ss-cargolux.svg",
+      "name": "Cargolux",
+      "source": "Soaring Symbols"
+    },
+    "ICV": {
+      "file": "ss-cargolux-italia.svg",
+      "name": "Cargolux Italia",
+      "source": "Soaring Symbols"
+    },
+    "CPA": {
+      "file": "ss-cathay-pacific.svg",
+      "name": "Cathay Pacific",
+      "source": "Soaring Symbols"
+    },
+    "CEB": {
+      "file": "ss-cebu-pacific.svg",
+      "name": "Cebu Pacific",
+      "source": "Soaring Symbols"
+    },
+    "CEL": {
+      "file": "ss-ceiba-intercontinental.svg",
+      "name": "CEIBA Intercontinental",
+      "source": "Soaring Symbols"
+    },
+    "CAL": {
+      "file": "china-airlines-plum.png",
+      "name": "China Airlines",
+      "source": "China Airlines official dark-background emblem crop"
+    },
+    "CES": {
+      "file": "ss-china-eastern-airlines.svg",
+      "name": "China Eastern Airlines",
+      "source": "Soaring Symbols"
+    },
+    "HXA": {
+      "file": "ss-china-express-airlines.svg",
+      "name": "China Express Airlines",
+      "source": "Soaring Symbols"
+    },
+    "CSN": {
+      "file": "ss-china-southern-airlines.svg",
+      "name": "China Southern Airlines",
+      "source": "Soaring Symbols"
+    },
+    "CFG": {
+      "file": "ss-condor.svg",
+      "name": "Condor",
+      "source": "Soaring Symbols"
+    },
+    "CMP": {
+      "file": "ss-copa-airlines.svg",
+      "name": "Copa Airlines",
+      "source": "Soaring Symbols"
+    },
+    "CUB": {
+      "file": "ss-cubana-de-aviacion.svg",
+      "name": "Cubana de Aviación",
+      "source": "Soaring Symbols"
+    },
+    "CYP": {
+      "file": "ss-cyprus-airways.svg",
+      "name": "Cyprus Airways",
+      "source": "Soaring Symbols"
+    },
+    "DAL": {
+      "file": "ss-delta-air-lines.svg",
+      "name": "Delta Air Lines",
+      "source": "Soaring Symbols"
+    },
+    "ESR": {
+      "file": "ze-wordmark.svg",
+      "name": "Eastar Jet",
+      "source": "Soaring Symbols cropped view box"
+    },
+    "EZY": {
+      "file": "ss-easyjet.svg",
+      "name": "easyJet",
+      "source": "Soaring Symbols"
+    },
+    "MSR": {
+      "file": "ss-egyptair.svg",
+      "name": "EgyptAir",
+      "source": "Soaring Symbols"
+    },
+    "ELY": {
+      "file": "ss-el-al.svg",
+      "name": "El Al",
+      "source": "Soaring Symbols"
+    },
+    "UAE": {
+      "file": "ss-emirates.svg",
+      "name": "Emirates",
+      "source": "Soaring Symbols"
+    },
+    "ETH": {
+      "file": "ss-ethiopian-airlines.svg",
+      "name": "Ethiopian Airlines",
+      "source": "Soaring Symbols"
+    },
+    "EWG": {
+      "file": "ss-eurowings.svg",
+      "name": "Eurowings",
+      "source": "Soaring Symbols"
+    },
+    "EVA": {
+      "file": "ss-eva-air.svg",
+      "name": "EVA Air",
+      "source": "Soaring Symbols"
+    },
+    "EWR": {
+      "file": "ss-ewa-air.svg",
+      "name": "Ewa Air",
+      "source": "Soaring Symbols"
+    },
+    "FJI": {
+      "file": "ss-fiji-airways.svg",
+      "name": "Fiji Airways",
+      "source": "Soaring Symbols"
+    },
+    "FIN": {
+      "file": "ay-symbol.svg",
+      "name": "Finnair",
+      "source": "Soaring Symbols"
+    },
+    "FFM": {
+      "file": "ss-firefly.svg",
+      "name": "Firefly",
+      "source": "Soaring Symbols"
+    },
+    "BEE": {
+      "file": "ss-flybe.svg",
+      "name": "Flybe",
+      "source": "Soaring Symbols"
+    },
+    "FDB": {
+      "file": "ss-flydubai.svg",
+      "name": "flydubai",
+      "source": "Soaring Symbols"
+    },
+    "KNE": {
+      "file": "ss-flynas.svg",
+      "name": "flynas",
+      "source": "Soaring Symbols"
+    },
+    "FFT": {
+      "file": "ss-frontier-airlines.svg",
+      "name": "Frontier Airlines",
+      "source": "Soaring Symbols"
+    },
+    "GIA": {
+      "file": "ss-garuda-indonesia.svg",
+      "name": "Garuda Indonesia",
+      "source": "Soaring Symbols"
+    },
+    "TGZ": {
+      "file": "ss-georgian-airways.svg",
+      "name": "Georgian Airways",
+      "source": "Soaring Symbols"
+    },
+    "GLO": {
+      "file": "ss-gol-linhas-aereas.svg",
+      "name": "Gol Linhas Aéreas",
+      "source": "Soaring Symbols"
+    },
+    "GFA": {
+      "file": "ss-gulf-air.svg",
+      "name": "Gulf Air",
+      "source": "Soaring Symbols"
+    },
+    "CHH": {
+      "file": "ss-hainan-airlines.svg",
+      "name": "Hainan Airlines",
+      "source": "Soaring Symbols"
+    },
+    "HKE": {
+      "file": "uo-mark.svg",
+      "name": "HK Express",
+      "source": "Soaring Symbols cropped view box"
+    },
+    "IBE": {
+      "file": "ss-iberia.svg",
+      "name": "Iberia",
+      "source": "Soaring Symbols"
+    },
+    "ICE": {
+      "file": "ss-icelandair.svg",
+      "name": "Icelandair",
+      "source": "Soaring Symbols"
+    },
+    "IGO": {
+      "file": "ss-indigo.svg",
+      "name": "IndiGo",
+      "source": "Soaring Symbols"
+    },
+    "JAL": {
+      "file": "ss-japan-airlines.svg",
+      "name": "Japan Airlines",
+      "source": "Soaring Symbols"
+    },
+    "JZR": {
+      "file": "ss-jazeera-airways.svg",
+      "name": "Jazeera Airways",
+      "source": "Soaring Symbols"
+    },
+    "JJA": {
+      "file": "ss-jeju-air.svg",
+      "name": "Jeju Air",
+      "source": "Soaring Symbols"
+    },
+    "EXS": {
+      "file": "ss-jet2com.svg",
+      "name": "Jet2.com",
+      "source": "Soaring Symbols"
+    },
+    "JBU": {
+      "file": "ss-jetblue-airways.svg",
+      "name": "JetBlue Airways",
+      "source": "Soaring Symbols"
+    },
+    "JST": {
+      "file": "ss-jetstar.svg",
+      "name": "Jetstar",
+      "source": "Soaring Symbols"
+    },
+    "JNA": {
+      "file": "ss-jin-air.svg",
+      "name": "Jin Air",
+      "source": "Soaring Symbols"
+    },
+    "DKH": {
+      "file": "ss-juneyao-air.svg",
+      "name": "Juneyao Air",
+      "source": "Soaring Symbols"
+    },
+    "KMI": {
+      "file": "ss-k-mile-air.svg",
+      "name": "K-Mile Air",
+      "source": "Soaring Symbols"
+    },
+    "KLM": {
+      "file": "ss-klm.svg",
+      "name": "KLM",
+      "source": "Soaring Symbols"
+    },
+    "KAL": {
+      "file": "ss-korean-air.svg",
+      "name": "Korean Air",
+      "source": "Soaring Symbols"
+    },
+    "KAC": {
+      "file": "ss-kuwait-airways.svg",
+      "name": "Kuwait Airways",
+      "source": "Soaring Symbols"
+    },
+    "LAN": {
+      "file": "ss-latam-airlines-chile.svg",
+      "name": "LATAM Airlines Chile",
+      "source": "Soaring Symbols"
+    },
+    "LCO": {
+      "file": "ss-latam-cargo-chile.svg",
+      "name": "LATAM Cargo Chile",
+      "source": "Soaring Symbols"
+    },
+    "LVL": {
+      "file": "ss-level.svg",
+      "name": "Level",
+      "source": "Soaring Symbols"
+    },
+    "LNI": {
+      "file": "ss-lion-air.svg",
+      "name": "Lion Air",
+      "source": "Soaring Symbols"
+    },
+    "LOT": {
+      "file": "ss-lot-polish-airlines.svg",
+      "name": "LOT Polish Airlines",
+      "source": "Soaring Symbols"
+    },
+    "LGL": {
+      "file": "ss-luxair.svg",
+      "name": "Luxair",
+      "source": "Soaring Symbols"
+    },
+    "MAS": {
+      "file": "ss-malaysia-airlines.svg",
+      "name": "Malaysia Airlines",
+      "source": "Soaring Symbols"
+    },
+    "MEA": {
+      "file": "ss-middle-east-airlines.svg",
+      "name": "Middle East Airlines",
+      "source": "Soaring Symbols"
+    },
+    "UBA": {
+      "file": "ss-myanmar-national-airlines.svg",
+      "name": "Myanmar National Airlines",
+      "source": "Soaring Symbols"
+    },
+    "NWS": {
+      "file": "ss-nordwind-airlines.svg",
+      "name": "Nordwind Airlines",
+      "source": "Soaring Symbols"
+    },
+    "NOZ": {
+      "file": "ss-norwegian-air-shuttle.svg",
+      "name": "Norwegian Air Shuttle",
+      "source": "Soaring Symbols"
+    },
+    "OAL": {
+      "file": "ss-olympic-air.svg",
+      "name": "Olympic Air",
+      "source": "Soaring Symbols"
+    },
+    "OMA": {
+      "file": "ss-oman-air.svg",
+      "name": "Oman Air",
+      "source": "Soaring Symbols"
+    },
+    "PIC": {
+      "file": "ss-pacific-airlines.svg",
+      "name": "Pacific Airlines",
+      "source": "Soaring Symbols"
+    },
+    "PIA": {
+      "file": "ss-pakistan-international-airlines.svg",
+      "name": "Pakistan International Airlines",
+      "source": "Soaring Symbols"
+    },
+    "AZP": {
+      "file": "ss-paranair.svg",
+      "name": "Paranair",
+      "source": "Soaring Symbols"
+    },
+    "PTA": {
+      "file": "ss-parata-air.svg",
+      "name": "Parata Air",
+      "source": "Soaring Symbols"
+    },
+    "APJ": {
+      "file": "ss-peach-aviation.svg",
+      "name": "Peach Aviation",
+      "source": "Soaring Symbols"
+    },
+    "PGT": {
+      "file": "ss-pegasus-airlines.svg",
+      "name": "Pegasus Airlines",
+      "source": "Soaring Symbols"
+    },
+    "PAL": {
+      "file": "ss-philippine-airlines.svg",
+      "name": "Philippine Airlines",
+      "source": "Soaring Symbols"
+    },
+    "QFA": {
+      "file": "ss-qantas.svg",
+      "name": "Qantas",
+      "source": "Soaring Symbols"
+    },
+    "RXI": {
+      "file": "ss-riyadh-air.svg",
+      "name": "Riyadh Air",
+      "source": "Soaring Symbols"
+    },
+    "RAM": {
+      "file": "ss-royal-air-maroc.svg",
+      "name": "Royal Air Maroc",
+      "source": "Soaring Symbols"
+    },
+    "RBA": {
+      "file": "ss-royal-brunei-airlines.svg",
+      "name": "Royal Brunei Airlines",
+      "source": "Soaring Symbols"
+    },
+    "RWD": {
+      "file": "ss-rwandair.svg",
+      "name": "RwandAir",
+      "source": "Soaring Symbols"
+    },
+    "RYR": {
+      "file": "ss-ryanair.svg",
+      "name": "Ryanair",
+      "source": "Soaring Symbols"
+    },
+    "SBI": {
+      "file": "ss-s7-airlines.svg",
+      "name": "S7 Airlines",
+      "source": "Soaring Symbols"
+    },
+    "SVA": {
+      "file": "ss-saudia.svg",
+      "name": "Saudia",
+      "source": "Soaring Symbols"
+    },
+    "SAS": {
+      "file": "ss-scandinavian-airlines.svg",
+      "name": "Scandinavian Airlines",
+      "source": "Soaring Symbols"
+    },
+    "TGW": {
+      "file": "ss-scoot.svg",
+      "name": "Scoot",
+      "source": "Soaring Symbols"
+    },
+    "CDG": {
+      "file": "ss-shandong-airlines.svg",
+      "name": "Shandong Airlines",
+      "source": "Soaring Symbols"
+    },
+    "CSZ": {
+      "file": "ss-shenzhen-airlines.svg",
+      "name": "Shenzhen Airlines",
+      "source": "Soaring Symbols"
+    },
+    "CSC": {
+      "file": "ss-sichuan-airlines.svg",
+      "name": "Sichuan Airlines",
+      "source": "Soaring Symbols"
+    },
+    "SIL": {
+      "file": "ss-silver-airways.svg",
+      "name": "Silver Airways",
+      "source": "Soaring Symbols"
+    },
+    "SIA": {
+      "file": "ss-singapore-airlines.svg",
+      "name": "Singapore Airlines",
+      "source": "Soaring Symbols"
+    },
+    "SOL": {
+      "file": "ss-solomon-airlines.svg",
+      "name": "Solomon Airlines",
+      "source": "Soaring Symbols"
+    },
+    "SMR": {
+      "file": "ss-somon-air.svg",
+      "name": "Somon Air",
+      "source": "Soaring Symbols"
+    },
+    "SEJ": {
+      "file": "ss-spicejet.svg",
+      "name": "SpiceJet",
+      "source": "Soaring Symbols"
+    },
+    "NKS": {
+      "file": "ss-spirit-airlines.svg",
+      "name": "Spirit Airlines",
+      "source": "Soaring Symbols"
+    },
+    "ALK": {
+      "file": "ss-srilankan-airlines.svg",
+      "name": "SriLankan Airlines",
+      "source": "Soaring Symbols"
+    },
+    "SJX": {
+      "file": "ss-starlux-airlines.svg",
+      "name": "Starlux Airlines",
+      "source": "Soaring Symbols"
+    },
+    "SPQ": {
+      "file": "ss-sun-phuquoc-airways.svg",
+      "name": "Sun PhuQuoc Airways",
+      "source": "Soaring Symbols"
+    },
+    "SLM": {
+      "file": "ss-surinam-airways.svg",
+      "name": "Surinam Airways",
+      "source": "Soaring Symbols"
+    },
+    "SWR": {
+      "file": "ss-swiss-international-air-lines.svg",
+      "name": "Swiss International Air Lines",
+      "source": "Soaring Symbols"
+    },
+    "SYR": {
+      "file": "ss-syrian-airlines.svg",
+      "name": "Syrian Airlines",
+      "source": "Soaring Symbols"
+    },
+    "DTA": {
+      "file": "ss-taag-angola-airlines.svg",
+      "name": "TAAG Angola Airlines",
+      "source": "Soaring Symbols"
+    },
+    "TAP": {
+      "file": "ss-tap-air-portugal.svg",
+      "name": "TAP Air Portugal",
+      "source": "Soaring Symbols"
+    },
+    "ROT": {
+      "file": "ss-tarom.svg",
+      "name": "TAROM",
+      "source": "Soaring Symbols"
+    },
+    "THA": {
+      "file": "ss-thai-airways-international.svg",
+      "name": "Thai Airways International",
+      "source": "Soaring Symbols"
+    },
+    "TLM": {
+      "file": "ss-thai-lion-air.svg",
+      "name": "Thai Lion Air",
+      "source": "Soaring Symbols"
+    },
+    "TRA": {
+      "file": "ss-transavia.svg",
+      "name": "Transavia",
+      "source": "Soaring Symbols"
+    },
+    "TWB": {
+      "file": "ss-trinity-airways.svg",
+      "name": "Trinity Airways",
+      "source": "Soaring Symbols"
+    },
+    "TOM": {
+      "file": "ss-tui-airways.svg",
+      "name": "TUI Airways",
+      "source": "Soaring Symbols"
+    },
+    "JAF": {
+      "file": "ss-tui-fly-belgium.svg",
+      "name": "TUI fly Belgium",
+      "source": "Soaring Symbols"
+    },
+    "TAR": {
+      "file": "ss-tunisair.svg",
+      "name": "Tunisair",
+      "source": "Soaring Symbols"
+    },
+    "TUA": {
+      "file": "ss-turkmenistan-airlines.svg",
+      "name": "Turkmenistan Airlines",
+      "source": "Soaring Symbols"
+    },
+    "UAL": {
+      "file": "ss-united-airlines.svg",
+      "name": "United Airlines",
+      "source": "Soaring Symbols"
+    },
+    "UPS": {
+      "file": "ss-ups-airlines.svg",
+      "name": "UPS Airlines",
+      "source": "Soaring Symbols"
+    },
+    "UZB": {
+      "file": "ss-uzbekistan-airways.svg",
+      "name": "Uzbekistan Airways",
+      "source": "Soaring Symbols"
+    },
+    "VNL": {
+      "file": "ss-vanilla-air.svg",
+      "name": "Vanilla Air",
+      "source": "Soaring Symbols"
+    },
+    "VJC": {
+      "file": "ss-vietjet-air.svg",
+      "name": "VietJet Air",
+      "source": "Soaring Symbols"
+    },
+    "HVN": {
+      "file": "ss-vietnam-airlines.svg",
+      "name": "Vietnam Airlines",
+      "source": "Soaring Symbols"
+    },
+    "VAG": {
+      "file": "ss-vietravel-airlines.svg",
+      "name": "Vietravel Airlines",
+      "source": "Soaring Symbols"
+    },
+    "VOZ": {
+      "file": "ss-virgin-australia.svg",
+      "name": "Virgin Australia",
+      "source": "Soaring Symbols"
+    },
+    "VIV": {
+      "file": "ss-viva.svg",
+      "name": "Viva",
+      "source": "Soaring Symbols"
+    },
+    "VOI": {
+      "file": "ss-volaris.svg",
+      "name": "Volaris",
+      "source": "Soaring Symbols"
+    },
+    "VOE": {
+      "file": "ss-volotea.svg",
+      "name": "Volotea",
+      "source": "Soaring Symbols"
+    },
+    "VLG": {
+      "file": "ss-vueling.svg",
+      "name": "Vueling",
+      "source": "Soaring Symbols"
+    },
+    "WJA": {
+      "file": "ss-westjet.svg",
+      "name": "WestJet",
+      "source": "Soaring Symbols"
+    },
+    "WIA": {
+      "file": "ss-winair.svg",
+      "name": "Winair",
+      "source": "Soaring Symbols"
+    },
+    "WZZ": {
+      "file": "ss-wizz-air.svg",
+      "name": "Wizz Air",
+      "source": "Soaring Symbols"
+    },
+    "CXA": {
+      "file": "ss-xiamenair.svg",
+      "name": "XiamenAir",
+      "source": "Soaring Symbols"
+    },
+    "ACI": {
+      "file": "wf-ACI.svg",
+      "name": "Air Calin",
+      "source": "What is flying?"
+    },
+    "ABW": {
+      "file": "wf-ABW.svg",
+      "name": "AirBridgeCargo",
+      "source": "What is flying?"
+    },
+    "ABB": {
+      "file": "wf-ABB.svg",
+      "name": "Air Belgium",
+      "source": "What is flying?"
+    },
+    "AFL": {
+      "file": "wf-AFL.svg",
+      "name": "Aeroflot Russian Airlines",
+      "source": "What is flying?"
+    },
+    "AIE": {
+      "file": "wf-AIE.svg",
+      "name": "Air Inuit",
+      "source": "What is flying?"
+    },
+    "AJT": {
+      "file": "wf-AJT.svg",
+      "name": "Amerijet International",
+      "source": "What is flying?"
+    },
+    "AIZ": {
+      "file": "wf-AIZ.svg",
+      "name": "Arkia",
+      "source": "What is flying?"
+    },
+    "AIJ": {
+      "file": "wf-AIJ.svg",
+      "name": "Interjet",
+      "source": "What is flying?"
+    },
+    "ANE": {
+      "file": "wf-ANE.svg",
+      "name": "Air Nostrum",
+      "source": "What is flying?"
+    },
+    "ARE": {
+      "file": "wf-ARE.svg",
+      "name": "LATAM Airlines Colombia",
+      "source": "What is flying?"
+    },
+    "ARA": {
+      "file": "wf-ARA.svg",
+      "name": "Arik Air",
+      "source": "What is flying?"
+    },
+    "ASQ": {
+      "file": "wf-ASQ.svg",
+      "name": "ExpressJet Airlines",
+      "source": "What is flying?"
+    },
+    "AUI": {
+      "file": "wf-AUI.svg",
+      "name": "Ukraine International Airlines",
+      "source": "What is flying?"
+    },
+    "AVN": {
+      "file": "wf-AVN.svg",
+      "name": "Air Vanuatu",
+      "source": "What is flying?"
+    },
+    "AUL": {
+      "file": "wf-AUL.svg",
+      "name": "Smartavia",
+      "source": "What is flying?"
+    },
+    "AZG": {
+      "file": "wf-AZG.svg",
+      "name": "Silk Way West Airlines",
+      "source": "What is flying?"
+    },
+    "BCS": {
+      "file": "wf-BCS.svg",
+      "name": "European Air Transport",
+      "source": "What is flying?"
+    },
+    "BLA": {
+      "file": "wf-BLA.svg",
+      "name": "Blue Air",
+      "source": "What is flying?"
+    },
+    "BPA": {
+      "file": "wf-BPA.svg",
+      "name": "Blue Panorama Airlines",
+      "source": "What is flying?"
+    },
+    "CAI": {
+      "file": "wf-CAI.svg",
+      "name": "Corendon Airlines",
+      "source": "What is flying?"
+    },
+    "CAW": {
+      "file": "wf-CAW.svg",
+      "name": "Comair",
+      "source": "What is flying?"
+    },
+    "CAY": {
+      "file": "wf-CAY.svg",
+      "name": "Cayman Airways",
+      "source": "What is flying?"
+    },
+    "CCM": {
+      "file": "wf-CCM.svg",
+      "name": "Air Corsica",
+      "source": "What is flying?"
+    },
+    "CJT": {
+      "file": "wf-CJT.svg",
+      "name": "Cargojet Airways",
+      "source": "What is flying?"
+    },
+    "CLH": {
+      "file": "wf-CLH.svg",
+      "name": "Lufthansa CityLine",
+      "source": "What is flying?"
+    },
+    "CRK": {
+      "file": "wf-CRK.svg",
+      "name": "Hong Kong Airlines",
+      "source": "What is flying?"
+    },
+    "CSA": {
+      "file": "wf-CSA.svg",
+      "name": "Czech Airlines",
+      "source": "What is flying?"
+    },
+    "CSH": {
+      "file": "fm-shanghai-tail.svg",
+      "name": "Shanghai Airlines",
+      "source": "Logo-teka (tail emblem)"
+    },
+    "CTN": {
+      "file": "wf-CTN.svg",
+      "name": "Croatia Airlines",
+      "source": "What is flying?"
+    },
+    "DHK": {
+      "file": "wf-DHK.svg",
+      "name": "DHL Air",
+      "source": "What is flying?"
+    },
+    "DSM": {
+      "file": "wf-DSM.svg",
+      "name": "LATAM Airlines Argentina",
+      "source": "What is flying?"
+    },
+    "EXY": {
+      "file": "wf-EXY.svg",
+      "name": "South African Express Airways",
+      "source": "What is flying?"
+    },
+    "EZE": {
+      "file": "wf-EZE.svg",
+      "name": "Eastern Airways",
+      "source": "What is flying?"
+    },
+    "EZS": {
+      "file": "wf-EZS.svg",
+      "name": "EasyJet Switzerland",
+      "source": "What is flying?"
+    },
+    "FAB": {
+      "file": "wf-FAB.svg",
+      "name": "First Air",
+      "source": "What is flying?"
+    },
+    "FDX": {
+      "file": "wf-FDX.svg",
+      "name": "FedEx",
+      "source": "What is flying?"
+    },
+    "FPO": {
+      "file": "wf-FPO.svg",
+      "name": "ASL Airlines France",
+      "source": "What is flying?"
+    },
+    "GLG": {
+      "file": "wf-GLG.svg",
+      "name": "Avianca Ecuador",
+      "source": "What is flying?"
+    },
+    "GCR": {
+      "file": "wf-GCR.svg",
+      "name": "Tianjin Airlines",
+      "source": "What is flying?"
+    },
+    "HAL": {
+      "file": "wf-HAL.svg",
+      "name": "Hawaiian Airlines",
+      "source": "What is flying?"
+    },
+    "HDA": {
+      "file": "wf-HDA.svg",
+      "name": "Cathay Dragon",
+      "source": "What is flying?"
+    },
+    "HFY": {
+      "file": "wf-HFY.svg",
+      "name": "Hi Fly",
+      "source": "What is flying?"
+    },
+    "ICL": {
+      "file": "wf-ICL.svg",
+      "name": "CAL Cargo Air Lines",
+      "source": "What is flying?"
+    },
+    "IRM": {
+      "file": "wf-IRM.svg",
+      "name": "Mahan Air",
+      "source": "What is flying?"
+    },
+    "ISS": {
+      "file": "wf-ISS.svg",
+      "name": "Air Italy",
+      "source": "What is flying?"
+    },
+    "KKK": {
+      "file": "wf-KKK.svg",
+      "name": "AtlasGlobal",
+      "source": "What is flying?"
+    },
+    "KQA": {
+      "file": "wf-KQA.svg",
+      "name": "Kenya Airways",
+      "source": "What is flying?"
+    },
+    "KRP": {
+      "file": "wf-KRP.svg",
+      "name": "Carpatair",
+      "source": "What is flying?"
+    },
+    "LAP": {
+      "file": "wf-LAP.svg",
+      "name": "LATAM Airlines Paraguay",
+      "source": "What is flying?"
+    },
+    "IRA": {
+      "file": "wf-IRA.svg",
+      "name": "Iran Air",
+      "source": "What is flying?"
+    },
+    "LAO": {
+      "file": "wf-LAO.svg",
+      "name": "Lao Airlines",
+      "source": "What is flying?"
+    },
+    "LBT": {
+      "file": "wf-LBT.svg",
+      "name": "Nouvelair",
+      "source": "What is flying?"
+    },
+    "LNE": {
+      "file": "wf-LNE.svg",
+      "name": "LATAM Airlines Ecuador",
+      "source": "What is flying?"
+    },
+    "LIA": {
+      "file": "wf-LIA.svg",
+      "name": "LIAT Airlines",
+      "source": "What is flying?"
+    },
+    "LNK": {
+      "file": "wf-LNK.svg",
+      "name": "Airlink",
+      "source": "What is flying?"
+    },
+    "LPE": {
+      "file": "wf-LPE.svg",
+      "name": "LATAM Airlines Peru",
+      "source": "What is flying?"
+    },
+    "LTG": {
+      "file": "wf-LTG.svg",
+      "name": "LATAM Cargo Brazil",
+      "source": "What is flying?"
+    },
+    "MAC": {
+      "file": "wf-MAC.svg",
+      "name": "Air Arabia Maroc",
+      "source": "What is flying?"
+    },
+    "MGX": {
+      "file": "wf-MGX.svg",
+      "name": "Montenegro Airlines",
+      "source": "What is flying?"
+    },
+    "MDA": {
+      "file": "wf-MDA.svg",
+      "name": "Mandarin Airlines",
+      "source": "What is flying?"
+    },
+    "MLD": {
+      "file": "wf-MLD.svg",
+      "name": "Air Moldova",
+      "source": "What is flying?"
+    },
+    "NCA": {
+      "file": "wf-NCA.svg",
+      "name": "Nippon Cargo Airlines",
+      "source": "What is flying?"
+    },
+    "MXD": {
+      "file": "wf-MXD.svg",
+      "name": "Malindo Air",
+      "source": "What is flying?"
+    },
+    "NMA": {
+      "file": "wf-NMA.svg",
+      "name": "Nesma Airlines",
+      "source": "What is flying?"
+    },
+    "NMB": {
+      "file": "wf-NMB.svg",
+      "name": "Air Namibia",
+      "source": "What is flying?"
+    },
+    "NOS": {
+      "file": "wf-NOS.svg",
+      "name": "Neos",
+      "source": "What is flying?"
+    },
+    "OHY": {
+      "file": "wf-OHY.svg",
+      "name": "Onur Air",
+      "source": "What is flying?"
+    },
+    "PAC": {
+      "file": "wf-PAC.svg",
+      "name": "Polar Air Cargo",
+      "source": "What is flying?"
+    },
+    "PGA": {
+      "file": "wf-PGA.svg",
+      "name": "Portugalia Airlines",
+      "source": "What is flying?"
+    },
+    "PLM": {
+      "file": "wf-PLM.svg",
+      "name": "Wamos Air",
+      "source": "What is flying?"
+    },
+    "PRF": {
+      "file": "wf-PRF.svg",
+      "name": "Precision Air",
+      "source": "What is flying?"
+    },
+    "QAZ": {
+      "file": "wf-QAZ.svg",
+      "name": "Qazaq Air",
+      "source": "What is flying?"
+    },
+    "QTR": {
+      "file": "qr-oryx.svg",
+      "name": "Qatar Airways",
+      "source": "Soaring Symbols icon"
+    },
+    "REU": {
+      "file": "wf-REU.svg",
+      "name": "Air Austral",
+      "source": "What is flying?"
+    },
+    "RJA": {
+      "file": "wf-RJA.svg",
+      "name": "Royal Jordanian",
+      "source": "What is flying?"
+    },
+    "SAT": {
+      "file": "wf-SAT.svg",
+      "name": "SATA Air Acores",
+      "source": "What is flying?"
+    },
+    "SAA": {
+      "file": "wf-SAA.svg",
+      "name": "South African Airways",
+      "source": "What is flying?"
+    },
+    "RZO": {
+      "file": "wf-RZO.svg",
+      "name": "Azores Airlines",
+      "source": "What is flying?"
+    },
+    "SDM": {
+      "file": "wf-SDM.svg",
+      "name": "Rossiya Airlines",
+      "source": "What is flying?"
+    },
+    "SEY": {
+      "file": "wf-SEY.svg",
+      "name": "Air Seychelles",
+      "source": "What is flying?"
+    },
+    "SLK": {
+      "file": "wf-SLK.svg",
+      "name": "SilkAir",
+      "source": "What is flying?"
+    },
+    "TAI": {
+      "file": "wf-TAI.svg",
+      "name": "Avianca El Salvador",
+      "source": "What is flying?"
+    },
+    "TAM": {
+      "file": "wf-TAM.svg",
+      "name": "LATAM Airlines Brazil",
+      "source": "What is flying?"
+    },
+    "THY": {
+      "file": "tk-bird.svg",
+      "name": "Turkish Airlines",
+      "source": "Soaring Symbols icon"
+    },
+    "TPC": {
+      "file": "wf-TPC.svg",
+      "name": "Air Caledonie",
+      "source": "What is flying?"
+    },
+    "TPU": {
+      "file": "wf-TPU.svg",
+      "name": "Avianca Peru",
+      "source": "What is flying?"
+    },
+    "TVF": {
+      "file": "wf-TVF.svg",
+      "name": "Transavia France",
+      "source": "What is flying?"
+    },
+    "UVT": {
+      "file": "wf-UVT.svg",
+      "name": "UVT Aero",
+      "source": "What is flying?"
+    },
+    "UIA": {
+      "file": "wf-UIA.svg",
+      "name": "UNI Air",
+      "source": "What is flying?"
+    },
+    "VSV": {
+      "file": "wf-VSV.svg",
+      "name": "SCAT",
+      "source": "What is flying?"
+    },
+    "WIF": {
+      "file": "wf-WIF.svg",
+      "name": "Wideroe",
+      "source": "What is flying?"
+    },
+    "VTI": {
+      "file": "wf-VTI.svg",
+      "name": "Vistara",
+      "source": "What is flying?"
+    },
+    "SWA": {
+      "file": "trace-SWA.svg",
+      "name": "Southwest Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "EJA": {
+      "file": "trace-EJA.svg",
+      "name": "NetJets",
+      "source": "Traced from airline logo PNG"
+    },
+    "DLH": {
+      "file": "lh-crane-white.svg",
+      "name": "Lufthansa",
+      "source": "Soaring Symbols icon, white colour adaptation"
+    },
+    "CQH": {
+      "file": "spring-official.png",
+      "name": "Spring Airlines",
+      "source": "Spring Airlines official emblem crop"
+    },
+    "KAP": {
+      "file": "trace-KAP.svg",
+      "name": "Cape Air",
+      "source": "Traced from airline logo PNG"
+    },
+    "BTK": {
+      "file": "trace-BTK.svg",
+      "name": "Batik Air",
+      "source": "Traced from airline logo PNG"
+    },
+    "CBJ": {
+      "file": "trace-CBJ.svg",
+      "name": "Capital Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "ETD": {
+      "file": "trace-ETD.svg",
+      "name": "Etihad Airways",
+      "source": "Traced from airline logo PNG"
+    },
+    "CSS": {
+      "file": "trace-CSS.svg",
+      "name": "SF Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "JSX": {
+      "file": "trace-JSX.svg",
+      "name": "JSX",
+      "source": "Traced from airline logo PNG"
+    },
+    "AIP": {
+      "file": "trace-AIP.svg",
+      "name": "Alpine Air Express",
+      "source": "Traced from airline logo PNG"
+    },
+    "CDC": {
+      "file": "trace-CDC.svg",
+      "name": "Loong Air",
+      "source": "Traced from airline logo PNG"
+    },
+    "UTA": {
+      "file": "trace-UTA.svg",
+      "name": "UTair",
+      "source": "Traced from airline logo PNG"
+    },
+    "CTV": {
+      "file": "trace-CTV.svg",
+      "name": "Citilink",
+      "source": "Traced from airline logo PNG"
+    },
+    "LKE": {
+      "file": "trace-LKE.svg",
+      "name": "Lucky Air",
+      "source": "Traced from airline logo PNG"
+    },
+    "CUA": {
+      "file": "trace-CUA.svg",
+      "name": "China United Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "SVR": {
+      "file": "trace-SVR.svg",
+      "name": "Ural Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "UTY": {
+      "file": "trace-UTY.svg",
+      "name": "Alliance Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "SKW": {
+      "file": "trace-SKW.svg",
+      "name": "SkyWest Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "FDY": {
+      "file": "trace-FDY.svg",
+      "name": "Southern Airways Express",
+      "source": "Traced from airline logo PNG"
+    },
+    "SCX": {
+      "file": "trace-SCX.svg",
+      "name": "Sun Country Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "BMJ": {
+      "file": "trace-BMJ.svg",
+      "name": "Bemidji Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "PBD": {
+      "file": "trace-PBD.svg",
+      "name": "Pobeda",
+      "source": "Traced from airline logo PNG"
+    },
+    "VIR": {
+      "file": "trace-VIR.svg",
+      "name": "Virgin Atlantic",
+      "source": "Traced from airline logo PNG"
+    },
+    "IAW": {
+      "file": "trace-IAW.svg",
+      "name": "Iraqi Airways",
+      "source": "Traced from airline logo PNG"
+    },
+    "TVS": {
+      "file": "trace-TVS.svg",
+      "name": "Smartwings",
+      "source": "Traced from airline logo PNG"
+    },
+    "BRG": {
+      "file": "trace-BRG.svg",
+      "name": "Bering Air",
+      "source": "Traced from airline logo PNG"
+    },
+    "TBA": {
+      "file": "trace-TBA.svg",
+      "name": "Tibet Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "CHB": {
+      "file": "trace-CHB.svg",
+      "name": "West Air",
+      "source": "Traced from airline logo PNG"
+    },
+    "KNA": {
+      "file": "trace-KNA.svg",
+      "name": "Kunming Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "SNC": {
+      "file": "trace-SNC.svg",
+      "name": "Air Cargo Carriers",
+      "source": "Traced from airline logo PNG"
+    },
+    "CYZ": {
+      "file": "trace-CYZ.svg",
+      "name": "China Postal Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "APK": {
+      "file": "trace-APK.svg",
+      "name": "Air Peace",
+      "source": "Traced from airline logo PNG"
+    },
+    "RWZ": {
+      "file": "trace-RWZ.svg",
+      "name": "Red Wings",
+      "source": "Traced from airline logo PNG"
+    },
+    "NVD": {
+      "file": "trace-NVD.svg",
+      "name": "Avion Express",
+      "source": "Traced from airline logo PNG"
+    },
+    "SKY": {
+      "file": "trace-SKY.svg",
+      "name": "Skymark Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "MSC": {
+      "file": "trace-MSC.svg",
+      "name": "Air Cairo",
+      "source": "Traced from airline logo PNG"
+    },
+    "HBH": {
+      "file": "trace-HBH.svg",
+      "name": "Hebei Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "LLM": {
+      "file": "trace-LLM.svg",
+      "name": "Yamal Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "GLR": {
+      "file": "trace-GLR.svg",
+      "name": "Central Mountain Air",
+      "source": "Traced from airline logo PNG"
+    },
+    "SKU": {
+      "file": "trace-SKU.svg",
+      "name": "Sky Airline",
+      "source": "Traced from airline logo PNG"
+    },
+    "ENT": {
+      "file": "trace-ENT.svg",
+      "name": "Enter Air",
+      "source": "Traced from airline logo PNG"
+    },
+    "JYH": {
+      "file": "trace-JYH.svg",
+      "name": "9 Air",
+      "source": "Traced from airline logo PNG"
+    },
+    "EPA": {
+      "file": "trace-EPA.svg",
+      "name": "Donghai Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "OKA": {
+      "file": "trace-OKA.svg",
+      "name": "Okay Airways",
+      "source": "Traced from airline logo PNG"
+    },
+    "VTE": {
+      "file": "trace-VTE.svg",
+      "name": "Contour Aviation",
+      "source": "Traced from airline logo PNG"
+    },
+    "XAX": {
+      "file": "trace-XAX.svg",
+      "name": "AirAsia X",
+      "source": "Traced from airline logo PNG"
+    },
+    "JAT": {
+      "file": "trace-JAT.svg",
+      "name": "JetSMART",
+      "source": "Traced from airline logo PNG"
+    },
+    "FLE": {
+      "file": "trace-FLE.svg",
+      "name": "Flair Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "ASH": {
+      "file": "trace-ASH.svg",
+      "name": "Mesa Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "RLH": {
+      "file": "trace-RLH.svg",
+      "name": "Ruili Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "SEH": {
+      "file": "trace-SEH.svg",
+      "name": "SKY express",
+      "source": "Traced from airline logo PNG"
+    },
+    "LLR": {
+      "file": "trace-LLR.svg",
+      "name": "Alliance Air",
+      "source": "Traced from airline logo PNG"
+    },
+    "CBG": {
+      "file": "trace-CBG.svg",
+      "name": "GX Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "LYM": {
+      "file": "trace-LYM.svg",
+      "name": "Key Lime Air",
+      "source": "Traced from airline logo PNG"
+    },
+    "VCV": {
+      "file": "trace-VCV.svg",
+      "name": "Conviasa",
+      "source": "Traced from airline logo PNG"
+    },
+    "SHU": {
+      "file": "trace-SHU.svg",
+      "name": "Aurora",
+      "source": "Traced from airline logo PNG"
+    },
+    "IRC": {
+      "file": "trace-IRC.svg",
+      "name": "Iran Aseman Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "PCO": {
+      "file": "trace-PCO.svg",
+      "name": "Pacific Coastal Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "SRN": {
+      "file": "trace-SRN.svg",
+      "name": "SprintAir",
+      "source": "Traced from airline logo PNG"
+    },
+    "IMX": {
+      "file": "trace-IMX.svg",
+      "name": "Zimex Aviation",
+      "source": "Traced from airline logo PNG"
+    },
+    "CRQ": {
+      "file": "trace-CRQ.svg",
+      "name": "Air Creebec",
+      "source": "Traced from airline logo PNG"
+    },
+    "CGZ": {
+      "file": "trace-CGZ.svg",
+      "name": "Colorful GuiZhou Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "BUC": {
+      "file": "trace-BUC.svg",
+      "name": "European Air Charter",
+      "source": "Traced from airline logo PNG"
+    },
+    "JTA": {
+      "file": "trace-JTA.svg",
+      "name": "Japan Transocean Air",
+      "source": "Traced from airline logo PNG"
+    },
+    "MAV": {
+      "file": "trace-MAV.svg",
+      "name": "Manta Air",
+      "source": "Traced from airline logo PNG"
+    },
+    "ABX": {
+      "file": "trace-ABX.svg",
+      "name": "ABX Air",
+      "source": "Traced from airline logo PNG"
+    },
+    "BWA": {
+      "file": "trace-BWA.svg",
+      "name": "Caribbean Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "CKK": {
+      "file": "trace-CKK.svg",
+      "name": "China Cargo Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "HND": {
+      "file": "trace-HND.svg",
+      "name": "Hinterland Aviation",
+      "source": "Traced from airline logo PNG"
+    },
+    "EDW": {
+      "file": "trace-EDW.svg",
+      "name": "Edelweiss Air",
+      "source": "Traced from airline logo PNG"
+    },
+    "FDA": {
+      "file": "trace-FDA.svg",
+      "name": "Fuji Dream Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "FZA": {
+      "file": "trace-FZA.svg",
+      "name": "Fuzhou Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "NOK": {
+      "file": "trace-NOK.svg",
+      "name": "Nok Air",
+      "source": "Traced from airline logo PNG"
+    },
+    "WSW": {
+      "file": "trace-WSW.svg",
+      "name": "Swoop",
+      "source": "Traced from airline logo PNG"
+    },
+    "ADO": {
+      "file": "trace-ADO.svg",
+      "name": "Air Do",
+      "source": "Traced from airline logo PNG"
+    },
+    "LKN": {
+      "file": "trace-LKN.svg",
+      "name": "Nam Air",
+      "source": "Traced from airline logo PNG"
+    },
+    "YZR": {
+      "file": "trace-YZR.svg",
+      "name": "Suparna Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "CUH": {
+      "file": "trace-CUH.svg",
+      "name": "Urumqi Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "CVA": {
+      "file": "trace-CVA.svg",
+      "name": "Air Chathams",
+      "source": "Traced from airline logo PNG"
+    },
+    "CSQ": {
+      "file": "trace-CSQ.svg",
+      "name": "IBC Airways",
+      "source": "Traced from airline logo PNG"
+    },
+    "SNJ": {
+      "file": "trace-SNJ.svg",
+      "name": "Solaseed Air",
+      "source": "Traced from airline logo PNG"
+    },
+    "HYT": {
+      "file": "trace-HYT.svg",
+      "name": "YTO Cargo Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "BBD": {
+      "file": "trace-BBD.svg",
+      "name": "Bluebird Nordic",
+      "source": "Traced from airline logo PNG"
+    },
+    "FXT": {
+      "file": "trace-FXT.svg",
+      "name": "Flexflight",
+      "source": "Traced from airline logo PNG"
+    },
+    "FHY": {
+      "file": "trace-FHY.svg",
+      "name": "Freebird Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "IRB": {
+      "file": "trace-IRB.svg",
+      "name": "Iran Airtour",
+      "source": "Traced from airline logo PNG"
+    },
+    "PLR": {
+      "file": "trace-PLR.svg",
+      "name": "Northwestern Air",
+      "source": "Traced from airline logo PNG"
+    },
+    "RLU": {
+      "file": "trace-RLU.svg",
+      "name": "Rusline",
+      "source": "Traced from airline logo PNG"
+    },
+    "DTH": {
+      "file": "trace-DTH.svg",
+      "name": "Tassili Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "PTB": {
+      "file": "trace-PTB.svg",
+      "name": "VoePass Linhas Aereas",
+      "source": "Traced from airline logo PNG"
+    },
+    "WRC": {
+      "file": "trace-WRC.svg",
+      "name": "Windrose Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "SYL": {
+      "file": "trace-SYL.svg",
+      "name": "Yakutia Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "FWI": {
+      "file": "trace-FWI.svg",
+      "name": "Air Caraibes",
+      "source": "Traced from airline logo PNG"
+    },
+    "ABQ": {
+      "file": "trace-ABQ.svg",
+      "name": "AirBlue",
+      "source": "Traced from airline logo PNG"
+    },
+    "IAE": {
+      "file": "trace-IAE.svg",
+      "name": "IrAero",
+      "source": "Traced from airline logo PNG"
+    },
+    "CGH": {
+      "file": "trace-CGH.svg",
+      "name": "Air Guilin",
+      "source": "Traced from airline logo PNG"
+    },
+    "APF": {
+      "file": "trace-APF.svg",
+      "name": "Amapola Flyg",
+      "source": "Traced from airline logo PNG"
+    },
+    "BDR": {
+      "file": "trace-BDR.svg",
+      "name": "Badr Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "CLG": {
+      "file": "trace-CLG.svg",
+      "name": "Chalair Aviation",
+      "source": "Traced from airline logo PNG"
+    },
+    "MMA": {
+      "file": "trace-MMA.svg",
+      "name": "Myanmar Airways International",
+      "source": "Traced from airline logo PNG"
+    },
+    "OMS": {
+      "file": "trace-OMS.svg",
+      "name": "SalamAir",
+      "source": "Traced from airline logo PNG"
+    },
+    "AWU": {
+      "file": "trace-AWU.svg",
+      "name": "Sylt Air",
+      "source": "Traced from airline logo PNG"
+    },
+    "UJC": {
+      "file": "trace-UJC.svg",
+      "name": "Ultimate Air Shuttle",
+      "source": "Traced from airline logo PNG"
+    },
+    "KOR": {
+      "file": "trace-KOR.svg",
+      "name": "Air Koryo",
+      "source": "Traced from airline logo PNG"
+    },
+    "JAV": {
+      "file": "trace-JAV.svg",
+      "name": "Jordan Aviation",
+      "source": "Traced from airline logo PNG"
+    },
+    "NGL": {
+      "file": "trace-NGL.svg",
+      "name": "Max Air",
+      "source": "Traced from airline logo PNG"
+    },
+    "NCR": {
+      "file": "trace-NCR.svg",
+      "name": "National Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "WAL": {
+      "file": "trace-WAL.svg",
+      "name": "World Atlantic Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "MMD": {
+      "file": "trace-MMD.svg",
+      "name": "Air Alsie",
+      "source": "Traced from airline logo PNG"
+    },
+    "VTA": {
+      "file": "trace-VTA.svg",
+      "name": "Air Tahiti",
+      "source": "Traced from airline logo PNG"
+    },
+    "VAS": {
+      "file": "trace-VAS.svg",
+      "name": "Atran",
+      "source": "Traced from airline logo PNG"
+    },
+    "CRL": {
+      "file": "trace-CRL.svg",
+      "name": "Corsair",
+      "source": "Traced from airline logo PNG"
+    },
+    "MNU": {
+      "file": "trace-MNU.svg",
+      "name": "Elite Airways",
+      "source": "Traced from airline logo PNG"
+    },
+    "FEG": {
+      "file": "trace-FEG.svg",
+      "name": "FlyEgypt",
+      "source": "Traced from airline logo PNG"
+    },
+    "GBB": {
+      "file": "trace-GBB.svg",
+      "name": "Lift",
+      "source": "Traced from airline logo PNG"
+    },
+    "MNB": {
+      "file": "trace-MNB.svg",
+      "name": "MNG Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "TYA": {
+      "file": "trace-TYA.svg",
+      "name": "NordStar",
+      "source": "Traced from airline logo PNG"
+    },
+    "RPB": {
+      "file": "trace-RPB.svg",
+      "name": "Wingo",
+      "source": "Traced from airline logo PNG"
+    },
+    "AFW": {
+      "file": "trace-AFW.svg",
+      "name": "Africa World Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "CEY": {
+      "file": "trace-CEY.svg",
+      "name": "Air Century",
+      "source": "Traced from airline logo PNG"
+    },
+    "BVL": {
+      "file": "trace-BVL.svg",
+      "name": "Bul Air",
+      "source": "Traced from airline logo PNG"
+    },
+    "LAA": {
+      "file": "trace-LAA.svg",
+      "name": "Libyan Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "CXE": {
+      "file": "trace-CXE.svg",
+      "name": "Caicos Express Airways",
+      "source": "Traced from airline logo PNG"
+    },
+    "KHV": {
+      "file": "air-cambodia-crane.png",
+      "name": "Air Cambodia",
+      "source": "Air Cambodia official emblem crop"
+    },
+    "FIA": {
+      "file": "trace-FIA.svg",
+      "name": "FlyOne",
+      "source": "Traced from airline logo PNG"
+    },
+    "MGL": {
+      "file": "trace-MGL.svg",
+      "name": "MIAT Mongolian Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "NIA": {
+      "file": "trace-NIA.svg",
+      "name": "Nile Air",
+      "source": "Traced from airline logo PNG"
+    },
+    "KAR": {
+      "file": "trace-KAR.svg",
+      "name": "Pegas Fly",
+      "source": "Traced from airline logo PNG"
+    },
+    "PUE": {
+      "file": "trace-PUE.svg",
+      "name": "Plus Ultra",
+      "source": "Traced from airline logo PNG"
+    },
+    "MSA": {
+      "file": "trace-MSA.svg",
+      "name": "Poste Air Cargo",
+      "source": "Traced from airline logo PNG"
+    },
+    "KBZ": {
+      "file": "trace-KBZ.svg",
+      "name": "Air KBZ",
+      "source": "Traced from airline logo PNG"
+    },
+    "TLR": {
+      "file": "trace-TLR.svg",
+      "name": "Air Libya",
+      "source": "Traced from airline logo PNG"
+    },
+    "LAV": {
+      "file": "trace-LAV.svg",
+      "name": "AlbaStar",
+      "source": "Traced from airline logo PNG"
+    },
+    "LMU": {
+      "file": "trace-LMU.svg",
+      "name": "AlMasria Universal Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "TPA": {
+      "file": "trace-TPA.svg",
+      "name": "Avianca Cargo",
+      "source": "Traced from airline logo PNG"
+    },
+    "CNF": {
+      "file": "trace-CNF.svg",
+      "name": "CanaryFly",
+      "source": "Traced from airline logo PNG"
+    },
+    "ISR": {
+      "file": "trace-ISR.svg",
+      "name": "Israir Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "LAU": {
+      "file": "trace-LAU.svg",
+      "name": "LAS Cargo",
+      "source": "Traced from airline logo PNG"
+    },
+    "MAA": {
+      "file": "trace-MAA.svg",
+      "name": "mas",
+      "source": "Traced from airline logo PNG"
+    },
+    "PFZ": {
+      "file": "trace-PFZ.svg",
+      "name": "Proflight Zambia",
+      "source": "Traced from airline logo PNG"
+    },
+    "SJY": {
+      "file": "trace-SJY.svg",
+      "name": "Sriwijaya Air",
+      "source": "Traced from airline logo PNG"
+    },
+    "LCT": {
+      "file": "trace-LCT.svg",
+      "name": "TAR Aerolineas",
+      "source": "Traced from airline logo PNG"
+    },
+    "ABD": {
+      "file": "trace-ABD.svg",
+      "name": "Air Atlanta Icelandic",
+      "source": "Traced from airline logo PNG"
+    },
+    "AIH": {
+      "file": "trace-AIH.svg",
+      "name": "Air Incheon",
+      "source": "Traced from airline logo PNG"
+    },
+    "DRU": {
+      "file": "trace-DRU.svg",
+      "name": "Alrosa",
+      "source": "Traced from airline logo PNG"
+    },
+    "BCI": {
+      "file": "trace-BCI.svg",
+      "name": "Blue Islands",
+      "source": "Traced from airline logo PNG"
+    },
+    "CAV": {
+      "file": "trace-CAV.svg",
+      "name": "Calm Air",
+      "source": "Traced from airline logo PNG"
+    },
+    "DRK": {
+      "file": "trace-DRK.svg",
+      "name": "Druk Air",
+      "source": "Traced from airline logo PNG"
+    },
+    "MMZ": {
+      "file": "trace-MMZ.svg",
+      "name": "EuroAtlantic Airways",
+      "source": "Traced from airline logo PNG"
+    },
+    "HKC": {
+      "file": "trace-HKC.svg",
+      "name": "Hong Kong Air Cargo",
+      "source": "Traced from airline logo PNG"
+    },
+    "RSY": {
+      "file": "trace-RSY.svg",
+      "name": "I-Fly",
+      "source": "Traced from airline logo PNG"
+    },
+    "EVE": {
+      "file": "trace-EVE.svg",
+      "name": "Iberojet",
+      "source": "Traced from airline logo PNG"
+    },
+    "IZA": {
+      "file": "trace-IZA.svg",
+      "name": "Izhavia",
+      "source": "Traced from airline logo PNG"
+    },
+    "KFA": {
+      "file": "trace-KFA.svg",
+      "name": "Kelowna Flightcraft Air",
+      "source": "Traced from airline logo PNG"
+    },
+    "SNG": {
+      "file": "trace-SNG.svg",
+      "name": "LongJiang Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "RON": {
+      "file": "trace-RON.svg",
+      "name": "Nauru Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "RNA": {
+      "file": "trace-RNA.svg",
+      "name": "Nepal Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "RMY": {
+      "file": "trace-RMY.svg",
+      "name": "Raya Airways",
+      "source": "Traced from airline logo PNG"
+    },
+    "WAA": {
+      "file": "trace-WAA.svg",
+      "name": "Westair Aviation",
+      "source": "Traced from airline logo PNG"
+    },
+    "IYE": {
+      "file": "trace-IYE.svg",
+      "name": "Yemenia",
+      "source": "Traced from airline logo PNG"
+    },
+    "NYT": {
+      "file": "trace-NYT.svg",
+      "name": "Yeti Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "TZP": {
+      "file": "trace-TZP.svg",
+      "name": "ZIPAIR",
+      "source": "Traced from airline logo PNG"
+    },
+    "ATX": {
+      "file": "trace-ATX.svg",
+      "name": "AirSWIFT",
+      "source": "Traced from airline logo PNG"
+    },
+    "TOW": {
+      "file": "trace-TOW.svg",
+      "name": "AirTanker",
+      "source": "Traced from airline logo PNG"
+    },
+    "ROI": {
+      "file": "trace-ROI.svg",
+      "name": "Avior Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "BGH": {
+      "file": "trace-BGH.svg",
+      "name": "BH Air",
+      "source": "Traced from airline logo PNG"
+    },
+    "FGW": {
+      "file": "trace-FGW.svg",
+      "name": "Fly Gangwon",
+      "source": "Traced from airline logo PNG"
+    },
+    "IAN": {
+      "file": "trace-IAN.svg",
+      "name": "Ibom Air",
+      "source": "Traced from airline logo PNG"
+    },
+    "PVG": {
+      "file": "trace-PVG.svg",
+      "name": "Privilege Style",
+      "source": "Traced from airline logo PNG"
+    },
+    "RPA": {
+      "file": "trace-RPA.svg",
+      "name": "Republic Airways",
+      "source": "Traced from airline logo PNG"
+    },
+    "TDR": {
+      "file": "trace-TDR.svg",
+      "name": "Trade Air",
+      "source": "Traced from airline logo PNG"
+    },
+    "ABS": {
+      "file": "trace-ABS.svg",
+      "name": "Afrijet",
+      "source": "Traced from airline logo PNG"
+    },
+    "PST": {
+      "file": "trace-PST.svg",
+      "name": "Air Panama",
+      "source": "Traced from airline logo PNG"
+    },
+    "AWI": {
+      "file": "trace-AWI.svg",
+      "name": "Air Wisconsin",
+      "source": "Traced from airline logo PNG"
+    },
+    "AZW": {
+      "file": "trace-AZW.svg",
+      "name": "Air Zimbabwe",
+      "source": "Traced from airline logo PNG"
+    },
+    "AMW": {
+      "file": "trace-AMW.svg",
+      "name": "Armenia Airways",
+      "source": "Traced from airline logo PNG"
+    },
+    "ARU": {
+      "file": "trace-ARU.svg",
+      "name": "Aruba Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "BCY": {
+      "file": "trace-BCY.svg",
+      "name": "Cityjet",
+      "source": "Traced from airline logo PNG"
+    },
+    "ETR": {
+      "file": "trace-ETR.svg",
+      "name": "Estelar",
+      "source": "Traced from airline logo PNG"
+    },
+    "XRC": {
+      "file": "trace-XRC.svg",
+      "name": "Express Air Cargo",
+      "source": "Traced from airline logo PNG"
+    },
+    "EXV": {
+      "file": "trace-EXV.svg",
+      "name": "FitsAir",
+      "source": "Traced from airline logo PNG"
+    },
+    "MML": {
+      "file": "trace-MML.svg",
+      "name": "Hunnu Air",
+      "source": "Traced from airline logo PNG"
+    },
+    "MAI": {
+      "file": "trace-MAI.svg",
+      "name": "Mauritania Airlines International",
+      "source": "Traced from airline logo PNG"
+    },
+    "RUC": {
+      "file": "trace-RUC.svg",
+      "name": "Rutaca Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "SWM": {
+      "file": "trace-SWM.svg",
+      "name": "Sky Angkor Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "GTS": {
+      "file": "trace-GTS.svg",
+      "name": "Transair",
+      "source": "Traced from airline logo PNG"
+    },
+    "VTU": {
+      "file": "trace-VTU.svg",
+      "name": "Turpial Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "KZU": {
+      "file": "trace-KZU.svg",
+      "name": "ULS Airlines Cargo",
+      "source": "Traced from airline logo PNG"
+    },
+    "AXK": {
+      "file": "trace-AXK.svg",
+      "name": "African Express Airways",
+      "source": "Traced from airline logo PNG"
+    },
+    "BRQ": {
+      "file": "trace-BRQ.svg",
+      "name": "Buraq Air",
+      "source": "Traced from airline logo PNG"
+    },
+    "CRC": {
+      "file": "trace-CRC.svg",
+      "name": "Camair-Co",
+      "source": "Traced from airline logo PNG"
+    },
+    "LLL": {
+      "file": "trace-LLL.svg",
+      "name": "Lao Skyway",
+      "source": "Traced from airline logo PNG"
+    },
+    "RJD": {
+      "file": "trace-RJD.svg",
+      "name": "Rotana Jet",
+      "source": "Traced from airline logo PNG"
+    },
+    "PAO": {
+      "file": "trace-PAO.svg",
+      "name": "Samoa Airways",
+      "source": "Traced from airline logo PNG"
+    },
+    "KYE": {
+      "file": "trace-KYE.svg",
+      "name": "Sky Lease Cargo",
+      "source": "Traced from airline logo PNG"
+    },
+    "IGA": {
+      "file": "trace-IGA.svg",
+      "name": "Skytaxi",
+      "source": "Traced from airline logo PNG"
+    },
+    "RIV": {
+      "file": "trace-RIV.svg",
+      "name": "APG Airlines",
+      "source": "Traced from airline logo PNG"
+    },
+    "CXB": {
+      "file": "trace-CXB.svg",
+      "name": "Comlux Aruba",
+      "source": "Traced from airline logo PNG"
+    },
+    "ENY": {
+      "file": "trace-ENY.svg",
+      "name": "Envoy Air",
+      "source": "Traced from airline logo PNG"
+    },
+    "PAM": {
+      "file": "trace-PAM.svg",
+      "name": "Map Linhas Aereas",
+      "source": "Traced from airline logo PNG"
+    },
+    "MPH": {
+      "file": "trace-MPH.svg",
+      "name": "Martinair Holland",
+      "source": "Traced from airline logo PNG"
+    },
+    "HGB": {
+      "file": "gba-greater-bay.svg",
+      "name": "Greater Bay Airlines",
+      "source": "Greater Bay Airlines official website, cropped tail emblem"
+    },
+    "JJP": {
+      "file": "jetstar-icon.svg",
+      "name": "Jetstar Japan",
+      "source": "Soaring Symbols Jetstar icon"
+    }
+  }
+}

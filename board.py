@@ -1,0 +1,496 @@
+import os, json, time, threading, getpass, urllib.request, urllib.error, webbrowser, argparse
+from pathlib import Path
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from urllib.parse import urlsplit, parse_qs
+
+ROOT=Path(__file__).resolve().parent
+DATA=Path(os.environ.get('LOCALAPPDATA', str(Path.home()))) / 'AirportBoardLocal'
+DATA.mkdir(parents=True,exist_ok=True)
+AIRPORTS={'HKG','ZUH','CAN','SZX','MFM'}
+AIRPORT_DB={a[0]:a for a in json.loads((ROOT/'airports.json').read_text(encoding='utf-8'))}
+
+ENDPOINT='https://c-gw.variflight.com/chat_message/mcp/api'
+parser=argparse.ArgumentParser()
+parser.add_argument('--no-browser', action='store_true')
+args=parser.parse_args()
+INTERVAL=1800
+from board_credentials import get_key, get_key_2, get_airlabs_key, DATA as CREDENTIAL_DATA
+import hmac
+from hkg_fusion import merge_rows, coalesce_routes, match_remote_hkia
+import airport_watch
+import route_audit
+KEY=get_key()
+TOKEN_FILE=CREDENTIAL_DATA/'board_token.txt'
+
+# Never expose credentials via the web server or diagnostics. No redirects to other hosts.
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self,*a,**kw): return None
+DIRECT=urllib.request.build_opener(urllib.request.ProxyHandler({}),NoRedirect())
+SYSTEM=urllib.request.build_opener(NoRedirect())
+def post(body, sid=None, key=None):
+    headers={'Authorization':'Bearer '+(key or get_key()),'Content-Type':'application/json','Accept':'application/json, text/event-stream','User-Agent':'LocalAirportBoard/1.0'}
+    if sid: headers['Mcp-Session-Id']=sid
+    req=urllib.request.Request(ENDPOINT,data=json.dumps(body).encode(),headers=headers)
+    try:
+        try: response=DIRECT.open(req,timeout=20)
+        except urllib.error.HTTPError: raise
+        except (urllib.error.URLError,TimeoutError): response=SYSTEM.open(req,timeout=25)
+    except urllib.error.HTTPError as e: raise RuntimeError('HTTP '+str(e.code)) from None
+    with response:
+        session=response.headers.get('Mcp-Session-Id',sid)
+        raw=response.read(8*1024*1024).decode('utf-8-sig')
+        if 'event-stream' in response.headers.get('Content-Type',''):
+            candidates=[]
+            for ln in raw.splitlines():
+                if ln.startswith('data:'):
+                    try: candidates.append(json.loads(ln[5:]))
+                    except ValueError: pass
+            result=next((x for x in reversed(candidates) if isinstance(x,dict) and x.get('id')==body.get('id')), {})
+        else: result=json.loads(raw) if raw.strip() else {}
+    if result.get('error'): raise RuntimeError('MCP request rejected')
+    return session,result
+
+def fetch_variflight(code, direction, key):
+    sid,_=post({'jsonrpc':'2.0','id':1,'method':'initialize','params':{'protocolVersion':'2025-06-18','capabilities':{},'clientInfo':{'name':'local-airport-board','version':'1.0'}}},key=key)
+    # Match the upstream flight-board-display request flow.
+    _,r=post({'jsonrpc':'2.0','id':2,'method':'tools/call','params':{'name':'getAirportFlightBoard','arguments':{'local':code,'out':direction}}},sid,key=key)
+    res=r.get('result') or {}
+    if res.get('isError'):
+        text=' '.join(str(x.get('text','')) for x in res.get('content',[]) if isinstance(x,dict)).lower()
+        if any(x in text for x in ('quota','balance','额度','余额','积分','耗尽','不足')):
+            raise RuntimeError('VariFlight quota or balance exhausted')
+        raise RuntimeError('MCP tool returned an error')
+    sc=res.get('structuredContent')
+    if sc is None:
+        for c in res.get('content',[]):
+            if c.get('type')!='text': continue
+            t=c.get('text','')
+            for candidate in (t,t.split('：',1)[-1]):
+                try: sc=json.loads(candidate); break
+                except ValueError: pass
+            if sc is not None: break
+    if not isinstance(sc,dict) or not isinstance(sc.get('items'),list): raise RuntimeError('Unrecognized response format')
+    me,other=('dep','arrival') if direction=='0' else ('arr','departure')
+    rows=[]
+    for f in sc['items']:
+        if not isinstance(f,dict) or not f.get('flightNumber') or not f.get(other+'Code') or not f.get(me+'PlanHour'): continue
+        def field(k): return str(f.get(k) or '')[:100]
+        apt=AIRPORT_DB.get(field(other+'Code').upper(),[])
+        place=(apt[9] if len(apt)>9 and apt[9] else apt[5] if len(apt)>5 and apt[5] else field(other+'City') or field(other+'Name'))
+        rows.append({'flight':field('flightNumber'),'code':field(other+'Code'),'place':place,'place_en':apt[7] if len(apt)>7 else '','date':field(me+'Date') or field('depDate'),'plan':field(me+'PlanHour'),'actual':field(me+'ActHour'),'estimated':field(me+'EstHour'),'terminal':field(me+'Terminal'),'status':field('flightStatus')})
+    if sc['items'] and not rows: raise RuntimeError('Unrecognized flight fields')
+    return sorted(rows,key=lambda r:(r['date'],r['plan'],r['flight']))
+
+
+def fetch_airlabs(code, direction):
+    key=get_airlabs_key()
+    if not key:
+        raise RuntimeError('AirLabs key not configured')
+    from urllib.parse import urlencode
+    from datetime import datetime, timezone
+    rows=[]
+    for offset in (0,):
+        params={('dep_iata' if direction=='0' else 'arr_iata'):code,
+                'api_key':key,'limit':50,'offset':offset}
+        req=urllib.request.Request('https://airlabs.co/api/v9/schedules?'+urlencode(params),
+                                   headers={'User-Agent':'LocalAirportBoard/2.0'})
+        try:
+            try: response=DIRECT.open(req,timeout=25)
+            except urllib.error.HTTPError: raise
+            except (urllib.error.URLError,TimeoutError): response=SYSTEM.open(req,timeout=30)
+            with response: payload=json.loads(response.read(8*1024*1024))
+        except urllib.error.HTTPError as e:
+            raise RuntimeError('AirLabs HTTP '+str(e.code)) from None
+        except (OSError,ValueError):
+            raise RuntimeError('AirLabs network or response error') from None
+        if not isinstance(payload,dict) or payload.get('error') or not isinstance(payload.get('response'),list):
+            raise RuntimeError('AirLabs API error')
+        batch=payload['response']
+        for f in batch:
+            if not isinstance(f,dict): continue
+            me,other=('dep','arr') if direction=='0' else ('arr','dep')
+            flight=f.get('flight_iata') or f.get('flight_icao')
+            dest=f.get(other+'_iata')
+            plan=f.get(me+'_time')
+            if not flight or not dest or not plan: continue
+            apt=AIRPORT_DB.get(str(dest).upper(),[])
+            place=(apt[9] if len(apt)>9 and apt[9] else apt[5] if len(apt)>5 else dest)
+            rows.append({'flight':str(flight),'code':str(dest),'place':place,
+                'place_en':apt[7] if len(apt)>7 else str(dest),
+                'date':str(plan)[:10], 'plan':str(plan),
+                'actual':str(f.get(me+'_actual') or ''),
+                'estimated':str(f.get(me+'_estimated') or ''),
+                'terminal':str(f.get(me+'_terminal') or ''),
+                'status':str(f.get('status') or '')})
+        request=payload.get('request') or {}
+        if isinstance(request,dict) and 'has_more' in request:
+            if not request['has_more']: break
+        elif len(batch)<50: break
+        if not batch: break
+    return sorted(rows,key=lambda r:(r['plan'],r['flight']))
+
+lock=threading.Lock(); state={}; running=set()
+CIRCUIT=DATA/'provider_cooldown.json'
+try: cooldown=json.loads(CIRCUIT.read_text(encoding='utf-8'))
+except (OSError,ValueError): cooldown={}
+for code in AIRPORTS:
+    try: state[code]=json.loads((DATA/(code+'.json')).read_text(encoding='utf-8'))
+    except (OSError,ValueError): state[code]={}
+    if not state[code].get('source'): state[code]['attempted']=0
+
+VF_BASE_FILE=DATA/'HKG-provider-base.json'
+try: hk_vf_base=json.loads(VF_BASE_FILE.read_text(encoding='utf-8'))
+except (OSError,ValueError):
+    try: hk_vf_base=json.loads((DATA/'HKG-variflight1-base.json').read_text(encoding='utf-8'))
+    except (OSError,ValueError): hk_vf_base=None
+
+def save_vf_base(base):
+    global hk_vf_base
+    hk_vf_base=base
+    try:
+        tmp=VF_BASE_FILE.with_suffix('.tmp')
+        tmp.write_text(json.dumps(base,ensure_ascii=False),encoding='utf-8')
+        tmp.replace(VF_BASE_FILE)
+    except OSError: pass
+
+def hkia_rows(snapshot):
+    if not snapshot: return {}
+    result={'dep':[], 'arr':[]}
+    today=time.strftime('%Y-%m-%d',time.gmtime(time.time()+8*3600))
+    for group in snapshot.get('groups',[]):
+        if not isinstance(group,dict) or group.get('cargo') or group.get('date','')<today: continue
+        direction='arr' if group.get('arrival') else 'dep'
+        for f in group.get('list') or []:
+            if not isinstance(f,dict): continue
+            flights=[x.get('no','').replace(' ','') for x in f.get('flight',[]) if isinstance(x,dict) and x.get('no')]
+            places=f.get('origin' if direction=='arr' else 'destination') or []
+            if not flights or not places or not f.get('time'): continue
+            codes=list(dict.fromkeys(str(p).strip().upper() for p in places if str(p).strip()))
+            if not codes: continue
+            code=codes[0]
+            apt=AIRPORT_DB.get(code,[])
+            place=apt[9] if len(apt)>9 and apt[9] else apt[5] if len(apt)>5 else code
+            hall=str(f.get('hall') or '').upper() if direction=='arr' else ''
+            terminal=f.get('terminal') or ''
+            result[direction].append({'flight':flights[0], 'aliases':flights,
+                'code':code,'codes':codes,'place':place,'place_en':apt[7] if len(apt)>7 else code,
+                'date':group['date'],'plan':f['time'],'actual':'','estimated':'',
+                'terminal':terminal, 'hall':hall,
+                'gate':f.get('gate') or '',
+                'status':f.get('status') or ''})
+    return {k:coalesce_routes(rows) for k,rows in result.items()}
+
+
+def apply_hkg(snap, base):
+    # Called with lock held. A saved VariFlight result is reused between half-hour requests.
+    hk=hkia_rows(snap) if hkia_is_recent(snap) else {}
+    if not all(hk.get(k) for k in ('dep','arr')): hk={}
+    if hk: route_audit.observe(hk['dep'])
+    if base and not 0 <= time.time()-base.get('updated',0) <= 3600: base=None
+    if not hk and not base: return False
+    stamp=__import__('datetime').datetime.fromisoformat(snap['fetched_at']).timestamp() if hk else 0
+    entry=state['HKG']
+    for k in ('dep','arr'):
+        vr=base.get(k,[]) if base else []
+        hr=hk.get(k,[])
+        rows=merge_rows(vr,hr) if hr else list(vr)
+        entry[k]={'rows':rows,'updated':max(stamp,base['updated'] if base else 0)}
+    provider=base.get('provider','VariFlight 1') if base else ''
+    source='HKIA + '+provider if hk and base else 'HKIA' if hk else provider
+    entry.update(source=source,error='',fallback=False,hkia_synced_at=stamp,
+                 provider_updated=base['updated'] if base else 0,
+                 variflight_updated=base['updated'] if base else 0)
+    return True
+
+
+def save_board_state(code):
+    p=DATA/(code+'.json'); tmp=p.with_suffix('.tmp')
+    tmp.write_text(json.dumps(state[code],ensure_ascii=False),encoding='utf-8')
+    tmp.replace(p)
+
+
+def hkia_is_recent(snap):
+    try:
+        age=time.time()-__import__('datetime').datetime.fromisoformat(snap['fetched_at']).timestamp()
+        return 0<=age<=1200
+    except (TypeError,KeyError,ValueError):
+        return False
+
+
+def overnight():
+    return (int(time.time())//3600+8)%24 < 7
+
+
+def publish_hkia_snapshot(snap, force=False):
+    # Publish completed snapshots without contacting any paid provider.
+    try:
+        if not snap or not all(hkia_rows(snap).values()): return
+        with lock:
+            if 'HKG' in running: return
+            entry=state['HKG']
+            stamp=__import__('datetime').datetime.fromisoformat(snap['fetched_at']).timestamp()
+            if not hkia_is_recent(snap): return
+            if not force and stamp <= entry.get('hkia_synced_at',0): return
+            apply_hkg(snap,None if overnight() else hk_vf_base)
+            try: save_board_state('HKG')
+            except OSError: pass
+    except (ValueError,KeyError,TypeError) as exc:
+        print('HKIA publish failed:',type(exc).__name__,flush=True)
+
+
+def update(code, manual=False):
+    import hashlib
+    errors=[]
+    sources=[('VariFlight 1',get_key,fetch_variflight),
+             ('VariFlight 2',get_key_2,fetch_variflight),
+             ('AirLabs',get_airlabs_key,fetch_airlabs)]
+    try:
+        snap=None
+        # HKIA supplies HKG-side times only. Remote boards retain provider times.
+        try:
+            collect_hkia(max_age=60 if manual else 120)
+            candidate=load_latest()
+            if not hkia_is_recent(candidate) or not all(hkia_rows(candidate).values()):
+                raise ValueError('Incomplete or stale HKIA snapshot')
+            snap=candidate
+        except Exception as exc:
+            errors.append('HKIA: '+type(exc).__name__)
+        # During quiet hours only the public HKIA snapshot may be used.
+        if overnight():
+            with lock:
+                if code=='HKG' and snap:
+                    apply_hkg(snap,None)
+                else:
+                    state[code]['error']='Paid providers paused until 07:00 HKT'
+            return
+        seen=set()
+        for name,credential,fetcher in sources:
+            if overnight():
+                with lock:
+                    if code=='HKG' and snap: apply_hkg(snap,None)
+                    else: state[code]['error']='Paid providers paused until 07:00 HKT'
+                return
+            if code=='HKG' and name=='VariFlight 2':
+                with lock:
+                    save_vf_base(None)
+                    if snap and apply_hkg(snap,None): return
+            try: key=credential()
+            except Exception:
+                errors.append(name+' credential unavailable'); continue
+            if not key:
+                errors.append(name+' key not configured'); continue
+            if key in seen:
+                errors.append(name+' duplicate key'); continue
+            seen.add(key)
+            fingerprint='v4:'+name+':'+hashlib.sha256(key.encode()).hexdigest()[:16]
+            with lock: blocked=float(cooldown.get(fingerprint,0))>time.time()
+            if blocked:
+                errors.append(name+' temporarily paused'); continue
+            try:
+                if name.startswith('VariFlight'):
+                    dep=fetcher(code,'0',key)
+                    if overnight(): raise RuntimeError('Paid providers paused until 07:00 HKT')
+                    arr=fetcher(code,'1',key)
+                else:
+                    dep=fetcher(code,'0')
+                    if overnight(): raise RuntimeError('Paid providers paused until 07:00 HKT')
+                    arr=fetcher(code,'1')
+                if code=='HKG' and not (dep and arr):
+                    raise RuntimeError('Incomplete HKG provider result')
+            except Exception as e:
+                msg=str(e) if isinstance(e,RuntimeError) else 'network or response error'
+                errors.append(name+': '+msg)
+                exhausted=any(x in msg for x in ('403','429','401','quota'))
+                if exhausted or name=='AirLabs':
+                    with lock:
+                        cooldown[fingerprint]=time.time()+(21600 if exhausted else 300)
+                        try: CIRCUIT.write_text(json.dumps(cooldown),encoding='utf-8')
+                        except OSError: pass
+                if code=='HKG' and name=='VariFlight 1':
+                    with lock:
+                        save_vf_base(None)
+                        if snap and apply_hkg(snap,None): return
+                continue
+            if overnight():
+                with lock:
+                    if code=='HKG' and snap: apply_hkg(snap,None)
+                    else: state[code]['error']='Paid providers paused until 07:00 HKT'
+                return
+            now=time.time()
+            if code=='HKG' and name=='VariFlight 1':
+                with lock:
+                    base={'dep':dep,'arr':arr,'updated':now,'provider':name}
+                    save_vf_base(base)
+                    if not apply_hkg(snap,base):
+                        raise RuntimeError('No usable HKG data')
+                break
+            if code=='HKG':
+                with lock:
+                    base={'dep':dep,'arr':arr,'updated':now,'provider':name}
+                    save_vf_base(base)
+                    apply_hkg(None,base)
+                    state[code]['fallback']=True
+                break
+            if not dep and not arr:
+                errors.append(name+': empty board'); continue
+            matched=False
+            if snap:
+                hk=hkia_rows(snap)
+                dep,md=match_remote_hkia(dep,hk.get('arr',[]),code)
+                arr,ma=match_remote_hkia(arr,hk.get('dep',[]),code)
+                matched=md or ma
+            stamp=__import__('datetime').datetime.fromisoformat(snap['fetched_at']).timestamp() if matched else 0
+            with lock:
+                state[code].update(dep={'rows':dep,'updated':now},
+                    arr={'rows':arr,'updated':now},source=('HKIA + '+name if matched else name),
+                    error='',fallback=bool(errors),hkia_synced_at=stamp,
+                    provider_updated=now if matched else 0)
+            break
+        else:
+            with lock: state[code]['error']='; '.join(errors)
+    finally:
+        with lock:
+            try: save_board_state(code)
+            except OSError: pass
+            running.discard(code)
+
+
+# HTTP reads and display animations never contact a flight provider.
+SCHEDULE=DATA/'fetch_schedule.json'
+try: schedule=json.loads(SCHEDULE.read_text(encoding='utf-8'))
+except (OSError,ValueError): schedule={}
+from hkia_archive import next_slot, run_scheduler as hkia_scheduler, collect as collect_hkia, load_latest
+
+def next_board_slot(now):
+    return next_slot(now, INTERVAL)
+
+# Align existing schedules on migration. After downtime, wait for the next hour.
+now=time.time()
+if schedule.get('clock')!='shanghai-half-hour-day-v2' or schedule.get('HKG_next',0)<=now:
+    schedule['HKG_next']=next_board_slot(now)
+    schedule['clock']='shanghai-half-hour-day-v2'
+schedule.setdefault('manual',{})
+
+def save_schedule():
+    tmp=SCHEDULE.with_suffix('.tmp')
+    tmp.write_text(json.dumps(schedule),encoding='utf-8')
+    tmp.replace(SCHEDULE)
+
+def queue_refresh(code, automatic=False):
+    with lock:
+        now=time.time()
+        if code in running: return False
+        if automatic:
+            if code!='HKG' or now<schedule['HKG_next']: return False
+            hour=(int(now)//3600+8)%24
+            if 0<=hour<7 or now-schedule['HKG_next']>60:
+                # Skip missed runs after sleep or downtime.
+                schedule['HKG_next']=next_board_slot(now)
+                try: save_schedule()
+                except OSError: pass
+                return False
+            schedule['HKG_next']=next_board_slot(now)
+        else:
+            # Manual refreshes are limited to one attempt per airport per five minutes.
+            manual=schedule.setdefault('manual',{})
+            if now-float(manual.get(code,0))<300: return False
+            manual[code]=now
+        try: save_schedule()
+        except OSError:
+            state[code]['error']='Unable to save fetch schedule'
+            return False
+        state[code]['attempted']=now
+        running.add(code)
+        threading.Thread(target=update,args=(code,not automatic),daemon=True).start()
+        return True
+
+def scheduler():
+    while True:
+        queue_refresh('HKG',automatic=True)
+        with lock: delay=schedule['HKG_next']-time.time()
+        time.sleep(min(10,max(0.1,delay)))
+
+def snapshot(code):
+    with lock:
+        return {**state[code],'loading':code in running,'interval':INTERVAL,
+                'airport_transitions':airport_watch.changes()}
+
+class Handler(BaseHTTPRequestHandler):
+    def log_message(self,*a): pass
+    def valid_host(self):
+        return self.headers.get('Host','') in ('127.0.0.1:8380','localhost:8380')
+    def do_OPTIONS(self):
+        if not self.valid_host() or self.headers.get('Origin')!='null' or urlsplit(self.path).path not in ('/api/board','/api/refresh'):
+            self.send_error(403); return
+        self.send_response(204)
+        self.send_header('Access-Control-Allow-Origin','null')
+        self.send_header('Access-Control-Allow-Methods','GET, POST, OPTIONS')
+        self.send_header('Access-Control-Allow-Headers','X-Board-Token')
+        self.send_header('Access-Control-Allow-Private-Network','true')
+        self.send_header('Vary','Origin')
+        self.end_headers()
+    def do_POST(self):
+        u=urlsplit(self.path)
+        origin=self.headers.get('Origin')
+        if not self.valid_host() or u.path!='/api/refresh' or origin not in (
+                None,'null','http://127.0.0.1:8380','http://localhost:8380'):
+            self.send_error(403); return
+        try: expected=TOKEN_FILE.read_text(encoding='ascii').strip()
+        except OSError: expected=''
+        if not expected or not hmac.compare_digest(expected,self.headers.get('X-Board-Token','')):
+            self.send_error(403); return
+        code=parse_qs(u.query).get('airport',[''])[0]
+        if code not in AIRPORTS:
+            self.send_error(400); return
+        queued=queue_refresh(code)
+        with lock:
+            retry_after=max(0, int(300-(time.time()-float(schedule.get('manual',{}).get(code,0)))+0.999))
+            loading=code in running
+        body=json.dumps({'queued':queued,'loading':loading,'retry_after':retry_after}).encode()
+        self.send_response(200)
+        if origin=='null': self.send_header('Access-Control-Allow-Origin','null')
+        self.send_header('Content-Type','application/json')
+        self.send_header('Cache-Control','no-store')
+        self.send_header('Content-Length',str(len(body)))
+        self.end_headers(); self.wfile.write(body)
+    def do_GET(self):
+        if not self.valid_host():
+            self.send_error(403); return
+        u=urlsplit(self.path)
+        origin=self.headers.get('Origin')
+        if origin not in (None,'null','http://127.0.0.1:8380','http://localhost:8380'):
+            self.send_error(403); return
+        if u.path=='/api/board' and (origin=='null' or self.headers.get('Sec-Fetch-Site') in ('cross-site','same-site')):
+            try: expected=TOKEN_FILE.read_text(encoding='ascii').strip()
+            except OSError: expected=''
+            supplied=self.headers.get('X-Board-Token','')
+            if not expected or not hmac.compare_digest(expected,supplied):
+                self.send_error(403); return
+        if u.path=='/health': body=b'FlightBoard-HTML-v5'; typ='text/plain'
+        elif u.path=='/':
+            if origin=='null': self.send_error(403); return
+            token=TOKEN_FILE.read_text(encoding='ascii').strip()
+            page=(ROOT/'index.html').read_text(encoding='utf-8')
+            body=page.replace('__BOARD_TOKEN__',token).encode('utf-8'); typ='text/html; charset=utf-8'
+        elif u.path=='/api/board':
+            code=parse_qs(u.query).get('airport',['HKG'])[0]
+            if code not in AIRPORTS: self.send_error(400); return
+            body=json.dumps(snapshot(code),ensure_ascii=False).encode(); typ='application/json; charset=utf-8'
+        else: self.send_error(404); return
+        self.send_response(200)
+        if origin=='null':
+            self.send_header('Access-Control-Allow-Origin','null')
+            self.send_header('Vary','Origin')
+        self.send_header('Content-Type',typ); self.send_header('Cache-Control','no-store'); self.send_header('X-Content-Type-Options','nosniff'); self.send_header('Content-Length',str(len(body))); self.end_headers(); self.wfile.write(body)
+
+server=ThreadingHTTPServer(('127.0.0.1',8380),Handler)
+save_schedule()
+threading.Thread(target=scheduler,daemon=True).start()
+threading.Thread(target=hkia_scheduler,args=(publish_hkia_snapshot,),daemon=True).start()
+airport_watch.start()
+publish_hkia_snapshot(load_latest(), force=True) if hkia_is_recent(load_latest()) else None
+print('Airport board: http://127.0.0.1:8380/  |  Ctrl+C to stop',flush=True)
+if not args.no_browser: threading.Timer(.5,lambda:webbrowser.open('http://127.0.0.1:8380/')).start()
+try: server.serve_forever()
+except KeyboardInterrupt: pass
+finally: server.server_close()
