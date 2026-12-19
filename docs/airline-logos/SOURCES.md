@@ -37,3 +37,6 @@ The wallpaper uses local files and does not request logos at runtime.
 
 
 * Shanghai Airlines (FM / CSH) tail emblem: cropped from the vector artwork at https://logo-teka.com/en/shanghai-airlines/ . Trademark belongs to its owner.
+
+
+* OD / MXD uses the winged lion emblem cropped from the existing What is flying? Malindo Air SVG for small displays.
