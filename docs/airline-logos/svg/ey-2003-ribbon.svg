@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ns1="http://www.inkscape.org/namespaces/inkscape" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 286 183" width="286" height="183" role="img"><title>Etihad Airways 2003 ribbon element</title><defs id="defs4">
+			<linearGradient id="SVGID_16_" gradientUnits="userSpaceOnUse" x1="-0.00048828131" y1="425.14841" x2="0.99949998" y2="425.14841" gradientTransform="matrix(15251.859,0,0,-15251.859,-14003.258,6473509.6)">
+			<stop offset="0" style="stop-color:#FFFFFF" id="stop269" />
+
+			<stop offset="0.0337" style="stop-color:#FFFFFF" id="stop271" />
+
+			<stop offset="0.2978" style="stop-color:#BD912D" id="stop273" />
+
+			<stop offset="0.3708" style="stop-color:#FFD640" id="stop275" />
+
+			<stop offset="0.4663" style="stop-color:#DE9127" id="stop277" />
+
+			<stop offset="0.5337" style="stop-color:#FED020" id="stop279" />
+
+			<stop offset="0.573" style="stop-color:#DEA126" id="stop281" />
+
+			<stop offset="0.6517" style="stop-color:#DEB026" id="stop283" />
+
+			<stop offset="1" style="stop-color:#FFFFFF" id="stop285" />
+
+		</linearGradient>
+
+			<linearGradient id="SVGID_13_" gradientUnits="userSpaceOnUse" x1="0" y1="425.18069" x2="1" y2="425.18069" gradientTransform="matrix(17583.806,0,0,-17583.806,-15383.857,7468867.2)">
+			<stop offset="0" style="stop-color:#FFFFFF" id="stop242" />
+
+			<stop offset="0.0337" style="stop-color:#FFFFFF" id="stop244" />
+
+			<stop offset="0.2978" style="stop-color:#ED1C26" id="stop246" />
+
+			<stop offset="0.3708" style="stop-color:#F04C45" id="stop248" />
+
+			<stop offset="0.4663" style="stop-color:#ED1C26" id="stop250" />
+
+			<stop offset="0.5337" style="stop-color:#F47F5F" id="stop252" />
+
+			<stop offset="0.6517" style="stop-color:#ED1C26" id="stop254" />
+
+			<stop offset="1" style="stop-color:#FFFFFF" id="stop256" />
+
+		</linearGradient>
+
+	<linearGradient ns1:collect="always" xlink:href="#SVGID_13_" id="linearGradient4692" gradientUnits="userSpaceOnUse" gradientTransform="matrix(17583.806,0,0,-17583.806,-15383.857,7468867.2)" x1="0" y1="425.18069" x2="1" y2="425.18069" />
+<linearGradient ns1:collect="always" xlink:href="#SVGID_16_" id="linearGradient4694" gradientUnits="userSpaceOnUse" gradientTransform="matrix(15251.859,0,0,-15251.859,-14003.258,6473509.6)" x1="-0.00048828131" y1="425.14841" x2="0.99949998" y2="425.14841" />
+<linearGradient ns1:collect="always" xlink:href="#SVGID_16_" id="linearGradient4697" gradientUnits="userSpaceOnUse" gradientTransform="matrix(229.43971,0,0,-229.43971,392.28725,97748.738)" x1="-0.00048828131" y1="425.14841" x2="0.99949998" y2="425.14841" />
+<linearGradient ns1:collect="always" xlink:href="#SVGID_13_" id="linearGradient4700" gradientUnits="userSpaceOnUse" gradientTransform="matrix(264.5201,0,0,-264.5201,371.51835,112722.29)" x1="0" y1="425.18069" x2="1" y2="425.18069" />
+</defs>
+  <g transform="translate(-360.87626,-137.60139)"><path style="fill:url(#linearGradient4700)" clip-path="none" d="M 633.36197,187.43356 C 612.03151,187.44155 564.09812,237.52925 532.79642,261.7075 C 500.1147,286.98658 469.20371,273.88011 455.50723,257.25607 C 434.71121,231.98497 377.49219,191.85256 377.49219,191.85256 L 371.53359,241.25413 C 395.46456,232.47146 419.46717,268.02493 445.11317,293.67095 C 470.75919,319.30899 512.37513,314.10825 533.19507,293.30427 C 554.82068,271.64675 559.57516,261.70712 580.37914,248.33768 C 601.1911,234.9523 635.36462,237.92766 635.36462,237.92766 L 636.03452,189.47853 L 636.03452,187.73914 C 635.20353,187.53564 634.30223,187.43356 633.36197,187.43356 z " id="rect258" />
+<path style="fill:url(#linearGradient4697)" clip-path="none" d="M 402.30627,137.60139 L 392.27374,173.62561 C 415.31126,178.82662 407.14275,177.35874 452.46799,222.684 C 497.81717,268.01723 534.23216,236.81124 567.66371,210.78232 C 601.11122,184.76938 621.70804,177.72541 621.70804,177.72541 L 621.17353,143.15333 C 600.36157,150.5879 586.98393,160.24798 545.36,190.72008 C 503.76001,221.19218 474.76381,203.3557 460.64454,189.23642 C 446.54188,175.14171 402.42171,137.68941 402.31802,137.60139 L 402.30627,137.60139 z " id="rect287" />
+
+
+		</g></svg>

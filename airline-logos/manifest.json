@@ -881,9 +881,9 @@
       "source": "Soaring Symbols"
     },
     "VJ": {
-      "file": "ss-vietjet-air.svg",
+      "file": "vj-vietjet-mark.svg",
       "name": "VietJet Air",
-      "source": "Soaring Symbols"
+      "source": "Soaring Symbols (wordmark crop)"
     },
     "VN": {
       "file": "ss-vietnam-airlines.svg",
@@ -1436,9 +1436,9 @@
       "source": "Traced from airline logo PNG"
     },
     "EY": {
-      "file": "trace-ETD.svg",
+      "file": "ey-2003-ribbon.svg",
       "name": "Etihad Airways",
-      "source": "Traced from airline logo PNG"
+      "source": "Etihad Airways historical 2003 ribbon element (logos-download.com)"
     },
     "O3": {
       "file": "trace-CSS.svg",
@@ -3303,7 +3303,7 @@
       "source": "Soaring Symbols"
     },
     "VJC": {
-      "file": "ss-vietjet-air.svg",
+      "file": "vj-vietjet-mark.svg",
       "name": "VietJet Air",
       "source": "Soaring Symbols"
     },
@@ -3858,7 +3858,7 @@
       "source": "Traced from airline logo PNG"
     },
     "ETD": {
-      "file": "trace-ETD.svg",
+      "file": "ey-2003-ribbon.svg",
       "name": "Etihad Airways",
       "source": "Traced from airline logo PNG"
     },

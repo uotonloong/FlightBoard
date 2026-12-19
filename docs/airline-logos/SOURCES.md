@@ -40,3 +40,9 @@ The wallpaper uses local files and does not request logos at runtime.
 
 
 * OD / MXD uses the winged lion emblem cropped from the existing What is flying? Malindo Air SVG for small displays.
+
+
+* VJ / VJC uses the VietJet wordmark cropped from the Soaring Symbols SVG for small displays.
+
+
+* EY / ETD uses the non-text ribbon element extracted from the historical 2003 Etihad Airways logo vector. Source: https://logos-download.com/brands/etihad-airways (Etihad Airways Logo 2003 ribbon element). This is a historical mark.
