@@ -325,8 +325,12 @@ body[data-airport="HKG"] .head>span:last-child{text-align:right}
 .page-controls button:hover,.page-controls button:focus-visible{opacity:1;border-color:currentColor}
 .page-controls button:disabled{opacity:.2;cursor:default}
 h2 .page-indicator{margin-left:0}
-</style></head><body>
-<header><div class="airport"><div id="code">HKG</div><div class="airport-meta"><span id="notice"></span></div></div><button id="board-switch" type="button" aria-controls="boards"><span aria-hidden="true">⇄</span><span id="board-switch-label"></span></button><div class="header-tools"><button id="refresh-board" type="button" aria-label="Refresh flight data" title="Refresh flight data"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg></button><div class="clockblock"><div id="clock">--:--:--</div><small id="date"></small></div></div></header>
+</style><style>
+#weather:not([hidden]){display:block;margin-top:3px;font-family:var(--ui-font);font-size:clamp(10px,1vw,16px);font-weight:500;line-height:1.25;color:var(--muted);max-width:100%;overflow-wrap:anywhere}
+@media (orientation:landscape){#weather:not([hidden]){font-size:clamp(10px,.85vw,15px)}}
+</style>
+</head><body>
+<header><div class="airport"><div id="code">HKG</div><div class="airport-meta"><span id="notice"></span></div></div><button id="board-switch" type="button" aria-controls="boards"><span aria-hidden="true">⇄</span><span id="board-switch-label"></span></button><div class="header-tools"><button id="refresh-board" type="button" aria-label="Refresh flight data" title="Refresh flight data"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg></button><div class="clockblock"><div id="clock">--:--:--</div><small id="date"></small><small id="weather" hidden></small></div></div></header>
 <nav id="nav" aria-label="Airport selection"></nav>
 <main id="boards" data-board="dep"><section data-direction="dep"><h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20h20v2H2zM3 10l2-1 4 4 5-2-4-7 2-1 7 6 3-1c2-.7 3 1.6 1 2.5L8 17z"/></svg><span id="dep-title"></span><span class="page-controls"><button type="button" data-board-page="dep" data-step="-1" aria-label="上一页">‹</button><button type="button" data-board-page="dep" data-step="1" aria-label="下一页">›</button></span><span id="dep-page" class="page-indicator"></span></h2><div class="head" id="dep-head"></div><div id="dep" class="rows"></div></section>
 <section data-direction="arr"><h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20h20v2H2zM2 4l2-1 4 6 5 2 1-8 2 1 2 9 3 1c2 .8 1 3.2-1 2.6L5 12z"/></svg><span id="arr-title"></span><span class="page-controls"><button type="button" data-board-page="arr" data-step="-1" aria-label="上一页">‹</button><button type="button" data-board-page="arr" data-step="1" aria-label="下一页">›</button></span><span id="arr-page" class="page-indicator"></span></h2><div class="head" id="arr-head"></div><div id="arr" class="rows"></div></section></main>
@@ -825,10 +829,33 @@ function formatBoardDate(d,language){
   const p=Object.fromEntries(dateParts.formatToParts(d).map(x=>[x.type,x.value]));
   return p.year+'年'+p.month+'月'+p.day+'日 '+weekdays[language].format(d);
 }
+function weatherLabel(w, language, now=Date.now()){
+  if(!w || !Number.isFinite(w.observed))return '';
+  const dirs=[['北','东北','东','东南','南','西南','西','西北'],['北','東北','東','東南','南','西南','西','西北'],['N','NE','E','SE','S','SW','W','NW']];
+  const labels=[['风','风向不定','降水','间歇','预计','观测'],['風','風向不定','降水','間歇','預計','觀測'],['Wind','VRB','Precip','Tempo','Forecast','Obs']];
+  const l=labels[language], parts=[];
+  if(w.wind_direction!=null && w.wind_speed!=null){
+    const d=w.wind_direction==='VRB'?l[1]:dirs[language][Math.round(Number(w.wind_direction)/45)%8];
+    parts.push(l[0]+' '+d+' '+w.wind_speed+(w.wind_unit||''));
+  }
+  if(w.temperature!=null)parts.push(w.temperature+'°C');
+  const clockAt=t=>new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Hong_Kong',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(t*1000));
+  const dayAt=t=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Hong_Kong',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(t*1000));
+  const timeAt=t=>dayAt(t)===dayAt(now/1000)?clockAt(t):
+    new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Hong_Kong',month:'2-digit',day:'2-digit'}).format(new Date(t*1000))+' '+clockAt(t);
+  const p=(w.precipitation||[]).filter(x=>x.end*1000>now&&x.start*1000<now+21600000);
+  if(p.length && now-w.observed*1000<10800000){
+    parts.push(l[2]+' '+p.map(x=>(x.probability!=null?x.probability+'%':x.temporary?l[3]:l[4])+' '+timeAt(x.start)+'–'+timeAt(x.end)).join(' / '));
+  }
+  parts.push(l[5]+' '+timeAt(w.observed)+(now-w.observed*1000>7200000?' ⚠':''));
+  return parts.join(' · ');
+}
 function clock(){
   const d=new Date();
   setDigitalTime($('clock'),d.toLocaleTimeString('en-GB',{timeZone:'Asia/Hong_Kong',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}));
   $('date').textContent=formatBoardDate(d,lang);
+  const weather=$('weather'), label=weatherLabel(data?.weather,lang);
+  weather.hidden=!label;weather.textContent=label;weather.title=label?'VariFlight METAR / TAF':'';
 }
 const shortHeads=[
   ['时间','航班','目的地','出发地','航站','状态'],

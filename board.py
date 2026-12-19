@@ -19,6 +19,7 @@ import hmac
 from hkg_fusion import merge_rows, coalesce_routes, match_remote_hkia
 import airport_watch
 import route_audit
+from airport_weather import normalize_weather
 KEY=get_key()
 TOKEN_FILE=CREDENTIAL_DATA/'board_token.txt'
 
@@ -238,6 +239,38 @@ def publish_hkia_snapshot(snap, force=False):
         print('HKIA publish failed:',type(exc).__name__,flush=True)
 
 
+weather_running=set()
+
+def update_weather(code, key):
+    try:
+        sid,_=post({'jsonrpc':'2.0','id':1,'method':'initialize','params':{
+            'protocolVersion':'2025-06-18','capabilities':{},
+            'clientInfo':{'name':'local-airport-board','version':'1.0'}}},key=key)
+        _,reply=post({'jsonrpc':'2.0','id':2,'method':'tools/call','params':{
+            'name':'getAirportWeatherBriefing','arguments':{'airportCode':code}}},sid,key=key)
+        result=reply.get('result') or {}
+        if result.get('isError'): return
+        data=result.get('structuredContent')
+        if not isinstance(data,dict): return
+        weather=normalize_weather(data.get('item') or {})
+        if weather:
+            with lock:
+                state[code]['weather']=weather
+                try: save_board_state(code)
+                except OSError: pass
+    except Exception:
+        # Keep the last observation with its original timestamp.
+        pass
+    finally:
+        with lock: weather_running.discard(code)
+
+def queue_weather(code, key):
+    if overnight(): return
+    with lock:
+        if code in weather_running: return
+        weather_running.add(code)
+    threading.Thread(target=update_weather,args=(code,key),daemon=True).start()
+
 def update(code, manual=False):
     import hashlib
     errors=[]
@@ -316,6 +349,8 @@ def update(code, manual=False):
                     if code=='HKG' and snap: apply_hkg(snap,None)
                     else: state[code]['error']='Paid providers paused until 07:00 HKT'
                 return
+            if name.startswith('VariFlight') and (dep or arr):
+                queue_weather(code,key)
             now=time.time()
             if code=='HKG' and name=='VariFlight 1':
                 with lock:

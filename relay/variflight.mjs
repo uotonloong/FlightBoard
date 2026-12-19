@@ -63,7 +63,12 @@ export async function handle(request, fetcher=fetch) {
     if(!session)throw new Rejected(502);
     const [dep]=await rpc(fetcher,key,{id:2,method:'tools/call',params:{name:'getAirportFlightBoard',arguments:{local:airport,out:'0'}}},session);
     const [arr]=await rpc(fetcher,key,{id:3,method:'tools/call',params:{name:'getAirportFlightBoard',arguments:{local:airport,out:'1'}}},session);
-    return send(200,{dep,arr},WEB_ORIGIN);
+    let weather=null;
+    try{
+      const [w]=await rpc(fetcher,key,{id:4,method:'tools/call',params:{name:'getAirportWeatherBriefing',arguments:{airportCode:airport}}},session);
+      weather=w?.structuredContent?.item||null;
+    }catch{/* Flight results remain available if weather fails. */}
+    return send(200,{dep,arr,weather},WEB_ORIGIN);
   }catch(error){return send(error instanceof Rejected?error.status:502,null,WEB_ORIGIN);}
 }
 export default {fetch(request){return handle(request);}};

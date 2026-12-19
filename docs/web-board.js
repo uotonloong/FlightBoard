@@ -180,7 +180,7 @@
     if(r.status===429)throw Error('飞常准查询次数受限，请稍后重试。');
     if(!r.ok)throw Error('飞常准请求失败，请检查密钥、额度或稍后重试。');
     let body;try{body=await r.json();}catch{throw Error('飞常准航班数据格式异常。');}
-    return [parseVariDirection(body.dep,'dep'),parseVariDirection(body.arr,'arr')];
+    return [parseVariDirection(body.dep,'dep'),parseVariDirection(body.arr,'arr'),globalThis.flightboardWeather?.normalize(body.weather)];
   }
   function parseVariDirection(reply, kind) {
     if(reply?.isError)throw Error('飞常准暂未返回航班，请检查密钥权限与剩余额度。');
@@ -212,15 +212,15 @@
   async function collect(code, credential=key, service=provider) {
     if(busy.has(code))return busy.get(code);
     const task=(async()=>{
-      let dep,arr;
+      let dep,arr,weather;
       if(service==='VariFlight'){
-        [dep,arr]=await variBoard(code,credential);
+        [dep,arr,weather]=await variBoard(code,credential);
       }else{
         dep=await airlabsDirection(code,'dep',credential);arr=await airlabsDirection(code,'arr',credential);
       }
       const updated=Math.floor(Date.now()/1000);
       const board={dep:{rows:dep,updated},arr:{rows:arr,updated},source:service,
-        error:'',fallback:false,loading:false,interval:1800};
+        error:'',fallback:false,loading:false,interval:1800,weather};
       cache.set(code,board);last.set(code,Date.now());return board;
     })();
     busy.set(code,task);

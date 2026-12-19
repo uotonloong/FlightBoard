@@ -25,15 +25,21 @@ test('Relay performs MCP handshake and fixed schedule queries; no session or key
     const b=JSON.parse(init.body);calls++;
     if(calls===1){assert.equal(b.method,'initialize');return Response.json({id:1,result:{}},{headers:{'Mcp-Session-Id':'private-test-session'}});}
     assert.equal(init.headers['Mcp-Session-Id'],'private-test-session');
+    if(calls===4){
+      assert.equal(b.params.name,'getAirportWeatherBriefing');
+      assert.deepEqual(b.params.arguments,{airportCode:'HKG'});
+      return Response.json({id:calls,result:{structuredContent:{item:{latestWeather:{rows:[]}}}}});
+    }
     assert.equal(b.params.name,'getAirportFlightBoard');
     assert.deepEqual(b.params.arguments,{local:'HKG',out:String(calls-2)});
     const data=JSON.stringify({id:calls,result:{structuredContent:{items:[{flightNumber:'CX100',flightStatus:'Boarding'}]}}});
     return new Response('event: message\ndata: '+data+'\n\n',{headers:{'Content-Type':'text/event-stream'}});
   });
-  assert.equal(calls,3);assert.equal(r.status,200);assert.equal(r.headers.get('Mcp-Session-Id'),null);
+  assert.equal(calls,4);assert.equal(r.status,200);assert.equal(r.headers.get('Mcp-Session-Id'),null);
   assert.equal(r.headers.get('Cache-Control'),'no-store');
   const result=await r.json();assert.deepEqual(result.dep,result.arr);
   assert.equal(result.dep.structuredContent.items[0].flightStatus,'Boarding');
+  assert.deepEqual(result.weather.latestWeather.rows,[]);
 });
 test('Reject invalid or quota-limited credentials without relaying upstream error bodies',async()=>{
   for(const status of [401,429,500]){
