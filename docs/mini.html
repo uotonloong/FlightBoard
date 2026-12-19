@@ -1,0 +1,16 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>出发 / 到达</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,"Microsoft YaHei",sans-serif;background:#0d121b;color:#e5edf6}
+*{box-sizing:border-box} body{max-width:650px;margin:16px auto;padding:0 12px} main{background:#0b1626;border:1px solid #263b51;border-radius:12px;overflow:hidden}
+nav{display:grid;grid-template-columns:1fr 1fr;background:#121f31;padding:5px;gap:4px}
+button{cursor:pointer;touch-action:manipulation;color:#aabdd1;background:#152438;border:1px solid #304660;border-radius:6px;padding:.43rem .8rem;font:600 1rem inherit;font-family:inherit;font-size:.96rem}
+button[aria-pressed=true]{background:#245a75;color:#f5fbff;border-color:#4183a5}button:focus-visible{outline:2px solid #ffdb80;outline-offset:2px}button:disabled{opacity:.38;cursor:default}
+#rows{perspective:650px} .row{display:grid;align-items:center;grid-template-columns:4em minmax(0,1fr) minmax(5.4em,1fr) minmax(5.6em,1fr);gap:.4em;padding:0 .75rem;min-height:44px;border-top:1px solid #27384e;background:#0d1b2e;font-size:clamp(.75rem,2.8vw,.97rem);font-variant-numeric:tabular-nums}
+.row:nth-child(even){background:#0b1727}.row span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.row span:last-child{text-align:right;color:#b5c8db}.row span[data-tone=alert]{color:#ffb382}.row span[data-tone=active]{color:#9ee4c2}.row .time{color:#ffe097;font-weight:700}.row .number{font-weight:650}.row.flip{animation:flip .38s both;animation-delay:calc(var(--i)*35ms);transform-origin:center}
+footer{display:flex;justify-content:center;align-items:center;gap:1rem;padding:.5rem;border-top:1px solid #27384e} output{font-variant-numeric:tabular-nums;color:#bdcee1;font-size:.83rem}
+#note{padding:.5rem .75rem;margin:0;font-size:.8rem;color:#ffd59c} @keyframes flip{from{transform:rotateX(-86deg);filter:brightness(.55)}to{transform:rotateX(0);filter:brightness(1)}} @media(prefers-reduced-motion:reduce){.row.flip{animation:none}}
+</style><body><main aria-label="航班翻页板">
+<nav aria-label="航班方向"><button id="dep" aria-pressed="true">出发</button><button id="arr" aria-pressed="false">到达</button></nav>
+<div id="rows" aria-live="polite"></div><p id="note" hidden role="status"></p>
+<footer><button id="prev" aria-label="上一页" disabled>‹</button><output id="page">1 / 1</output><button id="next" aria-label="下一页" disabled>›</button></footer>
+</main><script src="./mini.js" type="module"></script></body></html>
