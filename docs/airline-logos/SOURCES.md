@@ -32,7 +32,7 @@ The wallpaper uses local files and does not request logos at runtime.
 * NH / ANA and AY / FIN use tightly cropped Soaring Symbols SVG view boxes.
 * LH / DLH uses the Soaring Symbols crane icon in white for dark backgrounds, consistent with Lufthansa dark-tail imagery.
 
-* BA / BAW, UO / HKE and ZE / ESR use Soaring Symbols SVGs with cropped view boxes.
+* BA / BAW and UO / HKE use Soaring Symbols SVGs with cropped view boxes.
 * K6 / KHV uses the crane cropped from the official Air Cambodia logo https://www.aircambodia.com/static/images/logoaircam.62442a6c80d4.png .
 
 
@@ -46,3 +46,5 @@ The wallpaper uses local files and does not request logos at runtime.
 
 
 * EY / ETD uses the non-text ribbon element extracted from the historical 2003 Etihad Airways logo vector. Source: https://logos-download.com/brands/etihad-airways (Etihad Airways Logo 2003 ribbon element). This is a historical mark.
+
+* ZE / ESR uses the four-point star extracted from the existing Soaring Symbols Eastar Jet wordmark.
