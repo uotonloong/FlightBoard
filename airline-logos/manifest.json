@@ -1415,6 +1415,11 @@
       "name": "Lufthansa",
       "source": "Soaring Symbols icon, white colour adaptation"
     },
+    "OQ": {
+      "file": "chongqing-official.png",
+      "name": "Chongqing Airlines",
+      "source": "Chongqing Airlines official emblem crop"
+    },
     "9C": {
       "file": "spring-official.png",
       "name": "Spring Airlines",
@@ -3836,6 +3841,11 @@
       "file": "lh-crane-white.svg",
       "name": "Lufthansa",
       "source": "Soaring Symbols icon, white colour adaptation"
+    },
+    "CQN": {
+      "file": "chongqing-official.png",
+      "name": "Chongqing Airlines",
+      "source": "Chongqing Airlines official emblem crop"
     },
     "CQH": {
       "file": "spring-official.png",

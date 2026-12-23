@@ -48,3 +48,5 @@ The wallpaper uses local files and does not request logos at runtime.
 * EY / ETD uses the non-text ribbon element extracted from the historical 2003 Etihad Airways logo vector. Source: https://logos-download.com/brands/etihad-airways (Etihad Airways Logo 2003 ribbon element). This is a historical mark.
 
 * ZE / ESR uses the four-point star extracted from the existing Soaring Symbols Eastar Jet wordmark.
+
+* OQ / CQN (Chongqing Airlines) uses the emblem cropped from the official logo: https://www.chongqingairlines.cn/refactor/images/cq-air-logo-3.png .
