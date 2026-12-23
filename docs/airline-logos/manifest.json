@@ -1,5 +1,7 @@
 {
   "iata": {
+    "FD": {"file": "ss-airasia.svg", "name": "Thai AirAsia", "source": "Soaring Symbols, shared AirAsia brand mark"},
+    "NQ": {"file": "nq-airjapan.svg", "name": "AirJapan", "source": "AirJapan official website, navy adapted to light for dark board"},
     "A3": {
       "file": "ss-aegean-airlines.svg",
       "name": "Aegean Airlines",
@@ -2427,6 +2429,8 @@
     }
   },
   "icao": {
+    "AIQ": {"file": "ss-airasia.svg", "name": "Thai AirAsia", "source": "Soaring Symbols, shared AirAsia brand mark"},
+    "AJX": {"file": "nq-airjapan.svg", "name": "AirJapan", "source": "AirJapan official website, navy adapted to light for dark board"},
     "AEE": {
       "file": "ss-aegean-airlines.svg",
       "name": "Aegean Airlines",
