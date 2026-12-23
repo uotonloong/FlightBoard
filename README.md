@@ -1,5 +1,9 @@
 # FlightBoard HTML 航班大屏
 
+## [✈️ 点击打开网页版航班大屏 / Open live FlightBoard →](https://uotonloong.github.io/FlightBoard/)
+
+[查看网页版 HTML 源文件](./docs/index.html) · 此链接始终指向 GitHub Pages 的最新发布版本。
+
 由用户提供的 FlightBoard-windows.zip 静态解包，提取原版 ui.html 与机场数据库，参考开源 host.py 的飞常准 MCP 请求流程、字段定义。原版 UI 是硬件设置页；原版 host.py 在串口屏连接后才请求航班，所以本版独立提供无需硬件的 HTML 航显。原版未运行或改动。原项目 https://github.com/Hacintosh-Lee/flight-board-display ，许可见 LICENSE-upstream.txt。本版复用 EXE 内的 airports.json（4008 条机场记录），用于航班目的地名称匹配。默认可选 HKG/CAN/ZUH/SZX/MFM 五个机场，均为 UTC+8。
 
 ## 启动
