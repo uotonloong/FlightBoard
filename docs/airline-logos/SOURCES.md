@@ -50,3 +50,5 @@ The wallpaper uses local files and does not request logos at runtime.
 * ZE / ESR uses the four-point star extracted from the existing Soaring Symbols Eastar Jet wordmark.
 
 * OQ / CQN (Chongqing Airlines) uses the emblem cropped from the official logo: https://www.chongqingairlines.cn/refactor/images/cq-air-logo-3.png .
+
+* OM / MGL uses the emblem path cropped from the existing Soaring Symbols MIAT Mongolian Airlines artwork, with the wordmark removed.
