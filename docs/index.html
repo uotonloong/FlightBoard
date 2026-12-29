@@ -170,12 +170,12 @@ body{
 
 /* Both HKG boards share the terminal and arrivals-hall column. */
 :root{--cols:.86fr var(--logo-width) .98fr 1.52fr .82fr 1.08fr}
-body[data-airport="HKG"]{
+body:is([data-airport="HKG"],[data-airport="CAN"]){
   --cols:.86fr var(--logo-width) .98fr 1.52fr .82fr .65fr 1.08fr
 }
 /* Arrival belt occupies the same sixth column as the departure gate. */
-body[data-airport="HKG"] .line .status,
-body[data-airport="HKG"] .head>span:last-child{text-align:right}
+body:is([data-airport="HKG"],[data-airport="CAN"]) .line .status,
+body:is([data-airport="HKG"],[data-airport="CAN"]) .head>span:last-child{text-align:right}
 .line .gate,.head>span:nth-child(6){text-align:center}
 .line .gate{font-family:var(--board-font);font-weight:600;color:#e4efff}
 .line .gate.missing{color:#7c8fa9;font-weight:400}
@@ -239,7 +239,7 @@ body[data-airport="HKG"] .head>span:last-child{text-align:right}
     padding:0 clamp(9px,1vw,18px)
   }
   #boards .head,#boards .line{--cols:clamp(70px,7vw,140px) var(--logo-width) clamp(78px,8vw,155px) minmax(0,1fr) clamp(62px,7vw,130px) clamp(95px,11vw,210px)}
-  body[data-airport="HKG"] #dep-head,body[data-airport="HKG"] #dep .line{
+  body:is([data-airport="HKG"],[data-airport="CAN"]) :is(#dep-head,#arr-head),body:is([data-airport="HKG"],[data-airport="CAN"]) :is(#dep,#arr) .line{
     --cols:clamp(70px,7vw,140px) var(--logo-width) clamp(78px,8vw,155px) minmax(0,1fr) clamp(62px,7vw,130px) clamp(50px,5vw,90px) clamp(95px,11vw,210px)
   }
   #boards .line{font-size:clamp(14px,min(1.35vw,2vh),25px)}
@@ -264,7 +264,7 @@ body[data-airport="HKG"] .head>span:last-child{text-align:right}
   #boards .head,#boards .line{
     --cols:clamp(70px,7vw,140px) var(--logo-width) clamp(78px,8vw,155px) minmax(0,1.65fr) minmax(65px,.75fr) minmax(100px,1.1fr)
   }
-  body[data-airport="HKG"] #dep-head,body[data-airport="HKG"] #dep .line{
+  body:is([data-airport="HKG"],[data-airport="CAN"]) :is(#dep-head,#arr-head),body:is([data-airport="HKG"],[data-airport="CAN"]) :is(#dep,#arr) .line{
     --cols:clamp(70px,7vw,140px) var(--logo-width) clamp(78px,8vw,155px) minmax(0,1.65fr) minmax(65px,.75fr) minmax(50px,.55fr) minmax(100px,1.1fr)
   }
 }
@@ -308,8 +308,8 @@ body[data-airport="HKG"] .head>span:last-child{text-align:right}
   #boards .head,#boards .line{
     --cols:clamp(70px,7vw,140px) var(--logo-width) clamp(78px,8vw,155px) minmax(0,2.25fr) minmax(62px,.50fr) minmax(105px,1.20fr)
   }
-  body[data-airport="HKG"] :is(#dep-head,#arr-head),
-  body[data-airport="HKG"] :is(#dep,#arr) .line{
+  body:is([data-airport="HKG"],[data-airport="CAN"]) :is(#dep-head,#arr-head),
+  body:is([data-airport="HKG"],[data-airport="CAN"]) :is(#dep,#arr) .line{
     --cols:clamp(70px,7vw,140px) var(--logo-width) clamp(78px,8vw,155px) minmax(0,2.25fr) minmax(62px,.50fr) minmax(45px,.38fr) minmax(105px,1.20fr)
   }
   #boards .line .place>small{margin:0}
@@ -324,7 +324,7 @@ body[data-airport="HKG"] .head>span:last-child{text-align:right}
 .page-controls button:hover,.page-controls button:focus-visible{opacity:1;border-color:currentColor}
 .page-controls button:disabled{opacity:.2;cursor:default}
 h2 .page-indicator{margin-left:0}
-</style><style>body:not(.web-unlocked)>:not(#web-key-gate):not(script):not(style){visibility:hidden!important}#web-key-gate{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;background:#091321;color:#e9f2ff;font:16px system-ui,sans-serif;visibility:visible}#web-key-gate form{width:min(420px,90vw);padding:24px;box-sizing:border-box;background:#12243a;border:1px solid #315373;border-radius:12px}#web-key-gate input,#web-key-gate button{box-sizing:border-box;width:100%;padding:12px;margin-top:12px;font:inherit}#web-key-gate button{cursor:pointer;background:#16a6ec;color:#06121d;border:0;border-radius:5px}#web-snapshot-skip{background:#203c56!important;color:#e7f2ff!important;border:1px solid #456581!important}body[data-web-board-mode=snapshot] #nav button:disabled{opacity:.38;cursor:not-allowed}#web-key-gate p{line-height:1.5}#web-key-gate [role=alert]{color:#ffb2ad}</style><link rel="stylesheet" href="./web-fonts.css"><script src="./airport-weather.js?v=1"></script><script src="./web-board.js?v=codeshare-belt-261229"></script><style>
+</style><style>body:not(.web-unlocked)>:not(#web-key-gate):not(script):not(style){visibility:hidden!important}#web-key-gate{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;background:#091321;color:#e9f2ff;font:16px system-ui,sans-serif;visibility:visible}#web-key-gate form{width:min(420px,90vw);padding:24px;box-sizing:border-box;background:#12243a;border:1px solid #315373;border-radius:12px}#web-key-gate input,#web-key-gate button{box-sizing:border-box;width:100%;padding:12px;margin-top:12px;font:inherit}#web-key-gate button{cursor:pointer;background:#16a6ec;color:#06121d;border:0;border-radius:5px}#web-snapshot-skip{background:#203c56!important;color:#e7f2ff!important;border:1px solid #456581!important}body[data-web-board-mode=snapshot] #nav button:disabled{opacity:.38;cursor:not-allowed}#web-key-gate p{line-height:1.5}#web-key-gate [role=alert]{color:#ffb2ad}</style><link rel="stylesheet" href="./web-fonts.css"><script src="./airport-weather.js?v=1"></script><script src="./web-board.js?v=airport-cycle-iata-261229"></script><style>
 #weather:not([hidden]){display:block;margin-top:3px;font-family:var(--ui-font);font-size:clamp(10px,1vw,16px);font-weight:500;line-height:1.25;color:var(--muted);max-width:100%;overflow-wrap:anywhere}
 @media (orientation:landscape){#weather:not([hidden]){font-size:clamp(10px,.85vw,15px)}}
 </style>
@@ -358,6 +358,10 @@ const landscapeMedia=matchMedia('(orientation: landscape)');
 let landscapeBoard='dep';
 const $=id=>document.getElementById(id);let code='HKG',data={},seq=0,lang=0,connection='fetching';
 const boardPages={dep:0,arr:0};
+let airportEnteredAt=Date.now();
+function airportPairEnabled(){
+  return ['HKG','CAN'].includes(code)&&(typeof window.webBoardCanRotate!=='function'||window.webBoardCanRotate());
+}
 function resetBoardPages(){boardPages.dep=0;boardPages.arr=0}
 const displayed={dep:[],arr:[]};const STABLE_MS=5000,POLL_MS=15000;
 const requested=new URLSearchParams(location.search).get('airport');
@@ -418,10 +422,23 @@ function inScheduleWindow(r,nowLocal){
   return t>nowLocal&&t<=nowLocal+SCHEDULE_WINDOW_MINUTES;
 }
 function sortKey(r){return [scheduledMinute(r),String(r.flight||'')]}
-function sorted(rows){return [...rows].sort((a,b)=>{
-  const x=sortKey(a),y=sortKey(b);
-  return x[0]-y[0]||x[1].localeCompare(y[1]);
-})}
+function sorted(rows){
+  // Same anchor, direction, date, scheduled minute and flight number:
+  // providers sometimes return one row for each stop of a through flight.
+  const merged=[],byFlight=new Map();
+  for(const source of rows){
+    const row={...source},minute=scheduledMinute(row),flight=String(row.flight||'').replace(/\s/g,'').toUpperCase();
+    const id=Number.isFinite(minute)&&flight&&!row.airport_code_pending?minute+'|'+flight:'';
+    if(!id||!byFlight.has(id)){if(id)byFlight.set(id,row);merged.push(row);continue}
+    const original=byFlight.get(id);
+    const codes=[...new Set([...(original.codes||[original.code]),...(row.codes||[row.code])].filter(Boolean))];
+    if(codes.length){original.codes=codes;original.code=codes[0]}
+    original.aliases=[...new Set([...(original.aliases||[original.flight]),...(row.aliases||[row.flight])].filter(Boolean))];
+    for(const field of ['terminal','gate','hall','belt','status','actual','estimated'])
+      if(!original[field]&&row[field])original[field]=row[field];
+  }
+  return merged.sort((a,b)=>{const x=sortKey(a),y=sortKey(b);return x[0]-y[0]||x[1].localeCompare(y[1]);});
+}
 const hkStatusLabels={
   'dep':[['已起飞','已起飛','Departed'],'good'],
   'landed':[['已降落','已降落','Landed'],'good'],
@@ -442,7 +459,7 @@ function statusClock(value){
   return m?{kind:m[1].toLowerCase()==='est at'?'estimated':'actual',time:m[2]}:null;
 }
 /* AIRPORT_NAMES_START */
-const airportDisplayNames={"TPE":["台北 桃园","臺北 桃園","Taipei Taoyuan"],"BKK":["曼谷 素万那普","曼谷 素萬那普","Bangkok Suvarnabhumi"],"PVG":["上海 浦东","上海 浦東","Shanghai Pudong"],"NRT":["东京 成田","東京 成田","Tokyo Narita"],"KIX":["大阪 关西","大阪 關西","Osaka Kansai"],"MNL":["马尼拉 尼诺·阿基诺","馬尼拉 尼諾阿基諾","Manila"],"ICN":["首尔 仁川","首爾 仁川","Seoul Incheon"],"PEK":["北京 首都","北京 首都","Beijing Capital"],"SIN":["新加坡 樟宜","新加坡 樟宜","Singapore"],"FUK":["福冈","福岡","Fukuoka"],"KUL":["吉隆坡","吉隆坡","Kuala Lumpur KLIA"],"HND":["东京 羽田","東京 羽田","Tokyo Haneda"],"KHH":["高雄","高雄","Kaohsiung"],"HGH":["杭州 萧山","杭州 蕭山","Hangzhou"],"CTS":["札幌 新千岁","札幌 新千歲","Sapporo"],"SYD":["悉尼 金斯福德·史密斯","悉尼 金斯福德·史密斯","Sydney"],"LAX":["洛杉矶","洛杉磯","Los Angeles"],"PKX":["北京 大兴","北京 大興","Beijing Daxing"],"LHR":["伦敦 希思罗","倫敦 希斯路","London Heathrow"],"SGN":["胡志明市 新山一","胡志明市 新山一","Ho Chi Minh City"],"SHA":["上海 虹桥","上海 虹橋","Shanghai Hongqiao"],"NGO":["名古屋 中部","名古屋 中部","Nagoya"],"CTU":["成都 双流","成都 雙流","Chengdu Shuangliu"],"HAN":["河内 内排","河內 內排","Hanoi"],"MEL":["墨尔本 图拉马林","墨爾本 圖拉馬林","Melbourne"],"PUS":["釜山 金海","釜山 金海","Busan"],"DEL":["德里 英迪拉·甘地","德里 英迪拉·甘地","New Delhi"],"SFO":["旧金山","三藩市","San Francisco"],"CGK":["雅加达 苏加诺-哈达","雅加達 蘇加諾-哈達","Jakarta"],"NKG":["南京 禄口","南京 祿口","Nanjing"],"RMQ":["台中 清泉岗","臺中 清泉崗","Taichung"],"DAD":["岘港","峴港","Da Nang"],"OKA":["冲绳 那霸","沖繩 那霸","Naha"],"PEN":["槟城","檳城","Penang"],"CJU":["济州","濟州","Jeju"],"YVR":["温哥华","溫哥華","Vancouver"],"JFK":["纽约 肯尼迪","紐約 甘迺迪","New York JFK"],"CAN":["广州 白云","廣州 白雲","Guangzhou"],"HAK":["海口 美兰","海口 美蘭","Haikou"],"CRK":["克拉克","克拉克","Mabalacat"],"KMG":["昆明 长水","昆明 長水","Kunming"],"CKG":["重庆 江北","重慶 江北","Chongqing"],"TAO":["青岛 胶东","青島 膠東","Qingdao"],"DPS":["登巴萨 伍拉·赖","登巴薩 伍拉·賴","Denpasar"],"PQC":["富国岛","富國島","Phu Quoc"],"DXB":["迪拜","迪拜","Dubai"],"CEB":["宿务 麦克坦","宿霧麥克坦","Lapu-Lapu"],"HKT":["普吉","布吉","Phuket"],"AKL":["奥克兰","奧克蘭","Auckland"],"BKI":["亚庇","亞庇","Kota Kinabalu"],"YYZ":["多伦多 皮尔逊","多倫多 皮爾遜","Toronto"],"ZRH":["苏黎世","蘇黎世","Zurich"],"CDG":["巴黎 戴高乐","巴黎 戴高樂","Paris Charles de Gaulle"],"FRA":["法兰克福","法蘭克福","Frankfurt"],"BNE":["布里斯班","布里斯班","Brisbane"],"PER":["珀斯","珀斯","Perth"],"IST":["伊斯坦布尔","伊斯坦布爾","Istanbul"],"NGB":["宁波 栎社","寧波 櫟社","Ningbo"],"WUX":["无锡 硕放","無錫 碩放","Wuxi"],"FOC":["福州 长乐","福州 長樂","Fuzhou"],"WNZ":["温州 龙湾","溫州 龍灣","Wenzhou"],"XMN":["厦门 高崎","廈門 高崎","Xiamen"],"CNX":["清迈","清邁","Chiang Mai"],"KTI":["金边 德崇","金邊 德崇","Phnom Penh"],"URC":["乌鲁木齐 天山","烏魯木齊 天山","Urumqi"],"DOH":["多哈 哈马德","多哈 哈馬德","Doha"],"SDJ":["仙台","仙臺","Sendai"],"SYX":["三亚 凤凰","三亞 鳳凰","Sanya"],"SUB":["泗水 朱安达","泗水 朱安達","Surabaya"],"BOS":["波士顿 洛根","波士頓 洛根","Boston"],"KTM":["加德满都 特里布万","加德滿都 特里布萬","Kathmandu"],"NAN":["楠迪","楠迪","Nadi"],"JNB":["约翰内斯堡 坦博","約翰內斯堡 坦博","Johannesburg"],"DFW":["达拉斯-沃思堡","達拉斯-沃思堡","Dallas-Fort"],"MXP":["米兰 马尔彭萨","米蘭 馬爾彭薩","Milan Malpensa"],"MAN":["曼彻斯特","曼徹斯特","Manchester"],"MAD":["马德里 巴拉哈斯","馬德里 巴拉哈斯","Madrid"],"AMS":["阿姆斯特丹 史基浦","阿姆斯特丹 史基浦","Amsterdam"],"AUH":["阿布扎比 扎耶德","阿布扎比 扎耶德","Abu Dhabi"],"CMB":["科伦坡 班达拉奈克","科倫坡 班達拉奈克","Colombo"],"BLR":["班加罗尔 肯佩高达","班加羅爾 肯佩高達","Bengaluru"],"HYD":["海得拉巴 拉吉夫·甘地","海得拉巴 拉吉夫·甘地","Hyderabad"],"MAA":["钦奈","欽奈","Chennai"],"BOM":["孟买 贾特拉帕蒂·希瓦吉","孟買 賈特拉帕蒂·希瓦吉","Mumbai"],"UBN":["乌兰巴托 成吉思汗","烏蘭巴托 成吉思汗","Ulaanbaatar"],"TFU":["成都 天府","成都 天府","Chengdu Tianfu"],"TYN":["太原 武宿","太原 武宿","Taiyuan"],"TSN":["天津 滨海","天津 濱海","Tianjin"],"TNA":["济南 遥墙","濟南 遙墻","Jinan"],"HRB":["哈尔滨 太平","哈爾濱 太平","Harbin"],"BWN":["文莱","文萊","Brunei"],"WUH":["武汉 天河","武漢 天河","Wuhan"],"ADD":["亚的斯亚贝巴 博莱","亞的斯亞貝巴 博萊","Addis Ababa"],"CSX":["长沙 黄花","長沙 黃花","Changsha"],"HFE":["合肥 新桥","合肥 新橋","Hefei"],"YCU":["运城 盐湖","運城 鹽湖","Yuncheng"],"USM":["苏梅岛","蘇梅島","Ko Samui"],"SEA":["西雅图 -塔科马","西雅圖 -塔科馬","Seattle"],"SZB":["吉隆坡 梳邦","吉隆坡 梳邦","Kuala Lumpur Subang"],"KMQ":["小松","小松","Komatsu"],"YIW":["义乌","義烏","Yiwu"],"HEL":["赫尔辛基万塔","赫爾辛基萬塔","Helsinki"],"CGO":["郑州 新郑","鄭州 新鄭","Zhengzhou"],"XIY":["西安 咸阳","西安 咸陽","Xi'an"],"ORD":["芝加哥 奥黑尔","芝加哥 奧黑爾","Chicago"],"CHC":["基督城","基督城","Christchurch"],"HSN":["舟山普陀山","舟山普陀山","Zhoushan"],"HET":["呼和浩特 盛乐","呼和浩特 盛樂","Hohhot"],"LJG":["丽江三义","麗江三義","Lijiang"],"BRU":["布鲁塞尔","布魯塞爾","Brussels"],"MUC":["慕尼黑","慕尼黑","Munich"],"DAC":["达卡 沙阿贾拉勒","達卡 沙阿賈拉勒","Dhaka"],"ADL":["阿德莱德","阿德萊德","Adelaide"],"XNN":["西宁曹家堡","西寧曹家堡","Xining"],"SJW":["石家庄 正定","石家莊 正定","Shijiazhuang"],"TAS":["塔什干","塔什干","Tashkent"],"CGQ":["长春 龙嘉","長春 龍嘉","Changchun"],"CXR":["芽庄 金兰","芽莊 金蘭","Nha Trang"],"ISB":["伊斯兰堡","伊斯蘭堡","Islamabad"],"SWA":["揭阳 潮汕","揭陽 潮汕","Jieyang"],"LZO":["泸州 云龙","瀘州 云龍","Luzhou"],"SHE":["沈阳 桃仙","沈陽 桃仙","Shenyang"],"YNT":["烟台 蓬莱","煙臺 蓬萊","Yantai"],"HYN":["台州 路桥","臺州 路橋","Taizhou"],"KHN":["南昌 昌北","南昌 昌北","Nanchang"],"VTE":["万象 瓦岱","萬象 瓦岱","Vientiane"],"YNZ":["盐城 南洋","鹽城 南洋","Yancheng"],"JHG":["西双版纳 嘎洒","西雙版納 嘎灑","Jinghong"],"LYG":["连云港 花果山","連云港 花果山","Lianyungang"],"DZH":["达州 金垭","達州 金埡","Dazhou"],"AKA":["安康 富强","安康 富強","Ankang"],"DLC":["大连 周水子","大連 周水子","Dalian"],"LUM":["德宏 芒市","德宏 芒市","Dehong"],"YTY":["扬州 泰州","揚州 泰州","Yangzhou"],"INC":["银川 河东","銀川 河東","Yinchuan"],"WDS":["十堰 武当山","十堰 武當山","Shiyan"],"NNY":["南阳 姜营","南陽 姜營","Nanyang"],"TCZ":["腾冲驼峰","騰沖駝峰","Tengchong"],"POM":["莫尔兹比港 杰克逊","莫爾茲比港 杰克遜","Port Moresby"],"WEF":["潍坊 南苑","濰坊 南苑","Weifang"],"DOY":["东营 胜利","東營 勝利","Dongying"],"SQJ":["三明 沙县","三明 沙縣","Sanming"],"JJN":["泉州 晋江","泉州 晉江","Quanzhou"],"DMK":["曼谷 廊曼","曼谷 廊曼","Bangkok Don Mueang"],"KWE":["贵阳 龙洞堡","貴陽 龍洞堡","Guiyang"],"JNG":["济宁 大安","濟寧 大安","Jining"],"HZA":["菏泽 牡丹","菏澤 牡丹","Heze"],"LFQ":["临汾 尧都","臨汾 堯都","Linfen"],"CIH":["长治 王村","長治 王村","Changzhi"],"NTG":["南通 兴东","南通 興東","Nantong"],"WMT":["遵义 茅台","遵義 茅臺","Zunyi Maotai"],"SQD":["上饶 三清山","上饒 三清山","Shangrao"],"LIJ":["丽水","麗水","LIJ"],"LHW":["兰州 中川","蘭州 中川","Lanzhou"],"HIA":["淮安 涟水","淮安 漣水","Huai'an"],"YIH":["宜昌 三峡","宜昌 三峽","Yichang"],"XUZ":["徐州 观音","徐州 觀音","Xuzhou"],"LLB":["荔波","荔波","Qiannan"],"TEN":["铜仁 凤凰","銅仁 鳳凰","Tongren"],"JUZ":["衢州","衢州","Quzhou"],"CZX":["常州 奔牛","常州 奔牛","Changzhou"],"WXN":["万州 五桥","萬州 五橋","Wanzhou"],"SHS":["荆州 沙市","荊州 沙市","Jingzhou"],"WUS":["武夷山","武夷山","Wuyishan"],"DWC":["迪拜 阿勒马克图姆","迪拜 阿勒馬克圖姆","Dubai Al Maktoum"],"TSA":["台北 松山","臺北 松山","Taipei Songshan"],"ITM":["大阪 伊丹","大阪 伊丹","Osaka Itami"],"LGW":["伦敦 盖特威克","倫敦 格域","London Gatwick"],"EWR":["纽瓦克自由","紐華克 自由","Newark Liberty"],"LGA":["纽约 拉瓜迪亚","紐約 拉瓜地亞","New York LaGuardia"],"SZX":["深圳 宝安","深圳 寶安","Shenzhen"],"HKG":["香港","香港","Hong Kong"],"MFM":["澳门","澳門","Macau"],"ZUH":["珠海 金湾","珠海 金灣","Zhuhai"],"LTH":["胡志明市 隆城","胡志明市 隆城","Long Thanh"],"ORY":["巴黎 奥利","巴黎 奧利","Paris Orly"],"LIN":["米兰 利纳特","米蘭 利納特","Milan Linate"],"BGY":["贝加莫 奥里奥阿塞里奥","貝加莫 奧里奧阿塞里奧","Bergamo"]};
+const airportDisplayNames={"BAR":["琼海 博鳌","瓊海 博鰲","Qionghai Bo'ao"],"ZHA":["湛江 吴川","湛江 吳川","Zhanjiang Wuchuan"],"TPE":["台北 桃园","臺北 桃園","Taipei Taoyuan"],"BKK":["曼谷 素万那普","曼谷 素萬那普","Bangkok Suvarnabhumi"],"PVG":["上海 浦东","上海 浦東","Shanghai Pudong"],"NRT":["东京 成田","東京 成田","Tokyo Narita"],"KIX":["大阪 关西","大阪 關西","Osaka Kansai"],"MNL":["马尼拉 尼诺·阿基诺","馬尼拉 尼諾阿基諾","Manila"],"ICN":["首尔 仁川","首爾 仁川","Seoul Incheon"],"PEK":["北京 首都","北京 首都","Beijing Capital"],"SIN":["新加坡 樟宜","新加坡 樟宜","Singapore"],"FUK":["福冈","福岡","Fukuoka"],"KUL":["吉隆坡","吉隆坡","Kuala Lumpur KLIA"],"HND":["东京 羽田","東京 羽田","Tokyo Haneda"],"KHH":["高雄","高雄","Kaohsiung"],"HGH":["杭州 萧山","杭州 蕭山","Hangzhou"],"CTS":["札幌 新千岁","札幌 新千歲","Sapporo"],"SYD":["悉尼 金斯福德·史密斯","悉尼 金斯福德·史密斯","Sydney"],"LAX":["洛杉矶","洛杉磯","Los Angeles"],"PKX":["北京 大兴","北京 大興","Beijing Daxing"],"LHR":["伦敦 希思罗","倫敦 希斯路","London Heathrow"],"SGN":["胡志明市 新山一","胡志明市 新山一","Ho Chi Minh City"],"SHA":["上海 虹桥","上海 虹橋","Shanghai Hongqiao"],"NGO":["名古屋 中部","名古屋 中部","Nagoya"],"CTU":["成都 双流","成都 雙流","Chengdu Shuangliu"],"HAN":["河内 内排","河內 內排","Hanoi"],"MEL":["墨尔本 图拉马林","墨爾本 圖拉馬林","Melbourne"],"PUS":["釜山 金海","釜山 金海","Busan"],"DEL":["德里 英迪拉·甘地","德里 英迪拉·甘地","New Delhi"],"SFO":["旧金山","三藩市","San Francisco"],"CGK":["雅加达 苏加诺-哈达","雅加達 蘇加諾-哈達","Jakarta"],"NKG":["南京 禄口","南京 祿口","Nanjing"],"RMQ":["台中 清泉岗","臺中 清泉崗","Taichung"],"DAD":["岘港","峴港","Da Nang"],"OKA":["冲绳 那霸","沖繩 那霸","Naha"],"PEN":["槟城","檳城","Penang"],"CJU":["济州","濟州","Jeju"],"YVR":["温哥华","溫哥華","Vancouver"],"JFK":["纽约 肯尼迪","紐約 甘迺迪","New York JFK"],"CAN":["广州 白云","廣州 白雲","Guangzhou"],"HAK":["海口 美兰","海口 美蘭","Haikou"],"CRK":["克拉克","克拉克","Mabalacat"],"KMG":["昆明 长水","昆明 長水","Kunming"],"CKG":["重庆 江北","重慶 江北","Chongqing"],"TAO":["青岛 胶东","青島 膠東","Qingdao"],"DPS":["登巴萨 伍拉·赖","登巴薩 伍拉·賴","Denpasar"],"PQC":["富国岛","富國島","Phu Quoc"],"DXB":["迪拜","迪拜","Dubai"],"CEB":["宿务 麦克坦","宿霧麥克坦","Lapu-Lapu"],"HKT":["普吉","布吉","Phuket"],"AKL":["奥克兰","奧克蘭","Auckland"],"BKI":["亚庇","亞庇","Kota Kinabalu"],"YYZ":["多伦多 皮尔逊","多倫多 皮爾遜","Toronto"],"ZRH":["苏黎世","蘇黎世","Zurich"],"CDG":["巴黎 戴高乐","巴黎 戴高樂","Paris Charles de Gaulle"],"FRA":["法兰克福","法蘭克福","Frankfurt"],"BNE":["布里斯班","布里斯班","Brisbane"],"PER":["珀斯","珀斯","Perth"],"IST":["伊斯坦布尔","伊斯坦布爾","Istanbul"],"NGB":["宁波 栎社","寧波 櫟社","Ningbo"],"WUX":["无锡 硕放","無錫 碩放","Wuxi"],"FOC":["福州 长乐","福州 長樂","Fuzhou"],"WNZ":["温州 龙湾","溫州 龍灣","Wenzhou"],"XMN":["厦门 高崎","廈門 高崎","Xiamen"],"CNX":["清迈","清邁","Chiang Mai"],"KTI":["金边 德崇","金邊 德崇","Phnom Penh"],"URC":["乌鲁木齐 天山","烏魯木齊 天山","Urumqi"],"DOH":["多哈 哈马德","多哈 哈馬德","Doha"],"SDJ":["仙台","仙臺","Sendai"],"SYX":["三亚 凤凰","三亞 鳳凰","Sanya"],"SUB":["泗水 朱安达","泗水 朱安達","Surabaya"],"BOS":["波士顿 洛根","波士頓 洛根","Boston"],"KTM":["加德满都 特里布万","加德滿都 特里布萬","Kathmandu"],"NAN":["楠迪","楠迪","Nadi"],"JNB":["约翰内斯堡 坦博","約翰內斯堡 坦博","Johannesburg"],"DFW":["达拉斯-沃思堡","達拉斯-沃思堡","Dallas-Fort"],"MXP":["米兰 马尔彭萨","米蘭 馬爾彭薩","Milan Malpensa"],"MAN":["曼彻斯特","曼徹斯特","Manchester"],"MAD":["马德里 巴拉哈斯","馬德里 巴拉哈斯","Madrid"],"AMS":["阿姆斯特丹 史基浦","阿姆斯特丹 史基浦","Amsterdam"],"AUH":["阿布扎比 扎耶德","阿布扎比 扎耶德","Abu Dhabi"],"CMB":["科伦坡 班达拉奈克","科倫坡 班達拉奈克","Colombo"],"BLR":["班加罗尔 肯佩高达","班加羅爾 肯佩高達","Bengaluru"],"HYD":["海得拉巴 拉吉夫·甘地","海得拉巴 拉吉夫·甘地","Hyderabad"],"MAA":["钦奈","欽奈","Chennai"],"BOM":["孟买 贾特拉帕蒂·希瓦吉","孟買 賈特拉帕蒂·希瓦吉","Mumbai"],"UBN":["乌兰巴托 成吉思汗","烏蘭巴托 成吉思汗","Ulaanbaatar"],"TFU":["成都 天府","成都 天府","Chengdu Tianfu"],"TYN":["太原 武宿","太原 武宿","Taiyuan"],"TSN":["天津 滨海","天津 濱海","Tianjin"],"TNA":["济南 遥墙","濟南 遙墻","Jinan"],"HRB":["哈尔滨 太平","哈爾濱 太平","Harbin"],"BWN":["文莱","文萊","Brunei"],"WUH":["武汉 天河","武漢 天河","Wuhan"],"ADD":["亚的斯亚贝巴 博莱","亞的斯亞貝巴 博萊","Addis Ababa"],"CSX":["长沙 黄花","長沙 黃花","Changsha"],"HFE":["合肥 新桥","合肥 新橋","Hefei"],"YCU":["运城 盐湖","運城 鹽湖","Yuncheng"],"USM":["苏梅岛","蘇梅島","Ko Samui"],"SEA":["西雅图 -塔科马","西雅圖 -塔科馬","Seattle"],"SZB":["吉隆坡 梳邦","吉隆坡 梳邦","Kuala Lumpur Subang"],"KMQ":["小松","小松","Komatsu"],"YIW":["义乌","義烏","Yiwu"],"HEL":["赫尔辛基 万塔","赫爾辛基 萬塔","Helsinki Vantaa"],"CGO":["郑州 新郑","鄭州 新鄭","Zhengzhou"],"XIY":["西安 咸阳","西安 咸陽","Xi'an"],"ORD":["芝加哥 奥黑尔","芝加哥 奧黑爾","Chicago"],"CHC":["基督城","基督城","Christchurch"],"HSN":["舟山 普陀山","舟山 普陀山","Zhoushan Putuoshan"],"HET":["呼和浩特 盛乐","呼和浩特 盛樂","Hohhot"],"LJG":["丽江 三义","麗江 三義","Lijiang Sanyi"],"BRU":["布鲁塞尔","布魯塞爾","Brussels"],"MUC":["慕尼黑","慕尼黑","Munich"],"DAC":["达卡 沙阿贾拉勒","達卡 沙阿賈拉勒","Dhaka"],"ADL":["阿德莱德","阿德萊德","Adelaide"],"XNN":["西宁曹家堡","西寧曹家堡","Xining"],"SJW":["石家庄 正定","石家莊 正定","Shijiazhuang"],"TAS":["塔什干","塔什干","Tashkent"],"CGQ":["长春 龙嘉","長春 龍嘉","Changchun"],"CXR":["芽庄 金兰","芽莊 金蘭","Nha Trang"],"ISB":["伊斯兰堡","伊斯蘭堡","Islamabad"],"SWA":["揭阳 潮汕","揭陽 潮汕","Jieyang"],"LZO":["泸州 云龙","瀘州 云龍","Luzhou"],"SHE":["沈阳 桃仙","沈陽 桃仙","Shenyang"],"YNT":["烟台 蓬莱","煙臺 蓬萊","Yantai"],"HYN":["台州 路桥","臺州 路橋","Taizhou"],"KHN":["南昌 昌北","南昌 昌北","Nanchang"],"VTE":["万象 瓦岱","萬象 瓦岱","Vientiane"],"YNZ":["盐城 南洋","鹽城 南洋","Yancheng"],"JHG":["西双版纳 嘎洒","西雙版納 嘎灑","Jinghong"],"LYG":["连云港 花果山","連云港 花果山","Lianyungang"],"DZH":["达州 金垭","達州 金埡","Dazhou"],"AKA":["安康 富强","安康 富強","Ankang"],"DLC":["大连 周水子","大連 周水子","Dalian"],"LUM":["德宏 芒市","德宏 芒市","Dehong"],"YTY":["扬州 泰州","揚州 泰州","Yangzhou"],"INC":["银川 河东","銀川 河東","Yinchuan"],"WDS":["十堰 武当山","十堰 武當山","Shiyan"],"NNY":["南阳 姜营","南陽 姜營","Nanyang"],"TCZ":["腾冲驼峰","騰沖駝峰","Tengchong"],"POM":["莫尔兹比港 杰克逊","莫爾茲比港 杰克遜","Port Moresby"],"WEF":["潍坊 南苑","濰坊 南苑","Weifang"],"DOY":["东营 胜利","東營 勝利","Dongying"],"SQJ":["三明 沙县","三明 沙縣","Sanming"],"JJN":["泉州 晋江","泉州 晉江","Quanzhou"],"DMK":["曼谷 廊曼","曼谷 廊曼","Bangkok Don Mueang"],"KWE":["贵阳 龙洞堡","貴陽 龍洞堡","Guiyang"],"JNG":["济宁 大安","濟寧 大安","Jining"],"HZA":["菏泽 牡丹","菏澤 牡丹","Heze"],"LFQ":["临汾 尧都","臨汾 堯都","Linfen"],"CIH":["长治 王村","長治 王村","Changzhi"],"NTG":["南通 兴东","南通 興東","Nantong"],"WMT":["遵义 茅台","遵義 茅臺","Zunyi Maotai"],"SQD":["上饶 三清山","上饒 三清山","Shangrao"],"LIJ":["丽水","麗水","LIJ"],"LHW":["兰州 中川","蘭州 中川","Lanzhou"],"HIA":["淮安 涟水","淮安 漣水","Huai'an"],"YIH":["宜昌 三峡","宜昌 三峽","Yichang"],"XUZ":["徐州 观音","徐州 觀音","Xuzhou"],"LLB":["荔波","荔波","Qiannan"],"TEN":["铜仁 凤凰","銅仁 鳳凰","Tongren"],"JUZ":["衢州","衢州","Quzhou"],"CZX":["常州 奔牛","常州 奔牛","Changzhou"],"WXN":["万州 五桥","萬州 五橋","Wanzhou"],"SHS":["荆州 沙市","荊州 沙市","Jingzhou"],"WUS":["武夷山","武夷山","Wuyishan"],"DWC":["迪拜 阿勒马克图姆","迪拜 阿勒馬克圖姆","Dubai Al Maktoum"],"TSA":["台北 松山","臺北 松山","Taipei Songshan"],"ITM":["大阪 伊丹","大阪 伊丹","Osaka Itami"],"LGW":["伦敦 盖特威克","倫敦 格域","London Gatwick"],"EWR":["纽瓦克自由","紐華克 自由","Newark Liberty"],"LGA":["纽约 拉瓜迪亚","紐約 拉瓜地亞","New York LaGuardia"],"SZX":["深圳 宝安","深圳 寶安","Shenzhen"],"HKG":["香港","香港","Hong Kong"],"MFM":["澳门","澳門","Macau"],"ZUH":["珠海 金湾","珠海 金灣","Zhuhai"],"LTH":["胡志明市 隆城","胡志明市 隆城","Long Thanh"],"ORY":["巴黎 奥利","巴黎 奧利","Paris Orly"],"LIN":["米兰 利纳特","米蘭 利納特","Milan Linate"],"BGY":["贝加莫 奥里奥阿塞里奥","貝加莫 奧里奧阿塞里奧","Bergamo"],"DAT":["大同 云冈","大同 雲岡","Datong Yungang"],"KWL":["桂林 两江","桂林 兩江","Guilin Liangjiang"],"NNG":["南宁 吴圩","南寧 吳圩","Nanning Wuxu"],"ACX":["兴义 万峰林","興義 萬峰林","Xingyi Wanfenglin"],"LYI":["临沂 启阳","臨沂 啟陽","Linyi Qiyang"],"BHY":["北海 福成","北海 福成","Beihai Fucheng"],"PZI":["攀枝花 保安营","攀枝花 保安營","Panzhihua Bao'anying"],"TNH":["通化 三源浦","通化 三源浦","Tonghua Sanyuanpu"],"DLU":["大理 凤仪","大理 鳳儀","Dali Fengyi"],"KOW":["赣州 黄金","贛州 黃金","Ganzhou Huangjin"]};
 /* AIRPORT_NAMES_END */
 const routeCityPrefixes=["亚的斯亚贝巴","亞的斯亞貝巴","伊斯坦布尔","伊斯坦布爾","約翰內斯堡","约翰内斯堡","莫尔兹比港","莫爾茲比港","阿姆斯特丹","乌兰巴托","乌鲁木齐","加德满都","加德滿都","呼和浩特","布魯塞爾","布鲁塞尔","曼徹斯特","海得拉巴","烏蘭巴托","烏魯木齊","班加罗尔","班加羅爾","胡志明市","西双版纳","西雙版納","阿布扎比","三藩市","吉隆坡","名古屋","哈尔滨","哈爾濱","墨尔本","墨爾本","多伦多","多倫多","慕尼黑","新加坡","波士頓","波士顿","洛杉矶","洛杉磯","温哥华","溫哥華","登巴萨","登巴薩","石家庄","石家莊","科伦坡","科倫坡","紐瓦克","紐華克","纽瓦克","芝加哥","西雅图","西雅圖","貝加莫","贝加莫","连云港","連云港","雅加达","雅加達","馬尼拉","馬德里","马尼拉","马德里","万州","万象","三亚","三亞","三明","上海","上饒","上饶","东京","东营","临汾","亞庇","伦敦","倫敦","兰州","冲绳","北京","十堰","南京","南昌","南通","南阳","南陽","厦门","台中","台北","台州","合肥","多哈","大连","大連","大阪","天津","太原","孟买","孟買","宁波","安康","宜昌","宿务","宿務","寧波","巴黎","布吉","常州","广州","廈門","廣州","徐州","德宏","德里","悉尼","成都","扬州","揚州","揭阳","揭陽","无锡","昆明","曼谷","札幌","杭州","東京","東營","槟城","檳城","武汉","武漢","沈阳","沈陽","沖繩","河內","河内","泉州","泗水","泸州","济南","济宁","济州","海口","淮安","深圳","温州","溫州","潍坊","濟南","濟寧","濟州","濰坊","瀘州","烟台","無錫","煙臺","珠海","盐城","福冈","福岡","福州","米兰","米蘭","紐約","纽约","臨汾","臺中","臺北","臺州","芽庄","芽莊","荆州","荊州","菏泽","菏澤","萬州","萬象","蘭州","西安","貴陽","贵阳","达卡","达州","运城","迪拜","運城","達卡","達州","遵义","遵義","郑州","鄭州","重庆","重慶","金边","金邊","釜山","銀川","銅仁","铜仁","银川","長春","長沙","長治","长春","长沙","长治","青岛","青島","首尔","首爾","高雄","鹽城"];
 const routeEnglishCities=['Ho Chi Minh City','Kuala Lumpur','New York','Hong Kong','Los Angeles','San Francisco','Abu Dhabi','Addis Ababa','Port Moresby','New Delhi','Chiang Mai','Phnom Penh','Da Nang','Phu Quoc','Kota Kinabalu','Ko Samui','Cape Town','Rio de Janeiro','Buenos Aires','Salt Lake City'];
@@ -533,11 +550,11 @@ function styleDestination(dest,codes,language,date){
   const text=dest.querySelector('.scroll-clip > .scroll-text');
   if(!text||!codes.length)return;
   if(codes.length>1){
-    const names=landscapeMedia.matches?codes.map(c=>airportName(c,language,date)||c):routeCityNames(codes,language,date);
+    const names=routeCityNames(codes,language,date);
     const fragment=document.createDocumentFragment();
     names.forEach((name,i)=>{
       if(i)fragment.append(node('span',i===names.length-1?(language===2?' and ':' 及 '):(language===2?', ':'、'),'city-join'));
-      const city=landscapeMedia.matches?routeCityName(codes[i],language,date):name;
+      const city=name;
       if(landscapeMedia.matches&&name.startsWith(city)&&name.length>city.length){
         fragment.append(node('span',city,'city-name'));
         fragment.append(node('span',' '+name.slice(city.length).trim(),'airport-name'));
@@ -551,7 +568,7 @@ function styleDestination(dest,codes,language,date){
   const names=codes.map(c=>airportName(c,language,date)||c);
   if(text.textContent!==(codes.length>1?joinPlaces(names,language):names[0]))return;
   const fragment=document.createDocumentFragment();
-  const englishQualifiers=new Set('BKK DMK DWC JFK LGA EWR LHR LGW CDG ORY MXP LIN KUL SZB NRT HND KIX ITM PEK PKX CTU TFU PVG SHA PUS ICN TPE TSA'.split(' '));
+  const englishQualifiers=new Set('BKK DMK DWC JFK LGA EWR LHR LGW CDG ORY MXP LIN KUL SZB NRT HND KIX ITM PEK PKX CTU TFU PVG SHA PUS ICN TPE TSA ZHA BAR DAT KWL NNG ACX LYI BHY PZI TNH DLU KOW HEL HSN LJG'.split(' '));
   const multiCity=['Ho Chi Minh City','Kuala Lumpur','New York','Hong Kong','Los Angeles','San Francisco','Abu Dhabi','Addis Ababa'];
   names.forEach((name,i)=>{
     if(i){const sep=i===names.length-1?(language===2?' & ':' 及 '):(language===2?', ':'、');fragment.append(document.createTextNode(sep))}
@@ -586,15 +603,15 @@ function flightTimeDisplay(r,direction){
     estimated&&estimated.label!==shown?.label?{kind:'est',time:estimated.label}:null;
   return {label:shown?.label||'—',color,note};
 }
-function lineFor(r,language=lang,direction=''){const line=node('div','','line');line.lang=L[language].lang;if(!r){for(let j=0;j<(code==='HKG'?7:6);j++)line.append(node('div',''));return line}const clock=flightTimeDisplay(r,direction);const t=node('div',clock.label,'time time-'+clock.color);const codes=Array.isArray(r.codes)&&r.codes.length?r.codes:[r.code].filter(Boolean);const routeNames=codes.length>1?(landscapeMedia.matches?codes.map(c=>airportName(c,language,r.date)||c):routeCityNames(codes,language,r.date)):null;const place=routeNames?joinPlaces(routeNames,language):placeFor(r,language);const dest=node('div',place,'place');dest.title=codes.length>1?place+' · '+codes.join(' / '):(r.place_en||place);if(routeNames)dest.classList.add('multi-city');if(codes.length&&(!routeNames||landscapeMedia.matches))dest.append(node('small',codes.join(' / ')));const [text,cl]=statusOf(r.status,language),terminal=node('div',direction==='arr'&&code==='HKG'?(r.hall||'—'):(r.terminal||'—'),'terminal'+(!(direction==='arr'&&code==='HKG'?r.hall:r.terminal)?' missing':''));if(direction==='arr'&&code==='HKG'&&r.hall)terminal.title=['接机大厅 ','接機大堂 ','Arrivals hall '][language]+r.hall;const st=node('div',text,'status '+cl);st.title=r.status||text;if(clock.note&&!text.includes(clock.note.time))st.append(node('small',L[language][clock.note.kind]+' '+clock.note.time));const aliases=codeshareNumbers(r), fid=aliases[0]||r.flight||'—';const num=node('div',fid,'num');line.dataset.displayFlight=fid;if(aliases.length>1)num.title=aliases.join(' / ');line.append(t,logoCell(fid),num,dest,terminal);
-  if(code==='HKG'){
+function lineFor(r,language=lang,direction=''){const line=node('div','','line');line.lang=L[language].lang;if(!r){for(let j=0;j<(['HKG','CAN'].includes(code)?7:6);j++)line.append(node('div',''));return line}const clock=flightTimeDisplay(r,direction);const t=node('div',clock.label,'time time-'+clock.color);const codes=Array.isArray(r.codes)&&r.codes.length?r.codes:[r.code].filter(Boolean);const routeNames=codes.length>1?routeCityNames(codes,language,r.date):r.airport_code_pending&&r.route_parts?.length>1?r.route_parts.map((part,i)=>r.route_resolved?.[i]?routeCityName(r.route_resolved[i],language,r.date):part):null;const place=routeNames?joinPlaces(routeNames,language):placeFor(r,language);const dest=node('div',place,'place');dest.title=codes.length>1?place+' · '+codes.join(' / '):(r.place_en||place);if(routeNames)dest.classList.add('multi-city');if(codes.length)dest.append(node('small',codes.join(' / ')));else if(r.airport_code_pending){const known=(r.route_resolved||[]).map(x=>x||'—');const label=known.length?known.join(' / '):'—';const pending=node('small',label);pending.title=['机场代码待核实','機場代碼待核實','Airport code unverified'][language];dest.append(pending);}const [text,cl]=statusOf(r.status,language),terminal=node('div',direction==='arr'&&code==='HKG'?(r.hall||'—'):(r.terminal||'—'),'terminal'+(!(direction==='arr'&&code==='HKG'?r.hall:r.terminal)?' missing':''));if(direction==='arr'&&code==='HKG'&&r.hall)terminal.title=['接机大厅 ','接機大堂 ','Arrivals hall '][language]+r.hall;const st=node('div',text,'status '+cl);st.title=r.status||text;if(clock.note&&!text.includes(clock.note.time))st.append(node('small',L[language][clock.note.kind]+' '+clock.note.time));const aliases=codeshareNumbers(r), fid=aliases[0]||r.flight||'—';const num=node('div',fid,'num');line.dataset.displayFlight=fid;if(aliases.length>1)num.title=aliases.join(' / ');line.append(t,logoCell(fid),num,dest,terminal);
+  if(['HKG','CAN'].includes(code)){
     const arrival=direction==='arr',value=arrival?r.belt:r.gate;
     const gate=node('div',value||'—','gate'+(value?'':' missing'));
     if(value)gate.title=(arrival?['行李带 ','行李帶 ','Belt ']:['登机口 ','閘口 ','Gate '])[language]+value;
     line.append(gate);
   }
   line.append(st);for(const cell of line.children)prepareScroll(cell);styleDestination(dest,codes,language,r.date);return line}
-function signature(r){return r?JSON.stringify([r.flight,r.aliases,r.code,r.codes,r.date,r.plan,r.actual,r.estimated,r.terminal,r.hall,r.gate,r.belt,r.status,r.place,r.place_en,(r.codes||[r.code]).map(c=>airportName(c,lang,r.date))]):''}
+function signature(r){return r?JSON.stringify([r.flight,r.aliases,r.code,r.codes,r.route_resolved,r.airport_code_pending,r.date,r.plan,r.actual,r.estimated,r.terminal,r.hall,r.gate,r.belt,r.status,r.place,r.place_en,(r.codes||[r.code]).map(c=>airportName(c,lang,r.date))]):''}
 // Slow mechanical sweep: one rigid 90-degree rotation per changed row.
 const TURN_MS=1240, ROW_STEP_MS=180, MAX_SWEEP_DELAY_MS=2800;
 let sweepGeneration=0,activeTurns=0,holdTimer=0,pendingData=null,hasSnapshot=false;
@@ -730,14 +747,22 @@ function scheduleNext(){
       stopAliasCycle();
       // Only after English has completed its full hold may the next page begin.
       // Network results arriving in the middle of a language cycle stay staged.
-      const hadFlights=['dep','arr'].some(k=>Array.isArray(data[k]?.rows)&&data[k].rows.length>0);
-      const totalPages=Math.max(1,frames.dep?.pages||1,frames.arr?.pages||1);
-      const waiting=data.loading&&!hadFlights;
-      if(pendingData!==null){data=pendingData;pendingData=null;connection='ok'}
       const boards=landscapeMedia.matches?[landscapeBoard]:['dep','arr'];
+      const hadFlights=boards.some(k=>frames[k]?.rows?.length);
+      const pair=airportPairEnabled();
+      const roundComplete=boards.every(k=>(frames[k]?.index||0)>=Math.max(0,(frames[k]?.pages||1)-1));
+      // Initial CAN acquisition uses only the local public-table scheduler.
+      // On Pages, the pair is enabled only when an explicitly loaded CAN cache exists.
+      const waiting=!hadFlights&&Date.now()-airportEnteredAt<120000&&
+        (!hasSnapshot||data.loading||pendingData?.loading||code==='CAN');
+      if(pendingData!==null){data=pendingData;pendingData=null;connection='ok'}
+      if(pair&&roundComplete&&!waiting){
+        choose(code==='HKG'?'CAN':'HKG',false);
+        return;
+      }
       for(const k of boards){
-        const pages=Math.max(1,frames[k]?.pages||1);
-        boardPages[k]=hasSnapshot&&hadFlights?(boardPages[k]+1)%pages:0;
+        const pages=Math.max(1,frames[k]?.pages||1),i=frames[k]?.index||0;
+        boardPages[k]=hadFlights?(pair?Math.min(i+1,pages-1):(i+1)%pages):0;
       }
     }
     const turnPage=nextLang===0&&nextPageHasDifferentFlights();
@@ -769,13 +794,13 @@ function slotFor(r,old,idx,animate,step,oldLang,newLang,direction){
 // Build a new immutable view only at the start of a full three-language cycle.
 function captureFrame(k,count){
   const rows=data[k]?.rows;
-  if(!Array.isArray(rows)||!rows.length)return {empty:rows?'empty':'noData',rows:[],indicator:'',pages:1};
+  if(!Array.isArray(rows)||!rows.length)return {empty:rows?'empty':'noData',rows:[],indicator:'',pages:1,index:0};
   const anchor=data.snapshot_stale&&data.snapshot_at?data.snapshot_at*1000:Date.now();
   const nowLocal=anchor/60000+480;
   const order=sorted(rows).filter(r=>inScheduleWindow(r,nowLocal));
-  if(!order.length)return {empty:'empty',rows:[],indicator:'',pages:1};
-  const pages=Math.ceil(order.length/count),i=boardPages[k]%pages;
-  return {rows:order.slice(i*count,(i+1)*count),pages,indicator:`${String(i+1).padStart(2,'0')} / ${String(pages).padStart(2,'0')}`};
+  if(!order.length)return {empty:'empty',rows:[],indicator:'',pages:1,index:0};
+  const pages=Math.ceil(order.length/count),i=airportPairEnabled()?Math.min(boardPages[k],pages-1):boardPages[k]%pages;
+  return {rows:order.slice(i*count,(i+1)*count),pages,index:i,indicator:`${String(i+1).padStart(2,'0')} / ${String(pages).padStart(2,'0')}`};
 }
 function render(animate=false,force=false,turnBoards=null){
   if(force)clearSweep();
@@ -934,7 +959,7 @@ function translate(){
       ? (k==='arr'?['接机大厅','接機大堂','Arrivals hall']:['航站楼','航站樓','Terminal'])[lang]
       : short[4];
     const labels=[short[0],'',short[1],k==='dep'?short[2]:short[3],terminal];
-    if(code==='HKG')labels.push(k==='dep'?['登机口','閘口','Gate'][lang]:['行李带','行李帶','Belt'][lang]);
+    if(['HKG','CAN'].includes(code))labels.push(k==='dep'?['登机口','閘口','Gate'][lang]:['行李带','行李帶','Belt'][lang]);
     labels.push(short[5]);
     $(k+'-head').replaceChildren(...labels.map((t,i)=>node('span',t,i===1?'logo-head':'')));
   }
@@ -959,7 +984,7 @@ function showAirportTitle(){
   el.classList.remove('title-long');fitAirportTitle();
 }
 function resetAirportTitle(){titleIndex=0;showAirportTitle()}
-function choose(c,manual=false){if(c!=='HKG'&&window.webBoardMode?.()==='snapshot')return;clearTextTransitions();clearSweep();pendingData=null;hasSnapshot=false;code=c;data={};resetBoardPages();lang=0;frames.dep=null;frames.arr=null;connection='fetching';displayed.dep=[];displayed.arr=[];resetAirportTitle();for(const b of $('nav').children){b.classList.toggle('active',b.textContent===c);b.setAttribute('aria-pressed',String(b.textContent===c))}translate();render(false,true);poll();if(manual)requestAirport(c).then(()=>{if(code===c)poll()})}
+function choose(c,manual=false){if(c!=='HKG'&&window.webBoardMode?.()==='snapshot')return;clearTextTransitions();clearSweep();pendingData=null;hasSnapshot=false;code=c;airportEnteredAt=Date.now();data={};resetBoardPages();lang=0;frames.dep=null;frames.arr=null;connection='fetching';displayed.dep=[];displayed.arr=[];resetAirportTitle();for(const b of $('nav').children){b.classList.toggle('active',b.textContent===c);b.setAttribute('aria-pressed',String(b.textContent===c))}translate();render(false,true);poll();if(manual)requestAirport(c).then(()=>{if(code===c)poll()})}
 for(const c of Object.keys(airports)){let b=node('button',c);b.onclick=()=>{if(c!==code)choose(c,true);else if(c!=='HKG')requestAirport(c).then(()=>{if(code===c)poll()})};$('nav').append(b)}
 const boardConnection={base:'',token:''};
 async function requestAirport(c){
@@ -1026,7 +1051,7 @@ refreshButton.addEventListener('click',async()=>{
   finally{refreshBusy=false;refreshAppearance()}
 });
 setInterval(refreshAppearance,1000);refreshAppearance();
-clock();setInterval(clock,1000);setInterval(()=>{if(code==='HKG')poll()},POLL_MS);function updateBoardSwitch(){
+clock();setInterval(clock,1000);setInterval(()=>{if(['HKG','CAN'].includes(code))poll()},POLL_MS);function updateBoardSwitch(){
   const button=$('board-switch');
   const label=(landscapeBoard==='dep'?['切换到到达','切換至抵達','Show arrivals']:['切换到出发','切換至出發','Show departures'])[lang];
   $('board-switch-label').textContent=label;

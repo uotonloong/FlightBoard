@@ -23,6 +23,20 @@
   const STALE_MS = 45 * 60 * 1000, EXPIRE_MS = 72 * 3600 * 1000;
   const expiry = stamp => Date.now() - stamp * 1000 > EXPIRE_MS;
   window.webBoardMode = () => mode;
+  // Only an explicitly requested CAN lookup can populate this cache. The
+  // automatic airport carousel must never make additional paid requests.
+  window.webBoardCanRotate = () => {
+    if(mode!=='airlabs'&&mode!=='variflight')return false;
+    const b=cache.get('CAN'),now=Date.now();
+    return ['dep','arr'].some(k=>(b?.[k]?.rows||[]).some(r=>{
+      const date=String(r.date||'').match(/^\d{4}-\d{2}-\d{2}/)?.[0];
+      const minute=String(r.plan||'').match(/(?:^|[T\s])(\d{1,2}):(\d{2})/);
+      if(!date||!minute)return false;
+      const t=Date.parse(date+'T'+minute[1].padStart(2,'0')+':'+minute[2]+':00+08:00');
+      return t>now&&t<=now+6*3600000;
+    }));
+  };
+
 
   function normalizeSnapshot(raw) {
     const stamp = Math.floor(Date.parse(raw?.fetched_at) / 1000);
@@ -170,7 +184,7 @@
       return [{flight:String(flight),code:String(dest),place:name?.[0]||String(dest),
         place_en:name?.[2]||String(dest),date:String(plan).slice(0,10),plan:String(plan),
         actual:String(f[kind+'_actual']||''),estimated:String(f[kind+'_estimated']||''),
-        terminal:String(f[kind+'_terminal']||''),gate:String(f[kind+'_gate']||''),status:String(f.status||'')}];
+        terminal:String(f[kind+'_terminal']||''),gate:String(f[kind+'_gate']||''),belt:kind==='arr'?String(f.arr_baggage||''):'',status:String(f.status||'')}];
     });
   }
   async function variBoard(code, credential) {
@@ -258,7 +272,7 @@
   };
   document.addEventListener('DOMContentLoaded',()=>{
     const gate=document.createElement('div');gate.id='web-key-gate';
-    gate.innerHTML='<form><h2>FlightBoard</h2><p>请输入航班数据密钥。常见格式自动识别；<span id="web-provider-note"></span></p><label for="web-api-key">航班数据密钥</label><input id="web-api-key" type="password" autocomplete="off" required><button type="submit">验证并显示</button><p role="alert" aria-live="polite"></p><p>密钥仅保留在本页内存中，只发送给识别或选定的数据源。</p></form>';
+    gate.innerHTML='<form><h2>FlightBoard</h2><p>请输入航班数据密钥。常见格式自动识别；<span id="web-provider-note"></span></p><label for="web-api-key">航班数据密钥</label><input id="web-api-key" type="password" autocomplete="off" required><button type="submit">验证并显示</button><p role="alert" aria-live="polite"></p><p>密钥仅保留在本页内存中，只发送给识别或选定的数据源。首次手动选择 CAN 取得广州快照后，将与香港轮播；自动切换不会额外调用广州付费接口。</p></form>';
     gate.querySelector('#web-provider-note').textContent=VARIFLIGHT_RELAY ? '支持 AirLabs API Key 与飞常准 MCP Key。查询会使用该密钥额度。' : '网页版可直接使用 AirLabs；飞常准 MCP 可识别，联网查询待接入中转。';
     const picker=document.createElement('select');picker.id='web-provider';picker.setAttribute('aria-label','数据源');
     for(const [value,label] of [['','自动识别'],['AirLabs','AirLabs'],['VariFlight','飞常准 MCP']])

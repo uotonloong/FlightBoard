@@ -20,6 +20,7 @@ import hmac
 from hkg_fusion import merge_rows, coalesce_routes, match_remote_hkia
 import airport_watch
 import route_audit
+import can_public
 from airport_weather import normalize_weather
 KEY=get_key()
 TOKEN_FILE=CREDENTIAL_DATA/'board_token.txt'
@@ -413,7 +414,64 @@ def save_schedule():
     tmp.write_text(json.dumps(schedule),encoding='utf-8')
     tmp.replace(SCHEDULE)
 
-def queue_refresh(code, automatic=False):
+CAN_PUBLIC_CACHE=DATA/'CAN-public-table.json'
+CAN_PUBLIC_ATTEMPT=DATA/'CAN-public-attempt.json'
+can_seen=0
+try:
+    can_next=float(json.loads(CAN_PUBLIC_ATTEMPT.read_text(encoding='utf8')).get('next',0))
+except (OSError,ValueError,TypeError):can_next=0
+def can_set_next(stamp):
+    global can_next
+    can_next=stamp
+    tmp=CAN_PUBLIC_ATTEMPT.with_suffix('.tmp')
+    try:
+        tmp.write_text(json.dumps({'next':stamp}),encoding='utf8');tmp.replace(CAN_PUBLIC_ATTEMPT)
+    except OSError:pass
+
+def can_has_usable_base():
+    # Existing cached rows within the upcoming six hours, not just historical rows.
+    t=time.time()
+    for d in ('dep','arr'):
+        for r in state['CAN'].get(d,{}).get('rows',[]):
+            try:
+                minute=can_public.minute(r.get('plan'))
+                if minute is None:continue
+                dt=can_public.datetime.fromisoformat(r['date']).replace(tzinfo=can_public.TZ)+can_public.timedelta(minutes=minute)
+                if t<dt.timestamp()<=t+21600:return True
+            except (KeyError,ValueError,TypeError):continue
+    return False
+
+def update_can_public(allow_paid_fallback=False):
+    try:
+        can_public.capture(ROOT,CAN_PUBLIC_CACHE)
+    except Exception:
+        # Respect failures and rate limits. No retries for one hour.
+        with lock:
+            can_set_next(time.time()+3600)
+            allow_paid=allow_paid_fallback and not can_public.read_cache(CAN_PUBLIC_CACHE) and not can_has_usable_base()
+        if allow_paid and not overnight():
+            update('CAN',manual=True)
+    finally:
+        with lock: running.discard('CAN')
+
+def queue_can_public(allow_paid_fallback=False):
+    with lock:
+        now=time.time()
+        if 'CAN' in running or now<can_next:return False
+        can_set_next(now+can_public.INTERVAL)
+        running.add('CAN')
+        threading.Thread(target=update_can_public,args=(allow_paid_fallback,),daemon=True).start()
+        return True
+
+def can_scheduler():
+    while True:
+        with lock: active=time.time()-can_seen<90
+        if active:queue_can_public(False)
+        time.sleep(10)
+
+def queue_refresh(code, automatic=False, can_paid_fallback=False):
+    if code=='CAN':return queue_can_public(can_paid_fallback)
+
     with lock:
         now=time.time()
         if code in running: return False
@@ -448,9 +506,12 @@ def scheduler():
         time.sleep(min(10,max(0.1,delay)))
 
 def snapshot(code):
+    global can_seen
     with lock:
-        return {**state[code],'loading':code in running,'interval':INTERVAL,
+        if code=='CAN':can_seen=time.time()
+        result={**state[code],'loading':code in running,'interval':can_public.INTERVAL if code=='CAN' else INTERVAL,
                 'airport_transitions':airport_watch.changes()}
+    return can_public.overlay(result,CAN_PUBLIC_CACHE,AIRPORT_DB) if code=='CAN' else result
 
 class Handler(BaseHTTPRequestHandler):
     def log_message(self,*a): pass
@@ -479,9 +540,9 @@ class Handler(BaseHTTPRequestHandler):
         code=parse_qs(u.query).get('airport',[''])[0]
         if code not in AIRPORTS:
             self.send_error(400); return
-        queued=queue_refresh(code)
+        queued=queue_refresh(code,can_paid_fallback=(code=='CAN' and parse_qs(u.query).get('fallback',['0'])[0]=='1'))
         with lock:
-            retry_after=max(0, int(300-(time.time()-float(schedule.get('manual',{}).get(code,0)))+0.999))
+            retry_after=max(0, int((can_next-time.time() if code=='CAN' else 300-(time.time()-float(schedule.get('manual',{}).get(code,0))))+0.999))
             loading=code in running
         body=json.dumps({'queued':queued,'loading':loading,'retry_after':retry_after}).encode()
         self.send_response(200)
@@ -523,6 +584,7 @@ class Handler(BaseHTTPRequestHandler):
 server=ThreadingHTTPServer(('127.0.0.1',8380),Handler)
 save_schedule()
 threading.Thread(target=scheduler,daemon=True).start()
+threading.Thread(target=can_scheduler,daemon=True).start()
 threading.Thread(target=hkia_scheduler,args=(publish_hkia_snapshot,not args.skip_initial_hkia),daemon=True).start()
 airport_watch.start()
 publish_hkia_snapshot(load_latest(), force=True) if hkia_is_recent(load_latest()) else None
