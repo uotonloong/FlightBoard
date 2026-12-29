@@ -23,10 +23,16 @@ class FusionTests(unittest.TestCase):
         hk.update(date='2026-12-17', code='JFK')
         self.assertEqual(len(merge_rows([vf], [hk])), 2)
 
-    def test_distinct_flight_numbers_remain_separate(self):
+    def test_official_codeshare_merges_into_one_physical_flight(self):
         vf = {'flight': 'CX100', 'date': '2026-12-17', 'code': 'LHR'}
         hk = dict(vf, aliases=['CX100', 'BA100'])
-        self.assertEqual(len(merge_rows([vf, dict(vf, flight='BA100')], [hk])), 2)
+        hk['belt'] = '13'
+        rows = merge_rows([vf, dict(vf, flight='BA100')], [hk])
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]['flight'], 'CX100')
+        self.assertEqual(rows[0]['aliases'], ['CX100', 'BA100'])
+        self.assertEqual(rows[0]['belt'], '13')
+        self.assertEqual(len(merge_rows([vf, dict(vf, flight='XX999')], [hk])), 2)
 
     def test_same_flight_combines_locations(self):
         row = {'flight': 'CX564', 'date': '2026-12-17', 'plan': '08:30',

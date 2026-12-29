@@ -12,6 +12,7 @@ AIRPORT_DB={a[0]:a for a in json.loads((ROOT/'airports.json').read_text(encoding
 ENDPOINT='https://c-gw.variflight.com/chat_message/mcp/api'
 parser=argparse.ArgumentParser()
 parser.add_argument('--no-browser', action='store_true')
+parser.add_argument('--skip-initial-hkia', action='store_true', help='hot reload from cache; preserve normal polling schedule')
 args=parser.parse_args()
 INTERVAL=1800
 from board_credentials import get_key, get_key_2, get_airlabs_key, DATA as CREDENTIAL_DATA
@@ -177,6 +178,7 @@ def hkia_rows(snapshot):
                 'code':code,'codes':codes,'place':place,'place_en':apt[7] if len(apt)>7 else code,
                 'date':group['date'],'plan':f['time'],'actual':'','estimated':'',
                 'terminal':terminal, 'hall':hall,
+                'belt':str(f.get('baggage') or '').strip() if direction=='arr' else '',
                 'gate':f.get('gate') or '',
                 'status':f.get('status') or ''})
     return {k:coalesce_routes(rows) for k,rows in result.items()}
@@ -521,7 +523,7 @@ class Handler(BaseHTTPRequestHandler):
 server=ThreadingHTTPServer(('127.0.0.1',8380),Handler)
 save_schedule()
 threading.Thread(target=scheduler,daemon=True).start()
-threading.Thread(target=hkia_scheduler,args=(publish_hkia_snapshot,),daemon=True).start()
+threading.Thread(target=hkia_scheduler,args=(publish_hkia_snapshot,not args.skip_initial_hkia),daemon=True).start()
 airport_watch.start()
 publish_hkia_snapshot(load_latest(), force=True) if hkia_is_recent(load_latest()) else None
 print('Airport board: http://127.0.0.1:8380/  |  Ctrl+C to stop',flush=True)

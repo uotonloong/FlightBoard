@@ -54,11 +54,12 @@
         date:f.date,plan:f.date+' '+f.time,actual:actual?statusTime:'',
         estimated:/^est/.test(kind)?statusTime:'',terminal:String(f.terminal||'').slice(0,12),
         gate:String(f.gate||'').slice(0,12),hall:String(f.hall||'').toUpperCase().slice(0,12),
+        belt:k==='arr'?String(f.baggage||'').trim().slice(0,12):'',
         status:status||'Scheduled',status_inferred:!status};
       const prior=seen.get(id);
       if(prior){
         prior.codes=unique([...prior.codes,...codes]);prior.aliases=unique([...prior.aliases,...aliases]);
-        for(const field of ['hall','terminal','gate']) if(!prior[field] && row[field]) prior[field]=row[field];
+        for(const field of ['hall','terminal','gate','belt']) if(!prior[field] && row[field]) prior[field]=row[field];
         if(prior.status_inferred && !row.status_inferred)
           for(const field of ['status','actual','estimated','status_inferred']) prior[field]=row[field];
       }else{seen.set(id,row);dirs[k].rows.push(row)}
@@ -102,7 +103,7 @@
       snapshot_cached:snapshotFailed, error:snapshotFailed?'HKIA snapshot feed unavailable; showing last copy':''};
   }
   function mergeAirportRows(providerRows, airportRows) {
-    const rowsByKey=new Map(), used=new Set();
+    const rowsByKey=new Map(), used=new Map(), primary=new Map();
     for(const row of airportRows)
       for(const alias of row.aliases)
         for(const remote of row.codes){
@@ -110,20 +111,23 @@
           if(!rowsByKey.has(k))rowsByKey.set(k,new Set());
           rowsByKey.get(k).add(row);
         }
-    const merged=providerRows.map(row=>{
+    const merged=[];
+    for(const row of providerRows){
       const hits=rowsByKey.get([row.date,row.code,flightOf(row.flight)].join('|'));
-      if(hits?.size!==1)return row;
-      const airport=[...hits][0]; used.add(airport);
-      const result={...row,codes:airport.codes,aliases:airport.aliases};
-      for(const field of ['terminal','gate','hall'])if(airport[field])result[field]=airport[field];
+      if(hits?.size!==1){merged.push(row);continue}
+      const airport=[...hits][0], isPrimary=flightOf(row.flight)===airport.flight;
+      const result={...row,flight:airport.flight,codes:airport.codes,aliases:airport.aliases};
+      for(const field of ['terminal','gate','hall','belt'])if(airport[field])result[field]=airport[field];
       if(!airport.status_inferred){
         result.status=airport.status;
         if(airport.actual || airport.estimated || /^(At gate|Est at|Dep|Landed)\s+\d{1,2}:\d{2}/i.test(airport.status)){
           result.actual=airport.actual;result.estimated=airport.estimated;
         }
       }else if(!usableStatus(row.status))result.status=airport.status;
-      return result;
-    });
+      if(used.has(airport)){
+        if(isPrimary&&!primary.get(airport)){merged[used.get(airport)]=result;primary.set(airport,true)}
+      }else{used.set(airport,merged.length);primary.set(airport,isPrimary);merged.push(result)}
+    }
     return merged.concat(airportRows.filter(row=>!used.has(row)));
   }
   async function boardWithAirport(code, base){

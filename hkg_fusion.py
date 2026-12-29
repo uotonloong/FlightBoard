@@ -34,7 +34,7 @@ def coalesce_routes(rows):
         for field, fallback in (('codes', 'code'), ('aliases', 'flight')):
             values = (prior.get(field) or [prior.get(fallback)]) + (row.get(field) or [row.get(fallback)])
             prior[field] = list(dict.fromkeys(v for v in values if v))
-        for field in ('terminal', 'gate', 'hall', 'status'):
+        for field in ('terminal', 'gate', 'hall', 'belt', 'status'):
             if not prior.get(field) and row.get(field):
                 prior[field] = row[field]
     return result
@@ -50,6 +50,7 @@ def merge_rows(vf_rows, hk_rows):
                 if key[1] and key[2]:
                     index.setdefault(key, set()).add(i)
     used = {}
+    preferred = {}
     result = []
     for vf in vf_rows:
         row = dict(vf)
@@ -58,7 +59,12 @@ def merge_rows(vf_rows, hk_rows):
         if len(candidates) == 1:
             i = next(iter(candidates))
             hk = hk_rows[i]
-            used[i] = True
+            # Only a uniquely matched official physical flight may coalesce marketing codes.
+            primary = flight_key(hk.get('flight'))
+            is_primary = flight_key(vf.get('flight')) == primary
+            row['flight'] = hk.get('flight') or row.get('flight')
+            row['aliases'] = list(dict.fromkeys(flight_key(a) for a in
+                [row['flight']] + (hk.get('aliases') or []) + [vf.get('flight')] if flight_key(a)))
             if hk.get('codes'):
                 row['codes'] = list(hk['codes'])
             for field in ('terminal', 'gate'):
@@ -70,6 +76,8 @@ def merge_rows(vf_rows, hk_rows):
                         row['terminal_inferred'] = bool(hk.get('terminal_inferred'))
             if hk.get('hall'):
                 row['hall'] = hk['hall']
+            if hk.get('belt'):
+                row['belt'] = hk['belt']
             if has_status(hk.get('status')):
                 row['status'] = hk['status']
             elif not has_status(row.get('status')):
@@ -81,6 +89,13 @@ def merge_rows(vf_rows, hk_rows):
                 row['actual'] = ''
                 row['estimated'] = ''
             row['hkia_matched'] = True
+            if i in used:
+                if is_primary and not preferred[i]:
+                    result[used[i]] = row
+                    preferred[i] = True
+                continue
+            used[i] = len(result)
+            preferred[i] = is_primary
         result.append(row)
     result.extend(airport_status(row) for i, row in enumerate(hk_rows) if i not in used)
     return sorted(result, key=lambda r: (r.get('date', ''), r.get('plan', ''), r.get('flight', '')))

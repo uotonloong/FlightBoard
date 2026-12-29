@@ -173,8 +173,7 @@ body{
 body[data-airport="HKG"]{
   --cols:.86fr var(--logo-width) .98fr 1.52fr .82fr .65fr 1.08fr
 }
-body[data-airport="HKG"] #arr .status,
-body[data-airport="HKG"] #arr-head>span:last-child{grid-column:6 / -1}
+/* Arrival belt occupies the same sixth column as the departure gate. */
 body[data-airport="HKG"] .line .status,
 body[data-airport="HKG"] .head>span:last-child{text-align:right}
 .line .gate,.head>span:nth-child(6){text-align:center}
@@ -325,7 +324,7 @@ body[data-airport="HKG"] .head>span:last-child{text-align:right}
 .page-controls button:hover,.page-controls button:focus-visible{opacity:1;border-color:currentColor}
 .page-controls button:disabled{opacity:.2;cursor:default}
 h2 .page-indicator{margin-left:0}
-</style><style>body:not(.web-unlocked)>:not(#web-key-gate):not(script):not(style){visibility:hidden!important}#web-key-gate{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;background:#091321;color:#e9f2ff;font:16px system-ui,sans-serif;visibility:visible}#web-key-gate form{width:min(420px,90vw);padding:24px;box-sizing:border-box;background:#12243a;border:1px solid #315373;border-radius:12px}#web-key-gate input,#web-key-gate button{box-sizing:border-box;width:100%;padding:12px;margin-top:12px;font:inherit}#web-key-gate button{cursor:pointer;background:#16a6ec;color:#06121d;border:0;border-radius:5px}#web-snapshot-skip{background:#203c56!important;color:#e7f2ff!important;border:1px solid #456581!important}body[data-web-board-mode=snapshot] #nav button:disabled{opacity:.38;cursor:not-allowed}#web-key-gate p{line-height:1.5}#web-key-gate [role=alert]{color:#ffb2ad}</style><link rel="stylesheet" href="./web-fonts.css"><script src="./airport-weather.js?v=1"></script><script src="./web-board.js?v=weather-1"></script><style>
+</style><style>body:not(.web-unlocked)>:not(#web-key-gate):not(script):not(style){visibility:hidden!important}#web-key-gate{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;background:#091321;color:#e9f2ff;font:16px system-ui,sans-serif;visibility:visible}#web-key-gate form{width:min(420px,90vw);padding:24px;box-sizing:border-box;background:#12243a;border:1px solid #315373;border-radius:12px}#web-key-gate input,#web-key-gate button{box-sizing:border-box;width:100%;padding:12px;margin-top:12px;font:inherit}#web-key-gate button{cursor:pointer;background:#16a6ec;color:#06121d;border:0;border-radius:5px}#web-snapshot-skip{background:#203c56!important;color:#e7f2ff!important;border:1px solid #456581!important}body[data-web-board-mode=snapshot] #nav button:disabled{opacity:.38;cursor:not-allowed}#web-key-gate p{line-height:1.5}#web-key-gate [role=alert]{color:#ffb2ad}</style><link rel="stylesheet" href="./web-fonts.css"><script src="./airport-weather.js?v=1"></script><script src="./web-board.js?v=codeshare-belt-261229"></script><style>
 #weather:not([hidden]){display:block;margin-top:3px;font-family:var(--ui-font);font-size:clamp(10px,1vw,16px);font-weight:500;line-height:1.25;color:var(--muted);max-width:100%;overflow-wrap:anywhere}
 @media (orientation:landscape){#weather:not([hidden]){font-size:clamp(10px,.85vw,15px)}}
 </style>
@@ -587,14 +586,15 @@ function flightTimeDisplay(r,direction){
     estimated&&estimated.label!==shown?.label?{kind:'est',time:estimated.label}:null;
   return {label:shown?.label||'—',color,note};
 }
-function lineFor(r,language=lang,direction=''){const line=node('div','','line');line.lang=L[language].lang;if(!r){for(let j=0;j<(code==='HKG'&&direction==='dep'?7:6);j++)line.append(node('div',''));return line}const clock=flightTimeDisplay(r,direction);const t=node('div',clock.label,'time time-'+clock.color);const codes=Array.isArray(r.codes)&&r.codes.length?r.codes:[r.code].filter(Boolean);const routeNames=codes.length>1?(landscapeMedia.matches?codes.map(c=>airportName(c,language,r.date)||c):routeCityNames(codes,language,r.date)):null;const place=routeNames?joinPlaces(routeNames,language):placeFor(r,language);const dest=node('div',place,'place');dest.title=codes.length>1?place+' · '+codes.join(' / '):(r.place_en||place);if(routeNames)dest.classList.add('multi-city');if(codes.length&&(!routeNames||landscapeMedia.matches))dest.append(node('small',codes.join(' / ')));const [text,cl]=statusOf(r.status,language),terminal=node('div',direction==='arr'&&code==='HKG'?(r.hall||'—'):(r.terminal||'—'),'terminal'+(!(direction==='arr'&&code==='HKG'?r.hall:r.terminal)?' missing':''));if(direction==='arr'&&code==='HKG'&&r.hall)terminal.title=['接机大厅 ','接機大堂 ','Arrivals hall '][language]+r.hall;const st=node('div',text,'status '+cl);st.title=r.status||text;if(clock.note&&!text.includes(clock.note.time))st.append(node('small',L[language][clock.note.kind]+' '+clock.note.time));const num=node('div',r.flight||'—','num');if(r.aliases?.length)num.title=r.aliases.join(' / ');line.append(t,logoCell(r.flight),num,dest,terminal);
-  if(code==='HKG'&&direction==='dep'){
-    const gate=node('div',r.gate||'—','gate'+(r.gate?'':' missing'));
-    if(r.gate)gate.title=['登机口 ','閘口 ','Gate '][language]+r.gate;
+function lineFor(r,language=lang,direction=''){const line=node('div','','line');line.lang=L[language].lang;if(!r){for(let j=0;j<(code==='HKG'?7:6);j++)line.append(node('div',''));return line}const clock=flightTimeDisplay(r,direction);const t=node('div',clock.label,'time time-'+clock.color);const codes=Array.isArray(r.codes)&&r.codes.length?r.codes:[r.code].filter(Boolean);const routeNames=codes.length>1?(landscapeMedia.matches?codes.map(c=>airportName(c,language,r.date)||c):routeCityNames(codes,language,r.date)):null;const place=routeNames?joinPlaces(routeNames,language):placeFor(r,language);const dest=node('div',place,'place');dest.title=codes.length>1?place+' · '+codes.join(' / '):(r.place_en||place);if(routeNames)dest.classList.add('multi-city');if(codes.length&&(!routeNames||landscapeMedia.matches))dest.append(node('small',codes.join(' / ')));const [text,cl]=statusOf(r.status,language),terminal=node('div',direction==='arr'&&code==='HKG'?(r.hall||'—'):(r.terminal||'—'),'terminal'+(!(direction==='arr'&&code==='HKG'?r.hall:r.terminal)?' missing':''));if(direction==='arr'&&code==='HKG'&&r.hall)terminal.title=['接机大厅 ','接機大堂 ','Arrivals hall '][language]+r.hall;const st=node('div',text,'status '+cl);st.title=r.status||text;if(clock.note&&!text.includes(clock.note.time))st.append(node('small',L[language][clock.note.kind]+' '+clock.note.time));const aliases=codeshareNumbers(r), fid=aliases[0]||r.flight||'—';const num=node('div',fid,'num');line.dataset.displayFlight=fid;if(aliases.length>1)num.title=aliases.join(' / ');line.append(t,logoCell(fid),num,dest,terminal);
+  if(code==='HKG'){
+    const arrival=direction==='arr',value=arrival?r.belt:r.gate;
+    const gate=node('div',value||'—','gate'+(value?'':' missing'));
+    if(value)gate.title=(arrival?['行李带 ','行李帶 ','Belt ']:['登机口 ','閘口 ','Gate '])[language]+value;
     line.append(gate);
   }
   line.append(st);for(const cell of line.children)prepareScroll(cell);styleDestination(dest,codes,language,r.date);return line}
-function signature(r){return r?JSON.stringify([r.flight,r.code,r.codes,r.date,r.plan,r.actual,r.estimated,r.terminal,r.hall,r.gate,r.status,r.place,r.place_en,(r.codes||[r.code]).map(c=>airportName(c,lang,r.date))]):''}
+function signature(r){return r?JSON.stringify([r.flight,r.aliases,r.code,r.codes,r.date,r.plan,r.actual,r.estimated,r.terminal,r.hall,r.gate,r.belt,r.status,r.place,r.place_en,(r.codes||[r.code]).map(c=>airportName(c,lang,r.date))]):''}
 // Slow mechanical sweep: one rigid 90-degree rotation per changed row.
 const TURN_MS=1240, ROW_STEP_MS=180, MAX_SWEEP_DELAY_MS=2800;
 let sweepGeneration=0,activeTurns=0,holdTimer=0,pendingData=null,hasSnapshot=false;
@@ -603,7 +603,7 @@ const displayedLang={dep:lang,arr:lang};
 const frames={dep:null,arr:null};
 const boardCapacity={dep:1,arr:1};
 function clearSweep(){
-  clearTimeout(holdTimer);holdTimer=0;sweepGeneration++;activeTurns=0;
+  clearTimeout(holdTimer);holdTimer=0;sweepGeneration++;activeTurns=0;stopAliasCycle();
 }
 // The next automatic display change is timed from the actual last row completion,
 // not from a fixed wall-clock interval or the first row's start.
@@ -663,14 +663,71 @@ function nextPageHasDifferentFlights(){
     return previous.length!==next.length||next.some((r,i)=>identity(r)!==identity(previous[i]));
   });
 }
+
+// Codeshares follow the official physical row; the logo and flight number fade as one.
+let aliasCycleActive=false, aliasGeneration=0, aliasHoldMs=STABLE_MS;
+const aliasTimers=new Set(), aliasAnimations=new Set();
+function codeshareNumbers(r){
+  const normalize=x=>String(x||'').toUpperCase().replace(/\s|-/g,'');
+  return [...new Set([r?.flight,...(Array.isArray(r?.aliases)?r.aliases:[])].map(normalize).filter(x=>/^[A-Z0-9]{2,9}$/.test(x)))];
+}
+function stopAliasCycle(){
+  aliasCycleActive=false;aliasGeneration++;aliasHoldMs=STABLE_MS;
+  for(const timer of aliasTimers)clearTimeout(timer);aliasTimers.clear();
+  for(const a of aliasAnimations)a.cancel();aliasAnimations.clear();
+}
+function aliasLater(fn,ms){const id=setTimeout(()=>{aliasTimers.delete(id);fn()},ms);aliasTimers.add(id)}
+function putAlias(line,flight){
+  const num=line.querySelector(':scope > .num'),oldLogo=line.querySelector(':scope > .airline-logo');
+  if(!num||!oldLogo)return [];
+  const logo=logoCell(flight);oldLogo.replaceWith(logo);
+  const text=num.querySelector('.scroll-text');if(text)text.textContent=flight;else{num.textContent=flight;prepareScroll(num)}
+  line.dataset.displayFlight=flight;queueScroll();return [logo,num];
+}
+function aliasFade(line,flight,fade,generation){
+  if(generation!==aliasGeneration||!line.isConnected||line.dataset.displayFlight===flight)return;
+  const cells=[line.querySelector(':scope > .airline-logo'),line.querySelector(':scope > .num')].filter(Boolean);
+  if(!cells.length)return;
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduced||!cells[0].animate){putAlias(line,flight);return}
+  const outgoing=cells.map(e=>e.animate([{opacity:1},{opacity:0}],{duration:fade,easing:'ease-in-out',fill:'both'}));
+  outgoing.forEach(a=>aliasAnimations.add(a));
+  aliasLater(()=>{
+    if(generation!==aliasGeneration||!line.isConnected)return;
+    outgoing.forEach(a=>{a.cancel();aliasAnimations.delete(a)});
+    const incoming=putAlias(line,flight).map(e=>e.animate([{opacity:0},{opacity:1}],{duration:fade,easing:'ease-in-out',fill:'both'}));
+    incoming.forEach(a=>aliasAnimations.add(a));
+    aliasLater(()=>incoming.forEach(a=>{a.cancel();aliasAnimations.delete(a)}),fade+30);
+  },fade);
+}
+function beginAliasCycle(){
+  stopAliasCycle();aliasCycleActive=true;const generation=aliasGeneration;
+  const boards=landscapeMedia.matches?[landscapeBoard]:['dep','arr'];
+  const visible=boards.flatMap(k=>[...$(k).querySelectorAll('.slot > .line')].map(line=>({line,aliases:codeshareNumbers(line.parentElement._row)})));
+  const maxAliases=Math.max(1,...visible.map(x=>x.aliases.length));
+  aliasHoldMs=Math.max(STABLE_MS,Math.ceil((maxAliases*1100-2*TEXT_FADE_MS*(L.length-1))/L.length));
+  // The page remains stable through all three language holds; use the entire window.
+  const duration=aliasHoldMs*L.length+2*TEXT_FADE_MS*(L.length-1)-200;
+  for(const {line,aliases} of visible){
+    if(!aliases.length)continue;
+    if(line.dataset.displayFlight!==aliases[0])putAlias(line,aliases[0]);
+    if(aliases.length<2)continue;
+    aliases.forEach(warmLogo);
+    const step=duration/aliases.length,fade=Math.max(80,Math.min(250,step*.18));
+    for(let i=1;i<aliases.length;i++)aliasLater(()=>aliasFade(line,aliases[i],fade,generation),Math.round(i*step));
+  }
+}
+
 function scheduleNext(){
   clearTimeout(holdTimer);
+  if(lang===0&&!aliasCycleActive)beginAliasCycle();
   const generation=sweepGeneration;
   holdTimer=setTimeout(()=>{
     holdTimer=0;
     if(generation!==sweepGeneration||activeTurns!==0)return;
     const nextLang=(lang+1)%L.length;
     if(nextLang===0){
+      stopAliasCycle();
       // Only after English has completed its full hold may the next page begin.
       // Network results arriving in the middle of a language cycle stay staged.
       const hadFlights=['dep','arr'].some(k=>Array.isArray(data[k]?.rows)&&data[k].rows.length>0);
@@ -685,7 +742,7 @@ function scheduleNext(){
     }
     const turnPage=nextLang===0&&nextPageHasDifferentFlights();
     transitionMainLanguage(nextLang,turnPage);
-  },STABLE_MS);
+  },aliasHoldMs);
 }
 function face(cl,line){const f=node('div','','cube-face '+cl);f.append(line);return f}
 function slotFor(r,old,idx,animate,step,oldLang,newLang,direction){
@@ -877,7 +934,7 @@ function translate(){
       ? (k==='arr'?['接机大厅','接機大堂','Arrivals hall']:['航站楼','航站樓','Terminal'])[lang]
       : short[4];
     const labels=[short[0],'',short[1],k==='dep'?short[2]:short[3],terminal];
-    if(code==='HKG'&&k==='dep')labels.push(['登机口','閘口','Gate'][lang]);
+    if(code==='HKG')labels.push(k==='dep'?['登机口','閘口','Gate'][lang]:['行李带','行李帶','Belt'][lang]);
     labels.push(short[5]);
     $(k+'-head').replaceChildren(...labels.map((t,i)=>node('span',t,i===1?'logo-head':'')));
   }
@@ -924,7 +981,7 @@ async function requestAirport(c){
     }
   }catch(e){}
 }
-async function poll(){let id=++seq,c=code;try{const r=await webBoardFetch('/api/board?airport='+encodeURIComponent(c),{cache:'no-store',headers:{'X-Board-Token':boardConnection.token}});if(!r.ok)throw Error('Local service HTTP '+r.status);const d=await r.json();if(id!==seq||code!==c)return;for(const k of ['dep','arr'])for(const row of d[k]?.rows||[])warmLogo(row.flight);if(!hasSnapshot){
+async function poll(){let id=++seq,c=code;try{const r=await webBoardFetch('/api/board?airport='+encodeURIComponent(c),{cache:'no-store',headers:{'X-Board-Token':boardConnection.token}});if(!r.ok)throw Error('Local service HTTP '+r.status);const d=await r.json();if(id!==seq||code!==c)return;for(const k of ['dep','arr'])for(const row of d[k]?.rows||[])codeshareNumbers(row).forEach(warmLogo);if(!hasSnapshot){
     hasSnapshot=true;data=d;pendingData=null;resetBoardPages();lang=0;connection='ok';translate();render(false,true)
   }else if(!['dep','arr'].some(k=>data[k]?.rows?.length)&&['dep','arr'].some(k=>d[k]?.rows?.length)){
     clearSweep();data=d;pendingData=null;resetBoardPages();lang=0;frames.dep=null;frames.arr=null;

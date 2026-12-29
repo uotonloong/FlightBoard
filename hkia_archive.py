@@ -83,7 +83,16 @@ def next_snapshot_slot(now):
     return (int(now) // 900 + 1) * 900
 
 
-def run_scheduler(on_snapshot=None):
+def run_scheduler(on_snapshot=None, initial=True):
+    # On normal login, request only the public HKIA source if recent cache is unavailable.
+    # Hot reloads explicitly skip this immediate request.
+    if initial:
+        try:
+            archive, groups = collect(max_age=120)
+            if on_snapshot: on_snapshot(load_latest())
+            print("HKIA startup snapshot ready:", groups, flush=True)
+        except Exception as exc:
+            print("HKIA startup snapshot unavailable:", type(exc).__name__, flush=True)
     due = next_snapshot_slot(time.time())
     while True:
         now = time.time()
