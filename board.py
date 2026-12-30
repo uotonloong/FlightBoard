@@ -291,6 +291,11 @@ def update(code, manual=False):
             snap=candidate
         except Exception as exc:
             errors.append('HKIA: '+type(exc).__name__)
+        # The public official snapshot is authoritative when available; the
+        # existing paid provider is an explicit manual fallback only.
+        if code=='HKG' and snap:
+            with lock: apply_hkg(snap,None if overnight() else hk_vf_base)
+            return
         # During quiet hours only the public HKIA snapshot may be used.
         if overnight():
             with lock:
@@ -418,14 +423,16 @@ CAN_PUBLIC_CACHE=DATA/'CAN-public-table.json'
 CAN_PUBLIC_ATTEMPT=DATA/'CAN-public-attempt.json'
 can_seen=0
 try:
-    can_next=float(json.loads(CAN_PUBLIC_ATTEMPT.read_text(encoding='utf8')).get('next',0))
-except (OSError,ValueError,TypeError):can_next=0
-def can_set_next(stamp):
-    global can_next
-    can_next=stamp
+    saved_can=json.loads(CAN_PUBLIC_ATTEMPT.read_text(encoding='utf8'))
+    can_next=float(saved_can.get('next',0))
+    can_backoff=str(saved_can.get('backoff','access' if can_next-time.time()>can_public.INTERVAL else ''))
+except (OSError,ValueError,TypeError):can_next=0;can_backoff=''
+def can_set_next(stamp,backoff=''):
+    global can_next,can_backoff
+    can_next=stamp;can_backoff=backoff
     tmp=CAN_PUBLIC_ATTEMPT.with_suffix('.tmp')
     try:
-        tmp.write_text(json.dumps({'next':stamp}),encoding='utf8');tmp.replace(CAN_PUBLIC_ATTEMPT)
+        tmp.write_text(json.dumps({'next':stamp,'backoff':backoff}),encoding='utf8');tmp.replace(CAN_PUBLIC_ATTEMPT)
     except OSError:pass
 
 def can_has_usable_base():
@@ -441,23 +448,50 @@ def can_has_usable_base():
             except (KeyError,ValueError,TypeError):continue
     return False
 
+def network_online():
+    try:
+        import pythoncom, win32com.client
+        pythoncom.CoInitialize()
+        try:
+            manager=win32com.client.Dispatch('{DCB00C01-570F-4A9B-8D69-199FDBA5723B}')
+            return bool(manager.IsConnectedToInternet)
+        finally: pythoncom.CoUninitialize()
+    except Exception:
+        # WinInet fallback for machines without pywin32.
+        try:
+            import ctypes
+            flags=ctypes.c_ulong()
+            return bool(ctypes.windll.wininet.InternetGetConnectedState(ctypes.byref(flags),0))
+        except Exception: return None
+
+
 def update_can_public(allow_paid_fallback=False):
     try:
         can_public.capture(ROOT,CAN_PUBLIC_CACHE)
     except Exception:
-        # Respect failures and rate limits. No retries for one hour.
+        # Network loss is distinguishable from a website/access failure.
+        # Keep a one-hour backoff on access failures; only a true offline backoff
+        # may be lifted when Windows confirms Internet recovery.
+        failure='network' if network_online() is False else 'access'
         with lock:
-            can_set_next(time.time()+3600)
+            can_set_next(time.time()+3600,failure)
             allow_paid=allow_paid_fallback and not can_public.read_cache(CAN_PUBLIC_CACHE) and not can_has_usable_base()
         if allow_paid and not overnight():
             update('CAN',manual=True)
     finally:
         with lock: running.discard('CAN')
 
-def queue_can_public(allow_paid_fallback=False):
+def queue_can_public(allow_paid_fallback=False,reconnect=False):
     with lock:
         now=time.time()
-        if 'CAN' in running or now<can_next:return False
+        if 'CAN' in running:return False
+        if network_online() is False:return False
+        # Reconnect may bypass only ordinary polling delay or offline backoff.
+        # A blocked source remains blocked, and a just-fetched snapshot is reused.
+        if now<can_next and (not reconnect or can_backoff=='access'):return False
+        if reconnect:
+            latest=can_public.read_cache(CAN_PUBLIC_CACHE)
+            if latest and now-float(latest.get('fetched_at',0))<60:return False
         can_set_next(now+can_public.INTERVAL)
         running.add('CAN')
         threading.Thread(target=update_can_public,args=(allow_paid_fallback,),daemon=True).start()
@@ -468,6 +502,46 @@ def can_scheduler():
         with lock: active=time.time()-can_seen<90
         if active:queue_can_public(False)
         time.sleep(10)
+
+def update_hkg_public():
+    try:
+        collect_hkia(max_age=60)
+        snap=load_latest()
+        with lock:
+            if snap and hkia_is_recent(snap):
+                apply_hkg(snap,None if overnight() else hk_vf_base)
+                save_board_state('HKG')
+    except Exception as exc:
+        print('HKIA public refresh failed:',type(exc).__name__,flush=True)
+    finally:
+        with lock:running.discard('HKG')
+
+def queue_hkg_public():
+    with lock:
+        if 'HKG' in running or network_online() is False:return False
+        running.add('HKG')
+        threading.Thread(target=update_hkg_public,daemon=True).start()
+        return True
+
+def reconnect_scheduler(initial=True):
+    # Poll Windows NLM locally (no HTTP probe). A stable online edge triggers one
+    # public refresh per airport even while its page is not being displayed.
+    was=None if initial else network_online()
+    pending=False; last=0
+    while True:
+        online=network_online()
+        if online is False:
+            was=False;pending=False
+        elif online is True:
+            if was is not True:pending=True
+            if pending and time.time()-last>=15:
+                queue_hkg_public()
+                queue_can_public(False,reconnect=True)
+                print('Internet online: queued public HKIA/CAN refresh (subject to valid cooldown)',flush=True)
+                pending=False;last=time.time()
+            was=True
+        time.sleep(10)
+
 
 def queue_refresh(code, automatic=False, can_paid_fallback=False):
     if code=='CAN':return queue_can_public(can_paid_fallback)
@@ -496,7 +570,10 @@ def queue_refresh(code, automatic=False, can_paid_fallback=False):
             return False
         state[code]['attempted']=now
         running.add(code)
-        threading.Thread(target=update,args=(code,not automatic),daemon=True).start()
+        if automatic and code=='HKG':
+            threading.Thread(target=update_hkg_public,daemon=True).start()
+        else:
+            threading.Thread(target=update,args=(code,not automatic),daemon=True).start()
         return True
 
 def scheduler():
@@ -585,6 +662,7 @@ server=ThreadingHTTPServer(('127.0.0.1',8380),Handler)
 save_schedule()
 threading.Thread(target=scheduler,daemon=True).start()
 threading.Thread(target=can_scheduler,daemon=True).start()
+threading.Thread(target=reconnect_scheduler,args=(not args.skip_initial_hkia,),daemon=True).start()
 threading.Thread(target=hkia_scheduler,args=(publish_hkia_snapshot,not args.skip_initial_hkia),daemon=True).start()
 airport_watch.start()
 publish_hkia_snapshot(load_latest(), force=True) if hkia_is_recent(load_latest()) else None

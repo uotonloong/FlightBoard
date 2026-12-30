@@ -37,4 +37,13 @@ class TestCanIata(unittest.TestCase):
         o=official("成都 /合肥","AB123")
         self.assertEqual(o[0]["route_resolved"],["","HFE"])
         self.assertEqual(c.merge([provider("AB123","TFU")],o)[0]["codes"],["TFU","HFE"])
+    def test_source_aliases(self):
+        for text,code in [('哥达基纳巴卢','BKI'),('达克茂','KTI'),('安阳','HQQ'),('/哈尔滨','HRB')]:
+            self.assertEqual(official(text,'AB123')[0]['codes'],[code])
+    def test_dated_evidence_and_conflict(self):
+        evidence=c.route_evidence()
+        self.assertEqual(c.verified_options('2026-12-30','dep','21:00',['ZH9445'],[['CTU','TFU']],DB,evidence),[['TFU']])
+        self.assertEqual(c.verified_options('2026-12-31','dep','21:00',['ZH9445'],[['CTU','TFU']],DB,evidence),[['CTU','TFU']])
+        self.assertEqual(c.verified_options('2026-12-30','arr','21:00',['ZH9445'],[['CTU','TFU']],DB,evidence),[['CTU','TFU']])
+        self.assertEqual(c.verified_options('2026-12-30','dep','21:00',['ZH9445'],[['CTU']],DB,evidence),[['CTU']])
 if __name__=="__main__":unittest.main()

@@ -1,0 +1,222 @@
+[
+  {
+    "date": "2026-12-30",
+    "direction": "dep",
+    "plan": "19:30",
+    "flight": "CA4320",
+    "codes": [
+      "TFU"
+    ],
+    "source": "https://sg.trip.com/flights/status-ca4320/"
+  },
+  {
+    "date": "2026-12-30",
+    "direction": "dep",
+    "plan": "19:40",
+    "flight": "3U8736",
+    "codes": [
+      "CTU"
+    ],
+    "source": "https://aviability.com/zh-hans/flight/3u8736-sichuan-airlines"
+  },
+  {
+    "date": "2026-12-30",
+    "direction": "dep",
+    "plan": "20:00",
+    "flight": "KR936",
+    "codes": [
+      "KTI"
+    ],
+    "source": "https://us.trip.com/flights/status-kr936/"
+  },
+  {
+    "date": "2026-12-30",
+    "direction": "dep",
+    "plan": "20:25",
+    "flight": "TG679",
+    "codes": [
+      "BKK"
+    ],
+    "source": "https://ca.trip.com/flights/status-tg679/"
+  },
+  {
+    "date": "2026-12-30",
+    "direction": "dep",
+    "plan": "20:30",
+    "flight": "CA4304",
+    "codes": [
+      "CTU"
+    ],
+    "source": "https://ca.trip.com/flights/status-ca4304/"
+  },
+  {
+    "date": "2026-12-30",
+    "direction": "dep",
+    "plan": "20:30",
+    "flight": "CZ361",
+    "codes": [
+      "BKK"
+    ],
+    "source": "https://uk.trip.com/flights/status-cz361/"
+  },
+  {
+    "date": "2026-12-30",
+    "direction": "dep",
+    "plan": "20:30",
+    "flight": "CZ3413",
+    "codes": [
+      "CTU"
+    ],
+    "source": "https://www.flightstats.com/v2/flight-tracker/CZ/3413"
+  },
+  {
+    "date": "2026-12-30",
+    "direction": "dep",
+    "plan": "20:55",
+    "flight": "CZ8483",
+    "codes": [
+      "BKI"
+    ],
+    "source": "https://www.trip.com/flights/status-cz8483/"
+  },
+  {
+    "date": "2026-12-30",
+    "direction": "dep",
+    "plan": "20:55",
+    "flight": "CZ8071",
+    "codes": [
+      "KUL"
+    ],
+    "source": "https://ae.trip.com/flights/status-cz8071/"
+  },
+  {
+    "date": "2026-12-30",
+    "direction": "dep",
+    "plan": "21:00",
+    "flight": "ZH9445",
+    "codes": [
+      "TFU"
+    ],
+    "source": "https://hk.trip.com/flights/status-zh9445/"
+  },
+  {
+    "date": "2026-12-30",
+    "direction": "arr",
+    "plan": "19:05",
+    "flight": "CZ8250",
+    "codes": [
+      "HQQ"
+    ],
+    "source": "https://www.flight.info/CZ8250"
+  },
+  {
+    "date": "2026-12-30",
+    "direction": "arr",
+    "plan": "19:05",
+    "flight": "TG678",
+    "codes": [
+      "BKK"
+    ],
+    "source": "https://www.trip.com/flights/status-tg678/"
+  },
+  {
+    "date": "2026-12-30",
+    "direction": "arr",
+    "plan": "19:10",
+    "flight": "CZ390",
+    "codes": [
+      "KIX"
+    ],
+    "source": "https://in.trip.com/flights/status-cz390/"
+  },
+  {
+    "date": "2026-12-30",
+    "direction": "arr",
+    "plan": "19:15",
+    "flight": "CZ3062",
+    "codes": [
+      "ICN"
+    ],
+    "source": "https://pk.trip.com/flights/status-cz3062/"
+  },
+  {
+    "date": "2026-12-30",
+    "direction": "arr",
+    "plan": "19:30",
+    "flight": "CZ3038",
+    "codes": [
+      "CGK"
+    ],
+    "source": "https://ca.trip.com/flights/status-cz3038/"
+  },
+  {
+    "date": "2026-12-30",
+    "direction": "arr",
+    "plan": "19:55",
+    "flight": "CZ3048",
+    "codes": [
+      "KUL"
+    ],
+    "source": "https://www.trip.com/flights/status-cz3048/"
+  },
+  {
+    "date": "2026-12-30",
+    "direction": "arr",
+    "plan": "19:55",
+    "flight": "CZ3472",
+    "codes": [
+      "CTU"
+    ],
+    "source": "https://www.trip.com/flights/status-cz3472/"
+  },
+  {
+    "date": "2026-12-30",
+    "direction": "arr",
+    "plan": "20:00",
+    "flight": "CZ6060",
+    "codes": [
+      "KTI"
+    ],
+    "source": "https://www.trip.com/flights/status-cz6060/"
+  },
+  {
+    "date": "2026-12-30",
+    "direction": "arr",
+    "plan": "20:15",
+    "flight": "CZ3082",
+    "codes": [
+      "BKK"
+    ],
+    "source": "https://ae.trip.com/flights/status-cz3082/"
+  },
+  {
+    "date": "2026-12-30",
+    "direction": "arr",
+    "plan": "20:20",
+    "flight": "AK116",
+    "codes": [
+      "KUL"
+    ],
+    "source": "https://www.trip.com/flights/status-ak116/"
+  },
+  {
+    "date": "2026-12-30",
+    "direction": "arr",
+    "plan": "20:30",
+    "flight": "HU7252",
+    "codes": [
+      "TFU"
+    ],
+    "source": "https://www.flight.info/HU7252"
+  },
+  {
+    "date": "2026-12-30",
+    "direction": "arr",
+    "plan": "20:30",
+    "flight": "3U8737",
+    "codes": [
+      "CTU"
+    ],
+    "source": "https://www.flightera.net/en/flight_details/Sichuan%2BAirlines-Chengdu-Guangzhou/3U8737/ZUUU/2026-12-30"
+  }
+]

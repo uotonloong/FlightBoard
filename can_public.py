@@ -57,7 +57,10 @@ def name_index(db):
     # Exact explicit airport labels remain authoritative.
     exact={'成都双流':'CTU','成都雙流':'CTU','成都天府':'TFU','北京首都':'PEK',
       '上海虹桥':'SHA','上海虹橋':'SHA','上海浦东':'PVG','上海浦東':'PVG','北京大兴':'PKX',
-      '北京大興':'PKX','湛江吴川':'ZHA','湛江吳川':'ZHA','琼海博鳌':'BAR','瓊海博鰲':'BAR'}
+      '北京大興':'PKX','湛江吴川':'ZHA','湛江吳川':'ZHA','琼海博鳌':'BAR','瓊海博鰲':'BAR',
+      '哥达基纳巴卢':'BKI','哥達基納巴盧':'BKI','哥打基纳巴卢':'BKI','哥打基納巴盧':'BKI','亚庇':'BKI','亞庇':'BKI',
+      '达克茂':'KTI','達克茂':'KTI','金边德崇':'KTI','金邊德崇':'KTI','德崇':'KTI',
+      '安阳':'HQQ','安陽':'HQQ','安阳红旗渠':'HQQ','安陽紅旗渠':'HQQ'}
     for name,code in exact.items():idx[name]={code}
     return idx
 
@@ -89,8 +92,24 @@ def set_route(row,opts,provider_codes=()):
     row['airport_code_pending']=not bool(row['codes'])
     return row
 
+def route_evidence():
+    try:
+        value=json.loads((Path(__file__).with_name('can_route_evidence.json')).read_text(encoding='utf8'))
+        return value if isinstance(value,list) else []
+    except (OSError,ValueError): return []
+
+def verified_options(date,direction,plan,flights,opts,db,evidence):
+    # Dated source references only; never turn an ambiguous city into a permanent default.
+    matches={tuple(x.get('codes') or ()) for x in evidence
+        if x.get('date')==date and x.get('direction')==direction and minute(x.get('plan'))==minute(plan)
+        and key(x.get('flight')) in flights and x.get('source')}
+    if len(matches)!=1:return opts
+    codes=next(iter(matches))
+    if len(codes)!=len(opts) or any(c not in db or (o and c not in o) for c,o in zip(codes,opts)):return opts
+    return [[c] for c in codes]
+
 def normalize(raw,dir,db,now):
-    idx=name_index(db); out=[]; seen=set()
+    idx=name_index(db); out=[]; seen=set(); evidence=route_evidence()
     for entry in raw.get('rows',[]):
         try:
             date=entry['date']; c=entry['cells']; plan=c[0]; place=c[1].strip()
@@ -101,8 +120,9 @@ def normalize(raw,dir,db,now):
             sig=(date,plan,tuple(n),place)
             if sig in seen:continue
             seen.add(sig)
-            parts=re.split(r'\s*[/／]\s*',place)
+            parts=[part.strip() for part in re.split(r'\s*[/／]\s*',place) if part.strip()] or [place]
             opts=[candidates(part,idx,db) for part in parts]
+            opts=verified_options(date,dir,plan,n,opts,db,evidence)
             r={'flight':n[0],'aliases':n,'date':date,'plan':plan,'place':place,
               'route_parts':parts,'route_candidates':opts, 'place_en':'',
               'terminal':c[3], 'status':STATUS.get(c[6],c[6]),'actual':'','estimated':'',
