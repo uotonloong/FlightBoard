@@ -22,6 +22,8 @@ import airport_watch
 import route_audit
 import can_public
 from airport_weather import normalize_weather
+import hko_weather
+import gz_weather
 KEY=get_key()
 TOKEN_FILE=CREDENTIAL_DATA/'board_token.txt'
 
@@ -226,6 +228,8 @@ def overnight():
 
 
 def publish_hkia_snapshot(snap, force=False):
+    # Both airport and weather reports are public official data.
+    queue_hko_weather()
     # Publish completed snapshots without contacting any paid provider.
     try:
         if not snap or not all(hkia_rows(snap).values()): return
@@ -243,6 +247,33 @@ def publish_hkia_snapshot(snap, force=False):
 
 
 weather_running=set()
+hko_weather_attempt=0
+def update_hko_weather():
+    try:
+        weather=hko_weather.fetch()
+        with lock:
+            old=state['HKG'].get('weather') or {}
+            # A different provider's cached timestamp must not block the HKO switch.
+            if not str(old.get('source','')).startswith('HKO') or weather['observed']>=old.get('observed',0):
+                state['HKG']['weather']=weather
+                try:save_board_state('HKG')
+                except OSError:pass
+    except Exception as exc:
+        print('HKO weather unavailable:',type(exc).__name__,flush=True)
+    finally:
+        with lock:weather_running.discard('HKG')
+
+def queue_hko_weather():
+    global hko_weather_attempt
+    with lock:
+        now=time.time()
+        if 'HKG' in weather_running or now-hko_weather_attempt<60:return False
+        if network_online() is False:return False
+        hko_weather_attempt=now
+        weather_running.add('HKG')
+        threading.Thread(target=update_hko_weather,daemon=True).start()
+        return True
+
 
 def update_weather(code, key):
     try:
@@ -267,7 +298,47 @@ def update_weather(code, key):
     finally:
         with lock: weather_running.discard(code)
 
+gz_observation_attempt=0
+gz_alert_attempt=0
+def update_gz_weather(obs_due,alert_due):
+    changes={}
+    if obs_due:
+        try:changes.update(gz_weather.fetch_observation())
+        except Exception as e:print('Guangzhou station weather unavailable:',type(e).__name__,flush=True)
+    if alert_due:
+        try:changes.update(gz_weather.fetch_alerts())
+        except Exception as e:print('Guangzhou warnings unavailable:',type(e).__name__,flush=True)
+    try:
+        if changes:
+            with lock:
+                prev=state['CAN'].get('weather') or {}
+                # Retain observation and warning timestamps independently.
+                if 'observed' in changes and str(prev.get('source','')).startswith('Guangzhou Weather') and changes['observed']<prev.get('observed',0):
+                    for k in ('observed','wind_direction','wind_speed','wind_unit','temperature','rain_1h','precipitation','has_forecast','source','station'):changes.pop(k,None)
+                if 'alert_observed' in changes and changes['alert_observed']<prev.get('alert_observed',0):
+                    for k in ('alerts','alert_observed','alert_source'):changes.pop(k,None)
+                state['CAN']['weather']={**prev,**changes}
+                save_board_state('CAN')
+    finally:
+        with lock:weather_running.discard('CAN')
+
+def queue_gz_weather(force=False):
+    global gz_observation_attempt,gz_alert_attempt
+    with lock:
+        now=time.time()
+        if 'CAN' in weather_running or network_online() is False:return False
+        obs_due=now-gz_observation_attempt>=(60 if force else 300)
+        alert_due=now-gz_alert_attempt>=60
+        if not (obs_due or alert_due):return False
+        if obs_due:gz_observation_attempt=now
+        if alert_due:gz_alert_attempt=now
+        weather_running.add('CAN')
+        threading.Thread(target=update_gz_weather,args=(obs_due,alert_due),daemon=True).start()
+        return True
+
 def queue_weather(code, key):
+    if code=='HKG':return queue_hko_weather()
+    if code=='CAN':return queue_gz_weather()
     if overnight(): return
     with lock:
         if code in weather_running: return
@@ -275,6 +346,7 @@ def queue_weather(code, key):
     threading.Thread(target=update_weather,args=(code,key),daemon=True).start()
 
 def update(code, manual=False):
+    if code=='HKG':queue_hko_weather()
     import hashlib
     errors=[]
     sources=[('VariFlight 1',get_key,fetch_variflight),
@@ -500,10 +572,13 @@ def queue_can_public(allow_paid_fallback=False,reconnect=False):
 def can_scheduler():
     while True:
         with lock: active=time.time()-can_seen<90
-        if active:queue_can_public(False)
+        if active:
+            queue_can_public(False)
+            queue_gz_weather()
         time.sleep(10)
 
 def update_hkg_public():
+    queue_hko_weather()
     try:
         collect_hkia(max_age=60)
         snap=load_latest()
@@ -537,6 +612,7 @@ def reconnect_scheduler(initial=True):
             if pending and time.time()-last>=15:
                 queue_hkg_public()
                 queue_can_public(False,reconnect=True)
+                queue_gz_weather(force=True)
                 print('Internet online: queued public HKIA/CAN refresh (subject to valid cooldown)',flush=True)
                 pending=False;last=time.time()
             was=True
@@ -544,7 +620,9 @@ def reconnect_scheduler(initial=True):
 
 
 def queue_refresh(code, automatic=False, can_paid_fallback=False):
-    if code=='CAN':return queue_can_public(can_paid_fallback)
+    if code=='CAN':
+        queue_gz_weather(force=True)
+        return queue_can_public(can_paid_fallback)
 
     with lock:
         now=time.time()

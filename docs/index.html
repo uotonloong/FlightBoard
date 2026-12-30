@@ -925,6 +925,7 @@ function weatherLabel(w, language, now=Date.now()){
     parts.push(l[0]+' '+d+' '+w.wind_speed+(w.wind_unit||''));
   }
   if(w.temperature!=null)parts.push(w.temperature+'°C');
+  if(w.station==='Huadu 59284'){parts.unshift(['花都站','花都站','Huadu station'][language]);if(w.rain_1h!=null)parts.push(['1小时雨量','1小時雨量','1h rain'][language]+' '+w.rain_1h+'mm');}
   const clockAt=t=>new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Hong_Kong',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(t*1000));
   const dayAt=t=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Hong_Kong',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(t*1000));
   const timeAt=t=>dayAt(t)===dayAt(now/1000)?clockAt(t):
@@ -933,15 +934,40 @@ function weatherLabel(w, language, now=Date.now()){
   if(p.length && now-w.observed*1000<10800000){
     parts.push(l[2]+' '+p.map(x=>(x.probability!=null?x.probability+'%':x.temporary?l[3]:l[4])+' '+timeAt(x.start)+'–'+timeAt(x.end)).join(' / '));
   }
-  parts.push(l[5]+' '+timeAt(w.observed)+(now-w.observed*1000>7200000?' ⚠':''));
+  if(String(w.source||'').startsWith('HKO'))parts.unshift('HKO');
+  parts.push(l[5]+' '+timeAt(w.observed)+(now-w.observed*1000>7200000?' · '+['数据过期','資料過期','Stale data'][language]:''));
   return parts.join(' · ');
 }
+
+function weatherFrame(w,language,now=Date.now()){
+  const label=weatherLabel(w,language,now),frames=[];
+  if(label)frames.push({text:label,color:'',title:w?.source||''});
+  if(code==='CAN' && Number.isFinite(w?.alert_observed)){
+    const updated=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Shanghai',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(w.alert_observed*1000));
+    if(now-w.alert_observed*1000>900000){
+      frames.push({text:['广州预警数据过期','廣州預警資料過期','Guangzhou warning data stale'][language]+' · '+updated,color:'#ffcf72',title:w.alert_source||''});
+    }else for(const a of w.alerts||[]){
+      const cn=a.citywide?'广州全市':(a.districts||[]).join('、');
+      const tc=a.citywide?'廣州全市':(a.districts||[]).map(x=>({'白云':'白雲','花都':'花都','荔湾':'荔灣','从化':'從化','增城':'增城','黄埔':'黃埔','天河':'天河','越秀':'越秀','海珠':'海珠','番禺':'番禺','南沙':'南沙'}[x]||x)).join('、');
+      const en=a.citywide?'Guangzhou':(a.districts||[]).map(x=>({'白云':'Baiyun','花都':'Huadu','荔湾':'Liwan','从化':'Conghua','增城':'Zengcheng','黄埔':'Huangpu','天河':'Tianhe','越秀':'Yuexiu','海珠':'Haizhu','番禺':'Panyu','南沙':'Nansha'}[x]||x)).join(', ');
+      const kindEn={'森林火险':'Forest fire risk','暴雨':'Rainstorm','台风':'Typhoon','大风':'Gale','雷雨大风':'Thunderstorm/gale','高温':'Heat','大雾':'Fog','寒冷':'Cold','冰雹':'Hail','霾':'Haze','干旱':'Drought','道路结冰':'Road icing','雷电':'Lightning','沙尘':'Dust'}[a.kind]||a.kind;
+      const kindTc={'森林火险':'森林火險','台风':'颱風','大风':'大風','雷雨大风':'雷雨大風','高温':'高溫','大雾':'大霧','干旱':'乾旱','道路结冰':'道路結冰','雷电':'雷電','沙尘':'沙塵'}[a.kind]||a.kind;
+      const colorEn={'红色':'Red','橙色':'Orange','黄色':'Yellow','蓝色':'Blue','白色':'White'}[a.color]||a.color;
+      const colorTc={'红色':'紅色','黄色':'黃色','蓝色':'藍色'}[a.color]||a.color;
+      const c={'红色':'#ff6868','橙色':'#ffb055','黄色':'#f4e829','蓝色':'#7bc9ff','白色':'#f3f6ff'}[a.color]||'#ffe09a';
+      const message=[cn+' '+a.kind+a.color+'预警',tc+' '+kindTc+colorTc+'預警',en+' · '+colorEn+' '+kindEn+' warning'][language];
+      frames.push({text:message+' · '+updated,color:c,title:(w.alert_source||'广州天气')+' · '+(a.districts||[]).join('、')});
+    }
+  }
+  return frames.length?frames[Math.floor(now/5000)%frames.length]:{text:'',color:'',title:''};
+}
+
 function clock(){
   const d=new Date();
   setDigitalTime($('clock'),d.toLocaleTimeString('en-GB',{timeZone:'Asia/Hong_Kong',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}));
   $('date').textContent=formatBoardDate(d,lang);
-  const weather=$('weather'), label=weatherLabel(data?.weather,lang);
-  weather.hidden=!label;weather.textContent=label;weather.title=label?'VariFlight METAR / TAF':'';
+  const weather=$('weather'), frame=weatherFrame(data?.weather,lang);
+  weather.hidden=!frame.text;weather.textContent=frame.text;weather.title=frame.title;weather.style.color=frame.color||'';
 }
 const shortHeads=[
   ['时间','航班','目的地','出发地','航站','状态'],
