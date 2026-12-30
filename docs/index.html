@@ -682,6 +682,7 @@ function nextPageHasDifferentFlights(){
 }
 
 // Codeshares follow the official physical row; the logo and flight number fade as one.
+let wallpaperPaused=false;
 let aliasCycleActive=false, aliasGeneration=0, aliasHoldMs=STABLE_MS;
 const aliasTimers=new Set(), aliasAnimations=new Set();
 function codeshareNumbers(r){
@@ -707,12 +708,12 @@ function aliasFade(line,flight,fade,generation){
   if(!cells.length)return;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(reduced||!cells[0].animate){putAlias(line,flight);return}
-  const outgoing=cells.map(e=>e.animate([{opacity:1},{opacity:0}],{duration:fade,easing:'ease-in-out',fill:'both'}));
+  const outgoing=cells.map(e=>e.animate([{opacity:1},{opacity:.35}],{duration:fade,easing:'ease-in-out',fill:'both'}));
   outgoing.forEach(a=>aliasAnimations.add(a));
   aliasLater(()=>{
     if(generation!==aliasGeneration||!line.isConnected)return;
     outgoing.forEach(a=>{a.cancel();aliasAnimations.delete(a)});
-    const incoming=putAlias(line,flight).map(e=>e.animate([{opacity:0},{opacity:1}],{duration:fade,easing:'ease-in-out',fill:'both'}));
+    const incoming=putAlias(line,flight).map(e=>e.animate([{opacity:.35},{opacity:1}],{duration:fade,easing:'ease-in-out',fill:'both'}));
     incoming.forEach(a=>aliasAnimations.add(a));
     aliasLater(()=>incoming.forEach(a=>{a.cancel();aliasAnimations.delete(a)}),fade+30);
   },fade);
@@ -737,6 +738,7 @@ function beginAliasCycle(){
 
 function scheduleNext(){
   clearTimeout(holdTimer);
+  if(wallpaperPaused)return;
   if(lang===0&&!aliasCycleActive)beginAliasCycle();
   const generation=sweepGeneration;
   holdTimer=setTimeout(()=>{
@@ -1124,5 +1126,22 @@ for(const button of document.querySelectorAll('[data-board-page]')){
   button.addEventListener('click',()=>manualBoardPage(button.dataset.boardPage,Number(button.dataset.step)));
 }
 $('board-switch').addEventListener('click',switchLandscapeBoard);
+// Wallpaper Engine pauses CSS/timers independently of Web Animations. Reset
+// in-flight animations on pause and render a fresh frame immediately on resume.
+function settleWallpaperFrame(){
+  clearTextTransitions();clearSweep();
+  for(const slot of document.querySelectorAll('.slot.flipping')){
+    slot.querySelector('.cube')?.remove();slot.classList.remove('flipping');
+  }
+  clock();render(false,true);
+}
+window.wallpaperPropertyListener=window.wallpaperPropertyListener||{};
+window.wallpaperPropertyListener.setPaused=function(paused){
+  wallpaperPaused=Boolean(paused);settleWallpaperFrame();
+  if(!wallpaperPaused)poll();
+};
+document.addEventListener('visibilitychange',()=>{
+  if(!document.hidden&&!wallpaperPaused){settleWallpaperFrame();poll()}
+});
 addEventListener('resize',()=>{clearTextTransitions();fitAirportTitle();lang=0;translate();render(false,true)});choose(code);
 </script></body></html>
