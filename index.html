@@ -328,6 +328,41 @@ h2 .page-indicator{margin-left:0}
 #weather:not([hidden]){display:block;margin-top:3px;font-family:var(--ui-font);font-size:clamp(10px,1vw,16px);font-weight:500;line-height:1.25;color:var(--muted);max-width:100%;overflow-wrap:anywhere}
 @media (orientation:landscape){#weather:not([hidden]){font-size:clamp(10px,.85vw,15px)}}
 </style>
+<style>
+/* Portrait: reserve geometry independently of language, weather and font metrics. */
+@media (orientation:portrait){
+  body{
+    --p-title:clamp(48px,10.4vw,108px);
+    --p-notice:calc(clamp(10px,1.15vw,17px)*1.25);
+    --p-weather:calc(clamp(10px,1vw,16px)*1.25);
+    --p-clock:calc(clamp(30px,6.2vw,64px)*1.05);
+    --p-date:calc(clamp(11px,1.65vw,18px)*1.25);
+    --p-content:max(calc(var(--p-title) + var(--p-notice) + 3px),calc(var(--p-clock) + var(--p-date) + var(--p-weather) + 8px));
+    --p-header:calc(var(--p-content) + clamp(9px,1.4vh,21px) + 2px);
+    --p-nav:clamp(30px,5.18vw,56px);
+    --p-h2:calc(clamp(22px,3.75vw,39px)*1.14 + 16px);
+    --p-columns:clamp(27px,3.3vh,44px);
+  }
+  header{height:var(--p-header);min-height:var(--p-header);max-height:var(--p-header);flex:0 0 var(--p-header)}
+  header .airport{height:var(--p-content);min-height:0;justify-content:center;min-width:0}
+  #notice{width:100%;height:var(--p-notice);min-height:var(--p-notice);max-height:var(--p-notice);flex:none;line-height:1.25}
+  .header-tools{flex:0 0 47%;width:47%;max-width:47%;min-width:0}
+  .header-tools .clockblock{width:100%;min-width:0;max-width:100%}
+  #weather,#weather:not([hidden]){
+    display:block;height:var(--p-weather);min-height:var(--p-weather);max-height:var(--p-weather);
+    line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;overflow-wrap:normal
+  }
+  #weather[hidden]{display:block!important;visibility:hidden}
+  #nav{height:var(--p-nav);min-height:var(--p-nav);max-height:var(--p-nav);flex:0 0 var(--p-nav)}
+  #nav button{height:100%;display:grid;place-items:center;line-height:1.2;white-space:nowrap}
+  #boards>section{min-height:0;min-width:0}
+  #boards h2{height:var(--p-h2);min-height:var(--p-h2);max-height:var(--p-h2);flex:0 0 var(--p-h2);overflow:hidden}
+  #boards .head{height:var(--p-columns);min-height:var(--p-columns);max-height:var(--p-columns);flex:0 0 var(--p-columns);overflow:hidden}
+}
+@media (orientation:portrait) and (max-width:600px){
+  body{--p-clock:calc(29px*1.05);--p-h2:calc(20px*1.14 + 16px)}
+}
+</style>
 </head><body>
 <header><div class="airport"><div id="code">HKG</div><div class="airport-meta"><span id="notice"></span></div></div><button id="board-switch" type="button" aria-controls="boards"><span aria-hidden="true">⇄</span><span id="board-switch-label"></span></button><div class="header-tools"><button id="refresh-board" type="button" aria-label="Refresh flight data" title="Refresh flight data"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg></button><div class="clockblock"><div id="clock">--:--:--</div><small id="date"></small><small id="weather" hidden></small></div></div></header>
 <nav id="nav" aria-label="Airport selection"></nav>

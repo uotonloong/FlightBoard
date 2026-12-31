@@ -539,14 +539,16 @@ def network_online():
 
 def update_can_public(allow_paid_fallback=False):
     try:
-        can_public.capture(ROOT,CAN_PUBLIC_CACHE)
-    except Exception:
-        # Network loss is distinguishable from a website/access failure.
-        # Keep a one-hour backoff on access failures; only a true offline backoff
-        # may be lifted when Windows confirms Internet recovery.
-        failure='network' if network_online() is False else 'access'
+        data=can_public.capture(ROOT,CAN_PUBLIC_CACHE)
+        print('CAN public refresh OK:',len(data['dep']['rows']),len(data['arr']['rows']),flush=True)
+    except Exception as exc:
+        # Only an explicit website access restriction incurs a one-hour cooldown.
+        # Local reader faults and transport errors must not be mislabeled as bans.
+        failure=getattr(exc,'kind','transient')
+        if network_online() is False:failure='network'
+        print('CAN public refresh failed:',failure,type(exc).__name__,str(exc)[:160],flush=True)
         with lock:
-            can_set_next(time.time()+3600,failure)
+            can_set_next(time.time()+(3600 if failure=='access' else can_public.INTERVAL),failure)
             allow_paid=allow_paid_fallback and not can_public.read_cache(CAN_PUBLIC_CACHE) and not can_has_usable_base()
         if allow_paid and not overnight():
             update('CAN',manual=True)
@@ -571,8 +573,9 @@ def queue_can_public(allow_paid_fallback=False,reconnect=False):
 
 def can_scheduler():
     while True:
-        with lock: active=time.time()-can_seen<90
-        if active:
+        # Public-only refresh while online, independent of the currently shown airport.
+        # queue_can_public enforces the 15-minute interval and genuine access backoff.
+        if network_online() is True:
             queue_can_public(False)
             queue_gz_weather()
         time.sleep(10)
@@ -610,10 +613,10 @@ def reconnect_scheduler(initial=True):
         elif online is True:
             if was is not True:pending=True
             if pending and time.time()-last>=15:
-                queue_hkg_public()
-                queue_can_public(False,reconnect=True)
+                hkg_queued=queue_hkg_public()
+                can_queued=queue_can_public(False,reconnect=True)
                 queue_gz_weather(force=True)
-                print('Internet online: queued public HKIA/CAN refresh (subject to valid cooldown)',flush=True)
+                print('Internet online: HKIA queued=',hkg_queued,'CAN queued=',can_queued,'(running/fresh/cooldown may skip)',flush=True)
                 pending=False;last=time.time()
             was=True
         time.sleep(10)

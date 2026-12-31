@@ -26,7 +26,8 @@ async function readDirection(b,dir){
   };
   try{
     let response=await p.goto(base+'/flight/'+dir,{waitUntil:'domcontentloaded',timeout:25000});loads++;
-    if(!response||response.status()>=400)throw Error('Public page unavailable');
+    if(!response)throw Error('Public page unavailable');
+    if(response.status()>=400)throw Error('HTTP '+response.status());
     await p.locator('tr').nth(1).waitFor({timeout:15000});
     if(!(await capture()))throw Error('No visible flight rows');
     while(loads<maxLoads&&!complete){

@@ -191,17 +191,33 @@ def overlay(base,path,db):
         out['can_official_complete']=all(cache[d].get('complete') for d in ('dep','arr'))
         out['can_base_at']=min(base.get(d,{}).get('updated',0) for d in ('dep','arr'));out['base_source']=out.get('source','');out['source']=SOURCE+(' + '+out['base_source'] if out['base_source'] else '')
     return out
+class PublicCaptureError(RuntimeError):
+    def __init__(self,kind,message):
+        self.kind=kind;super().__init__(message)
+
 def capture(root,path,max_loads=5):
     runtime=Path.home()/'.cache/codex-runtimes/codex-primary-runtime/dependencies/node'
+    local=root/'runtime'/'node'
     bundled_node=runtime/'bin/node.exe';bundled_pw=runtime/'node_modules/playwright'
-    node=Path(os.environ.get('FLIGHTBOARD_NODE') or (str(bundled_node) if bundled_node.is_file() else shutil.which('node') or str(bundled_node)))
+    local_node=local/'bin/node.exe';local_pw=local/'node_modules/playwright'
+    node=Path(os.environ.get('FLIGHTBOARD_NODE') or (str(local_node) if local_node.is_file() else str(bundled_node) if bundled_node.is_file() else shutil.which('node') or str(bundled_node)))
     project_pw=root/'node_modules'/'playwright'
-    pw=Path(os.environ.get('FLIGHTBOARD_PLAYWRIGHT') or (str(project_pw) if project_pw.is_dir() else str(bundled_pw)))
-    if not (node.is_file() and pw.is_dir()):raise RuntimeError('Local browser reader unavailable')
+    pw=Path(os.environ.get('FLIGHTBOARD_PLAYWRIGHT') or (str(local_pw) if local_pw.is_dir() else str(project_pw) if project_pw.is_dir() else str(bundled_pw)))
+    if not (node.is_file() and pw.is_dir()):raise PublicCaptureError('runtime','Local browser reader unavailable')
     env=dict(os.environ,PLAYWRIGHT_ROOT=str(pw),CAN_MAX_LOADS=str(max_loads))
-    task=subprocess.run([str(node),str(root/'can_public_capture.cjs')],env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=120,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
-    if task.returncode:raise RuntimeError('CAN public page unavailable or access restricted')
-    j=json.loads(task.stdout.decode('utf-8'))
-    if j.get('source')!=SOURCE or not all(j.get(d,{}).get('rows') for d in ('dep','arr')):raise RuntimeError('Incomplete public table')
+    try:
+        task=subprocess.run([str(node),str(root/'can_public_capture.cjs')],env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=120,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
+    except OSError as exc:raise PublicCaptureError('runtime',type(exc).__name__) from exc
+    except subprocess.TimeoutExpired as exc:raise PublicCaptureError('transient','Browser read timed out') from exc
+    if task.returncode:
+        message=task.stderr.decode('utf8',errors='replace').strip()
+        if re.search(r'challenge|restriction|HTTP (401|403|429)',message,re.I):kind='access'
+        elif re.search(r'Executable doesn.t exist|Cannot find module|browserType.launch|browser executable',message,re.I):kind='runtime'
+        elif re.search(r'ERR_(INTERNET_DISCONNECTED|NETWORK_CHANGED|NAME_NOT_RESOLVED|CONNECTION|PROXY)',message,re.I):kind='network'
+        else:kind='transient'
+        raise PublicCaptureError(kind,message[:160] or 'Browser reader failed')
+    try:j=json.loads(task.stdout.decode('utf-8'))
+    except (UnicodeError,ValueError) as exc:raise PublicCaptureError('transient','Invalid public table response') from exc
+    if j.get('source')!=SOURCE or not all(j.get(d,{}).get('rows') for d in ('dep','arr')):raise PublicCaptureError('transient','Incomplete public table')
     tmp=path.with_suffix('.tmp');tmp.write_text(json.dumps(j,ensure_ascii=False),encoding='utf8');tmp.replace(path)
     return j
