@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,height=device-height,initial-scale=1,viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>iOS Safari Analog Clock (Auto Fit + GPS Sunrise/Sunset)</title>
+  <style>
+
+    /* SF Pro: system/local font, no font redistribution */
+    @font-face{
+      font-family: 'SFProEmbed';
+      src: local("SF Pro Display Bold"), local("SFProDisplay-Bold"), local("SF Pro Display");
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+:root{
+      --plate-bg: rgba(255,255,255,.5);
+      --dial-fill: rgba(255,255,255,.8);
+      --dial-stroke: rgba(0,0,0,.14);
+
+      --tick: rgba(0,0,0,.38);
+      --num: rgba(0,0,0,.52);
+
+      --hand-hour: rgba(0,0,0,.58);
+      --hand-min: rgba(0,0,0,.70);
+
+      --second: #FF4D2E;
+      --tz: rgba(0,0,0,.55);
+
+      --border: rgba(255,255,255,.20);
+      --shadow: rgba(0,0,0,.25);
+    }
+
+    /* iOS Safari：地址栏/工具栏会导致 100vh 失真；用 JS 写入 --vh 修正 */
+    html, body { width:100%; margin:0; background:transparent; overflow:hidden; }
+    body:not(.embedded){background:var(--scene-bg,#e7e9ef)}
+    body{ height: calc(var(--vh, 1vh) * 100); }
+
+    .wrap{
+      width:100%;
+      height: calc(var(--vh, 1vh) * 100);
+      display:grid;
+      place-items:center;
+      background:transparent;
+      padding:
+        calc(env(safe-area-inset-top) + 10px)
+        calc(env(safe-area-inset-right) + 10px)
+        calc(env(safe-area-inset-bottom) + 10px)
+        calc(env(safe-area-inset-left) + 10px);
+      box-sizing:border-box;
+    }
+
+    .clock{
+      position:relative;
+      /* JS 会根据 visualViewport 实际可视区域写入具体像素尺寸，保证竖屏不溢出 */
+      width:min(100vmin,100%);
+      height:min(100vmin,100%);
+      aspect-ratio:1/1;
+      border-radius:22%;
+      box-sizing:border-box;
+      border:2px solid var(--border);
+      box-shadow:0 10px 30px var(--shadow);
+      backdrop-filter:blur(6px);
+      -webkit-backdrop-filter:blur(6px);
+      background:var(--plate-bg);
+      display:grid;
+      place-items:center;
+      padding:0;
+    }
+
+    .clock::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      border-radius:22%;
+      pointer-events:none;
+      background: linear-gradient(135deg, rgba(255,255,255,.35), rgba(255,255,255,0) 45%),
+                  linear-gradient(315deg, rgba(0,0,0,.12), rgba(0,0,0,0) 55%);
+      mix-blend-mode: overlay;
+    }
+
+    svg{ width:88%; height:88%; display:block; }
+
+    .numbers text{
+      font-family:"SFProEmbed","SF Pro Display","SF Pro Text",-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;
+      font-weight: 700;
+      letter-spacing:-0.02em;
+      user-select:none;
+      fill:var(--num);
+      font-size:9px;
+      text-anchor:middle;
+      dominant-baseline:central;
+    }
+
+    .ticks line{ stroke:var(--tick); stroke-linecap:round; }
+    .dial{ fill:var(--dial-fill); stroke:var(--dial-stroke); stroke-width:1.4; }
+
+    /* Hands: rotate <g> groups via SVG transform attribute */
+    .handLine{ stroke-linecap:round; }
+    .hour{ stroke:var(--hand-hour); stroke-width:5.2; }
+    .minute{ stroke:var(--hand-min); stroke-width:3.2; }
+    .second{ stroke:var(--second); stroke-width:1.6; }
+
+    .capOuter{ fill:rgba(255,255,255,.25); stroke:rgba(0,0,0,.08); stroke-width:1; }
+    .capInner{ fill:rgba(0,0,0,.12); }
+
+    .tzText{
+      font-family:"SFProEmbed","SF Pro Display",-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;
+      font-weight:700;
+      font-size:4.6px;
+      letter-spacing:0.02em;
+      fill:var(--tz);
+      opacity:0.20;
+      text-anchor:middle;
+      dominant-baseline:central;
+      user-select:none;
+      pointer-events:none;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="clock">
+      <svg viewBox="0 0 100 100" role="img" aria-label="Analog Clock Face">
+        <circle class="dial" cx="50" cy="50" r="46"></circle>
+
+        <g class="ticks" id="ticks"></g>
+        <g class="numbers" id="numbers"></g>
+
+        <text id="tzText" class="tzText" x="50" y="70">GMT+0</text>
+
+        <g id="hourG" transform="rotate(0 50 50)">
+          <line class="handLine hour" x1="50" y1="50" x2="50" y2="32"></line>
+        </g>
+
+        <g id="minG" transform="rotate(0 50 50)">
+          <line class="handLine minute" x1="50" y1="50" x2="50" y2="16"></line>
+        </g>
+
+        <g id="secG" transform="rotate(0 50 50)">
+          <line class="handLine second" x1="50" y1="53" x2="50" y2="11"></line>
+        </g>
+
+        <circle class="capOuter" cx="50" cy="50" r="4.3"></circle>
+        <circle class="capInner" cx="50" cy="50" r="2.1"></circle>
+      </svg>
+    </div>
+  </div>
+
+<script>
+/* ========== 1) 竖屏/横屏自适配（iOS Safari） ========== */
+(function setupViewportSizing(){
+  const clockEl = document.querySelector('.clock');
+
+  function setVhVar(){
+    const h = (window.visualViewport && window.visualViewport.height)
+      ? window.visualViewport.height
+      : window.innerHeight;
+    document.documentElement.style.setProperty('--vh', `${h * 0.01}px`);
+  }
+
+  function setClockSize(){
+    const vv = window.visualViewport;
+    const w = vv ? vv.width : window.innerWidth;
+    const h = vv ? vv.height : window.innerHeight;
+
+    // 预留 wrap 的 padding + 安全区，避免在 iPhone Safari 竖屏下溢出
+    const size = Math.floor(Math.min(w, h) * 0.92);
+    clockEl.style.width = `${size}px`;
+    clockEl.style.height = `${size}px`;
+  }
+
+  function onResize(){
+    setVhVar();
+    setClockSize();
+  }
+
+  window.addEventListener('resize', onResize, {passive:true});
+  window.addEventListener('orientationchange', onResize, {passive:true});
+  if (window.visualViewport){
+    window.visualViewport.addEventListener('resize', onResize, {passive:true});
+    window.visualViewport.addEventListener('scroll', onResize, {passive:true});
+  }
+
+  onResize();
+})();
+
+/* Build ticks + numbers */
+(function buildFace(){
+  const ticks = document.getElementById('ticks');
+  const nums = document.getElementById('numbers');
+
+  for (let i=0;i<60;i++){
+    const isHour = (i%5===0);
+    const a = (i*6)*Math.PI/180;
+    const rO=44, rI=isHour?38.5:41.0;
+    const x1=50+rI*Math.sin(a), y1=50-rI*Math.cos(a);
+    const x2=50+rO*Math.sin(a), y2=50-rO*Math.cos(a);
+
+    const line=document.createElementNS("http://www.w3.org/2000/svg","line");
+    line.setAttribute("x1",x1.toFixed(2)); line.setAttribute("y1",y1.toFixed(2));
+    line.setAttribute("x2",x2.toFixed(2)); line.setAttribute("y2",y2.toFixed(2));
+    line.setAttribute("stroke-width",isHour?"2.3":"1.2");
+    line.setAttribute("opacity",isHour?"0.95":"0.55");
+    ticks.appendChild(line);
+  }
+
+  for (let h=1;h<=12;h++){
+    const a=(h*30)*Math.PI/180, r=31.5;
+    const x=50+r*Math.sin(a), y=50-r*Math.cos(a);
+    const t=document.createElementNS("http://www.w3.org/2000/svg","text");
+    t.textContent=String(h);
+    t.setAttribute("x",x.toFixed(2)); t.setAttribute("y",y.toFixed(2));
+    nums.appendChild(t);
+  }
+})();
+
+/* ========== 1.5) GMT 标注（圆心 ↔ 数字“6” 中点） ========== */
+const tzTextEl = document.getElementById('tzText');
+function computeGmtLabel(){
+  // 若已通过 IP/GPS 确认 IANA 时区，则以该时区计算 GMT 偏移（并尽量判断 DST）
+  const tz = window.__clockTzName || null;
+
+  function offsetMinFor(dateObj, timeZone){
+    try{
+      const ms = dateObj.getTime();
+      const dtf = new Intl.DateTimeFormat('en-US', {
+        timeZone,
+        year:'numeric', month:'2-digit', day:'2-digit',
+        hour:'2-digit', minute:'2-digit', second:'2-digit',
+        hourCycle:'h23'
+      });
+      const parts = dtf.formatToParts(new Date(ms));
+      const map = Object.fromEntries(parts.filter(p=>p.type!=='literal').map(p=>[p.type,p.value]));
+      const asUtc = Date.UTC(
+        parseInt(map.year,10),
+        parseInt(map.month,10)-1,
+        parseInt(map.day,10),
+        parseInt(map.hour,10),
+        parseInt(map.minute,10),
+        parseInt(map.second,10)
+      );
+      return Math.round((asUtc - ms)/60000); // east of UTC
+    }catch(e){
+      return -dateObj.getTimezoneOffset();
+    }
+  }
+
+  const now = new Date();
+  if (!tz){
+    // 退回设备时区
+    const curOffMin = -now.getTimezoneOffset();
+    const jan = new Date(now.getFullYear(), 0, 1);
+    const jul = new Date(now.getFullYear(), 6, 1);
+    const janOff = -jan.getTimezoneOffset();
+    const julOff = -jul.getTimezoneOffset();
+    const stdOffMin = Math.min(janOff, julOff);
+    const isDst = curOffMin !== stdOffMin;
+
+    const sign = stdOffMin >= 0 ? '+' : '-';
+    const abs = Math.abs(stdOffMin);
+    const hh = Math.floor(abs / 60);
+    const mm = abs % 60;
+    const mmStr = mm ? (':' + String(mm).padStart(2,'0')) : '';
+    return `GMT${sign}${hh}${mmStr}` + (isDst ? ' (+1)' : '');
+  }
+
+  // 用 tzName 计算
+  const curOffMin = offsetMinFor(now, tz);
+  const jan = new Date(now.getFullYear(), 0, 1, 12, 0, 0);
+  const jul = new Date(now.getFullYear(), 6, 1, 12, 0, 0);
+  const janOff = offsetMinFor(jan, tz);
+  const julOff = offsetMinFor(jul, tz);
+  const stdOffMin = Math.min(janOff, julOff);
+  const isDst = curOffMin !== stdOffMin;
+
+  const sign = stdOffMin >= 0 ? '+' : '-';
+  const abs = Math.abs(stdOffMin);
+  const hh = Math.floor(abs / 60);
+  const mm = abs % 60;
+  const mmStr = mm ? (':' + String(mm).padStart(2,'0')) : '';
+  return `GMT${sign}${hh}${mmStr}` + (isDst ? ' (+1)' : '');
+}
+
+function positionTzLabel(){
+  if (!tzTextEl) return;
+  tzTextEl.textContent = computeGmtLabel();
+
+  const six = Array.from(document.querySelectorAll('#numbers text')).find(t => t.textContent === '6');
+  if (!six) return;
+  const x6 = parseFloat(six.getAttribute('x') || '50');
+  const y6 = parseFloat(six.getAttribute('y') || '82');
+  const x = (50 + x6) / 2;
+  const y = (50 + y6) / 2;
+  tzTextEl.setAttribute('x', x.toFixed(2));
+  tzTextEl.setAttribute('y', y.toFixed(2));
+}
+
+window.addEventListener('resize', positionTzLabel, {passive:true});
+window.addEventListener('orientationchange', positionTzLabel, {passive:true});
+positionTzLabel();
+
+
+/* ========== 2) 位置 + 时区：固定为广东广州海珠（避免定位/IP 报错） ========== */
+// 固定地点：广东省广州市海珠区（近似中心点）
+const FIXED_LAT = 23.096;
+const FIXED_LON = 113.323;
+
+// 固定时区：Asia/Shanghai（用于时钟指针 + 日出日落）
+let finalGeo = { lat: FIXED_LAT, lon: FIXED_LON, ok:false };
+let tzName = Intl.DateTimeFormat().resolvedOptions().timeZone || "Asia/Shanghai";
+window.__clockTzName = tzName;
+
+// 定位在中国（用于选择报时源泉）
+let isChina = tzName === "Asia/Shanghai";
+
+// 生成“目标时区”的 YYYY-MM-DD（用于日出日落缓存）
+let __ymdFmtCache = { tz:null, fmt:null };
+function ymdKeyFor(epochMs){
+  if (!__ymdFmtCache.fmt || __ymdFmtCache.tz !== tzName){
+    __ymdFmtCache = {
+      tz: tzName,
+      fmt: new Intl.DateTimeFormat('en-CA', { timeZone: tzName, year:'numeric', month:'2-digit', day:'2-digit' })
+    };
+  }
+  return __ymdFmtCache.fmt.format(new Date(epochMs));
+}
+
+// 获取“目标时区”的时间部件（用于指针与 6/18 保底主题切换）
+let __partsFmtCache = { tz:null, fmt:null };
+function getZonedParts(epochMs){
+  if (!__partsFmtCache.fmt || __partsFmtCache.tz !== tzName){
+    __partsFmtCache = {
+      tz: tzName,
+      fmt: new Intl.DateTimeFormat('en-US', {
+        timeZone: tzName,
+        year:'numeric', month:'2-digit', day:'2-digit',
+        hour:'2-digit', minute:'2-digit', second:'2-digit',
+        hourCycle:'h23'
+      })
+    };
+  }
+  const parts = __partsFmtCache.fmt.formatToParts(new Date(epochMs));
+  const map = Object.fromEntries(parts.filter(p=>p.type!=='literal').map(p=>[p.type,p.value]));
+  return {
+    year: parseInt(map.year,10),
+    month: parseInt(map.month,10),
+    day: parseInt(map.day,10),
+    hour: parseInt(map.hour,10),
+    minute: parseInt(map.minute,10),
+    second: parseInt(map.second,10),
+    ms: epochMs % 1000
+  };
+}
+
+// Open-Meteo：获取当天日出/日落（参考 ios weather v15 的方式）
+function solarUrl(){
+ return "https://api.open-meteo.com/v1/forecast?latitude="+encodeURIComponent(finalGeo.lat)+"&longitude="+encodeURIComponent(finalGeo.lon)+"&daily=sunrise,sunset&forecast_days=1&timezone="+encodeURIComponent(tzName)+"&timeformat=unixtime";
+}
+let nextGeoTry=0;
+async function refreshGeo(){
+ if(Date.now()<nextGeoTry)return;
+ nextGeoTry=Date.now()+12*60*60*1000;
+ try{
+  const r=await fetch("https://ipapi.co/json/",{cache:"no-store",signal:AbortSignal.timeout(8000)});
+  if(!r.ok)throw Error("geo");
+  const j=await r.json(),lat=Number(j.latitude),lon=Number(j.longitude);
+  if(j.error||!Number.isFinite(lat)||!Number.isFinite(lon)||!j.timezone)throw Error("geo");
+  new Intl.DateTimeFormat("en-US",{timeZone:j.timezone});
+  finalGeo={lat,lon,ok:true};tzName=j.timezone;window.__clockTzName=tzName;isChina=j.country_code==="CN";
+  solarCache={key:"",sunriseMs:NaN,sunsetMs:NaN,inflight:false};positionTzLabel();
+ }catch(e){nextGeoTry=Date.now()+60*60*1000;}
+}
+window.addEventListener("online",()=>{nextGeoTry=0;refreshGeo()});
+setInterval(refreshGeo,60*60*1000);
+function parseLocalIsoToEpochMs(iso, offsetMin){
+  // iso 形如 2026-03-07T06:12（不含时区）；按 offsetMin 解释为“当地时间”
+  if (!iso || typeof iso !== 'string') return NaN;
+  const m = iso.match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/);
+  if (!m) return NaN;
+  const y = parseInt(m[1],10);
+  const mo = parseInt(m[2],10);
+  const d = parseInt(m[3],10);
+  const hh = parseInt(m[4],10);
+  const mm = parseInt(m[5],10);
+  const utcMs = Date.UTC(y, mo-1, d, hh, mm, 0) - (offsetMin*60000);
+  return utcMs;
+}
+
+// 日出日落缓存
+let solarCache = { key:"", sunriseMs: NaN, sunsetMs: NaN, inflight:false };
+
+async function refreshSolarForKey(key){
+  try{
+    if(!finalGeo.ok && tzName!=="Asia/Shanghai") throw Error("no location");
+    const res = await fetch(solarUrl(), { cache:'no-store', signal:AbortSignal.timeout(8000) });
+    if (!res.ok) throw new Error('solar fetch failed');
+    const j = await res.json();
+    const daily = j && j.daily ? j.daily : null;
+    const sunriseIso = daily && Array.isArray(daily.sunrise) ? daily.sunrise[0] : null;
+    const sunsetIso  = daily && Array.isArray(daily.sunset)  ? daily.sunset[0]  : null;
+
+    // Asia/Shanghai 固定 +08:00
+    const sr = Number(sunriseIso)*1000;
+    const ss = Number(sunsetIso)*1000;
+
+    solarCache = { key, sunriseMs: sr, sunsetMs: ss, inflight:false };
+  }catch(e){
+    solarCache = { key, sunriseMs: NaN, sunsetMs: NaN, inflight:false };
+  }
+}
+
+function ensureSolarFresh(nowEpochMs){
+  const key = ymdKeyFor(nowEpochMs);
+  if (solarCache.key !== key && !solarCache.inflight){
+    solarCache.inflight = true;
+    solarCache.key = key;
+    refreshSolarForKey(key);
+  }
+}
+
+/* ========== 2.5) 报时源泉：默认 Windows；若定位在中国则 stdtime.gov.hk ========== */
+let timeOffsetMs = 0;          // networkTime - localTime
+let timeSourceUrl = null;
+let lastSyncMs = 0;
+
+function pickTimeSourceAndSync(){
+  timeSourceUrl = isChina ? 'https://www.stdtime.gov.hk/' : 'https://www.microsoft.com/';
+  // 立即同步一次
+  syncTimeFromSource();
+}
+
+async function syncTimeFromSource(){
+  if (!timeSourceUrl) return;
+  try{
+    const res = await fetch(timeSourceUrl, { method:'HEAD', cache:'no-store' });
+    const dateStr = res.headers.get('date');
+    if (!dateStr) return;
+    const serverMs = Date.parse(dateStr);
+    if (!Number.isFinite(serverMs)) return;
+    const localMs = Date.now();
+    timeOffsetMs = serverMs - localMs;
+    lastSyncMs = localMs;
+  }catch(e){
+    // 网络或 CORS 限制时：保持上次 offset；渲染继续使用本地时间
+  }
+}
+
+// 定期校时（10 分钟一次）；失败不阻塞
+setInterval(()=>{
+  // 避免后台标签页频繁请求
+  const now = Date.now();
+  if (document.visibilityState === 'visible' || (now - lastSyncMs) > 30*60*1000){
+    syncTimeFromSource();
+  }
+}, 10*60*1000);
+
+function getSolar(nowEpochMs){
+  // 尝试刷新当天日出/日落（异步）
+  ensureSolarFresh(nowEpochMs);
+  return solarCache;
+}
+
+/* ========== 4) 日出/日落切换主题（若无法获取则 6/18 保底） ========== */
+let lastTheme=null;
+function applyTheme(isDay){
+  if(lastTheme===isDay)return;lastTheme=isDay;
+  const root=document.documentElement;
+  root.style.setProperty("--scene-bg",isDay?"#e7e9ef":"#101114");
+  if(isDay){
+    // 白天（日出后）：白表盘 80%；外层白 50%；刻度/数字/指针为高级灰；秒针橙红
+    root.style.setProperty("--plate-bg","rgba(255,255,255,.5)");
+    root.style.setProperty("--dial-fill","rgba(255,255,255,.8)");
+    root.style.setProperty("--dial-stroke","rgba(0,0,0,.14)");
+
+    root.style.setProperty("--tick","rgba(0,0,0,.38)");
+    root.style.setProperty("--num","rgba(0,0,0,.52)");
+
+    // 白天：时针更淡，分针更深一点
+    root.style.setProperty("--hand-hour","rgba(0,0,0,.58)");
+    root.style.setProperty("--hand-min","rgba(0,0,0,.70)");
+
+    root.style.setProperty("--second","#FF4D2E");
+    root.style.setProperty("--tz","rgba(0,0,0,.55)");
+
+    root.style.setProperty("--border","rgba(255,255,255,.20)");
+    root.style.setProperty("--shadow","rgba(0,0,0,.25)");
+  }else{
+    // 夜晚（日落后）：黑表盘 80%；外层黑 50%；刻度/数字/指针为偏白高级灰；秒针橙黄
+    root.style.setProperty("--plate-bg","rgba(0,0,0,.5)");
+    root.style.setProperty("--dial-fill","rgba(0,0,0,.8)");
+    root.style.setProperty("--dial-stroke","rgba(255,255,255,.16)");
+
+    root.style.setProperty("--tick","rgba(255,255,255,.52)");
+    root.style.setProperty("--num","rgba(255,255,255,.68)");
+
+    root.style.setProperty("--hand-hour","rgba(255,255,255,.78)");
+    root.style.setProperty("--hand-min","rgba(255,255,255,.92)");
+
+    root.style.setProperty("--second","#FFB347");
+    root.style.setProperty("--tz","rgba(255,255,255,.60)");
+
+    root.style.setProperty("--border","rgba(255,255,255,.18)");
+    root.style.setProperty("--shadow","rgba(0,0,0,.35)");
+  }
+}
+
+/* ========== 5) 渲染（以“授时源泉”校准后的时间为准；失败则自动回退本地） ========== */
+const hourG=document.getElementById("hourG");
+const minG=document.getElementById("minG");
+const secG=document.getElementById("secG");
+
+function render(){
+  try{
+    const nowMs = Date.now() + (Number.isFinite(timeOffsetMs) ? timeOffsetMs : 0);
+
+    const solar = getSolar(nowMs);
+    const hasSolar = Number.isFinite(solar.sunriseMs) && Number.isFinite(solar.sunsetMs) && solar.sunriseMs>0 && solar.sunsetMs>solar.sunriseMs;
+
+    let isDay;
+    if (hasSolar){
+      isDay = (nowMs >= solar.sunriseMs && nowMs < solar.sunsetMs);
+    }else{
+      // 保底：早上 6 点以后白，晚上 6 点以后黑
+      const zp = getZonedParts(nowMs);
+      const h = zp.hour;
+      isDay = (h >= 6 && h < 18);
+    }
+
+    applyTheme(isDay);
+
+    // 指针：按 IP(优先) / GPS+IP 确认后的 tzName 显示“目标时区”的时间
+    const zp = getZonedParts(nowMs);
+    const ms = zp.ms;
+    const s = zp.second;
+    const m = zp.minute;
+    const h = zp.hour;
+
+    const sec = s + ms/1000;
+    const min = m + sec/60;
+    const hour = (h%12) + min/60;
+
+    hourG.setAttribute("transform",`rotate(${hour*30} 50 50)`);
+    minG.setAttribute("transform",`rotate(${min*6} 50 50)`);
+    secG.setAttribute("transform",`rotate(${sec*6} 50 50)`);
+
+  }catch(e){
+    // keep ticking even if a transient error happens
+  }
+  requestAnimationFrame(render);
+}
+refreshGeo();
+requestAnimationFrame(render);
+</script>
+</body>
+</html>
