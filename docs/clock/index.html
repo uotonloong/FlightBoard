@@ -366,9 +366,8 @@ async function refreshGeo(){
  if(Date.now()<nextGeoTry)return;
  nextGeoTry=Date.now()+12*60*60*1000;
  try{
-  const r=await fetch("https://ipapi.co/json/",{cache:"no-store",signal:AbortSignal.timeout(8000)});
-  if(!r.ok)throw Error("geo");
-  const j=await r.json(),lat=Number(j.latitude),lon=Number(j.longitude);
+  let j;try{const r=await fetch("https://ipapi.co/json/",{cache:"no-store",signal:AbortSignal.timeout(5000)});if(!r.ok)throw Error("geo");j=await r.json();if(j.error||!j.timezone)throw Error("geo");}catch{const r=await fetch("https://freeipapi.com/api/json",{cache:"no-store",signal:AbortSignal.timeout(8000)});if(!r.ok)throw Error("geo fallback");const f=await r.json();let tz=f.timeZones?.length===1?f.timeZones[0]:null;if(!tz){const s=await fetch("https://api.open-meteo.com/v1/forecast?latitude="+encodeURIComponent(f.latitude)+"&longitude="+encodeURIComponent(f.longitude)+"&daily=sunrise,sunset&forecast_days=1&timezone=auto",{signal:AbortSignal.timeout(8000)});if(s.ok)tz=(await s.json()).timezone;}j={latitude:f.latitude,longitude:f.longitude,timezone:tz,country_code:f.countryCode};}
+  const lat=Number(j.latitude),lon=Number(j.longitude);
   if(j.error||!Number.isFinite(lat)||!Number.isFinite(lon)||!j.timezone)throw Error("geo");
   new Intl.DateTimeFormat("en-US",{timeZone:j.timezone});
   finalGeo={lat,lon,ok:true};tzName=j.timezone;window.__clockTzName=tzName;isChina=j.country_code==="CN";
